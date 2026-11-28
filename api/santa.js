@@ -37,7 +37,8 @@ const rid = (n, al = 'abcdefghijkmnpqrstuvwxyz23456789') => Array.from(crypto.ra
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
 const validDate = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? d : null);
 const blob = (s, max = 4000) => { const v = String(s ?? ''); if (!v || v.length > max || !/^[A-Za-z0-9_.\-{}":,]+$/.test(v)) throw err(400, 'Some data was malformed. Reload the page and try again.'); return v; };
-const pageIdOf = s => { const m = String(s || '').replace(/-/g, '').match(/([0-9a-f]{32})(?!.*[0-9a-f]{32})/i); return m ? m[1] : null; };
+// The page ID is the last 32 hex characters of the link's final path segment (before ? or #).
+const pageIdOf = s => { const seg = String(s || '').trim().split(/[?#]/)[0].split('/').pop().replace(/-/g, ''); const m = seg.match(/([0-9a-f]{32})$/i); return m ? m[1].toLowerCase() : null; };
 
 const chunks = s => { const a = []; for (let i = 0; i < s.length; i += 1900) a.push({ type: 'text', text: { content: s.slice(i, i + 1900) } }); return a.slice(0, 25); };
 const rt = s => ({ rich_text: chunks(String(s ?? '')) });
@@ -218,7 +219,7 @@ const A = {
 
   async org(b) {
     const e = await orgAuth(b), ps = await getPeople(e.eid);
-    return { event: publicEvent(e), excl: e.excl, draw: e.draw, people: ps.map(p => ({ id: p.pid, name: p.name, status: p.status, wish: !!p.wish, revealed: p.revealed })) };
+    return { event: publicEvent(e), excl: e.excl, draw: e.draw, people: ps.map(p => ({ id: p.pid, name: p.name, status: p.status, wish: p.wish, revealed: p.revealed })) };
   },
   async orgSave(b) {
     const e = await orgAuth(b); if (e.status !== 'open') throw err(409, 'Details can only change while sign-ups are open.');
@@ -275,7 +276,7 @@ const A = {
   async ref(b) {
     const e = await refAuth(b), ps = joined(await getPeople(e.eid));
     return { event: publicEvent(e), key: e.refKey, excl: e.excl, draw: e.draw, refList: e.refList || null,
-      people: ps.map(p => ({ id: p.pid, name: p.name, pub: p.pub, revealed: p.revealed })) };
+      people: ps.map(p => ({ id: p.pid, name: p.name, pub: p.pub, wish: p.wish, revealed: p.revealed })) };
   },
   async refDraw(b) {
     const e = await refAuth(b);
