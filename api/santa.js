@@ -155,6 +155,9 @@ async function personAuth(b) {
   if (!p || !same(sha(b.auth || ''), p.authHash)) throw err(403, 'That name and passphrase don\'t match anyone in this event.');
   return { e, p, ps };
 }
+// A passphrase the organiser issued is stored with this prefix on its salt until the person picks their own.
+const RESET = 'reset.';
+const drawnOrLater = e => e.status === 'drawn' || e.status === 'released';
 const pre = e => { if (!['open', 'locked'].includes(e.status)) throw err(409, 'The draw has already happened.'); };
 
 /* ---------- actions ---------- */
@@ -192,7 +195,8 @@ const A = {
     if (b.role === 'ref') { if (!e.refClaimed) throw err(404, 'No referee has claimed this event yet.'); return { salt: e.refSalt }; }
     const p = findByName(joined(await getPeople(e.eid)), b.name);
     if (!p) throw err(404, 'No one by that name has joined this event. Check the spelling.');
-    return { salt: p.salt, name: p.name };
+    const reset = p.salt.startsWith(RESET);
+    return { salt: reset ? p.salt.slice(RESET.length) : p.salt, name: p.name, reset };
   },
 
   async join(b) {
@@ -202,7 +206,7 @@ const A = {
     const ps = await getPeople(e.eid);
     if (findByName(ps, name)) throw err(409, 'Someone called “' + name + '” is already in this event. Add an initial, or sign in if it\'s you.');
     await createRow(ds.people, {
-      Name: title(name), 'Event ID': rt(e.eid), Wishlist: rt(clean(b.wish, 600)), Status: sel('joined'), Revealed: cb(false),
+      Name: title(name), 'Event ID': rt(e.eid), Wishlist: rt(clean(b.wish, 2400)), Status: sel('joined'), Revealed: cb(false),
       'Auth hash': rt(sha(blob(b.auth, 200))), Salt: rt(blob(b.salt, 100)), Pub: rt(blob(b.pub, 400)), Key: rt(blob(b.key, 2000))
     });
     return { ok: true, name };
@@ -210,16 +214,22 @@ const A = {
 
   async me(b) {
     const { e, p, ps } = await personAuth(b), rel = e.status === 'released';
-    return { event: publicEvent(e), name: p.name, wish: p.wish, key: p.key, revealed: p.revealed, match: rel ? p.match : null,
+    return { event: publicEvent(e), name: p.name, wish: p.wish, key: p.key, revealed: p.revealed, match: rel ? p.match : null, waiting: rel && !p.match, reset: p.salt.startsWith(RESET),
       wishes: rel ? Object.fromEntries(joined(ps).map(q => [q.name, q.wish])) : null };
   },
-  async wish(b) { const { p } = await personAuth(b); await updateRow(p.pid, { Wishlist: rt(clean(b.wish, 600)) }); return { ok: true }; },
+  async wish(b) { const { p } = await personAuth(b); await updateRow(p.pid, { Wishlist: rt(clean(b.wish, 2400)) }); return { ok: true }; },
   async leave(b) { const { e, p } = await personAuth(b); if (e.status !== 'open') throw err(409, 'Sign-ups are locked, so ask the organiser to remove you.'); await trashRow(p.pid); return { ok: true }; },
+  // The signed-in person swaps to a new passphrase. Their key pair stays the same, so their match still opens.
+  async repass(b) {
+    const { p } = await personAuth(b);
+    await updateRow(p.pid, { 'Auth hash': rt(sha(blob(b.newAuth, 200))), Salt: rt(blob(b.salt, 100)), Key: rt(blob(b.key, 2000)) });
+    return { ok: true };
+  },
   async revealed(b) { const { e, p } = await personAuth(b); if (e.status === 'released' && !p.revealed) await updateRow(p.pid, { Revealed: cb(true) }); return { ok: true }; },
 
   async org(b) {
     const e = await orgAuth(b), ps = await getPeople(e.eid);
-    return { event: publicEvent(e), excl: e.excl, draw: e.draw, people: ps.map(p => ({ id: p.pid, name: p.name, status: p.status, wish: p.wish, revealed: p.revealed })) };
+    return { event: publicEvent(e), excl: e.excl, draw: e.draw, people: ps.map(p => ({ id: p.pid, name: p.name, status: p.status, wish: p.wish, revealed: p.revealed, reset: p.salt.startsWith(RESET) })) };
   },
   async orgSave(b) {
     const e = await orgAuth(b); if (e.status !== 'open') throw err(409, 'Details can only change while sign-ups are open.');
@@ -233,6 +243,22 @@ const A = {
     const list = (Array.isArray(b.excl) ? b.excl : []).slice(0, 60).filter(x => names.has(x?.a) && names.has(x?.b) && x.a !== x.b).map(x => ({ a: x.a, b: x.b }));
     await updateRow(e.pid, { Exclusions: rt(JSON.stringify(list)) });
     return { ok: true };
+  },
+  // Replace the organiser's secret, e.g. with one derived from an organiser passphrase.
+  async orgSetPass(b) {
+    const e = await orgAuth(b);
+    await updateRow(e.pid, { 'Org hash': rt(sha(blob(b.newOt, 200))) });
+    return { ok: true };
+  },
+  // Give someone a fresh passphrase (made in the organiser's browser). Their name and wishlist stay.
+  // After the draw their old match can't be opened with the new key, so it is cleared and the
+  // referee's browser re-sends it once they've chosen their own passphrase.
+  async orgReset(b) {
+    const e = await orgAuth(b);
+    const p = joined(await getPeople(e.eid)).find(q => q.pid === b.id); if (!p) throw err(404, 'That person is no longer in the event.');
+    await updateRow(p.pid, { 'Auth hash': rt(sha(blob(b.auth, 200))), Salt: rt(RESET + blob(b.salt, 100)), Pub: rt(blob(b.pub, 400)), Key: rt(blob(b.key, 2000)),
+      ...(drawnOrLater(e) ? { Match: rt('') } : {}) });
+    return { ok: true, resend: drawnOrLater(e) };
   },
   async orgRemove(b) {
     const e = await orgAuth(b); pre(e);
@@ -276,7 +302,7 @@ const A = {
   async ref(b) {
     const e = await refAuth(b), ps = joined(await getPeople(e.eid));
     return { event: publicEvent(e), key: e.refKey, excl: e.excl, draw: e.draw, refList: e.refList || null,
-      people: ps.map(p => ({ id: p.pid, name: p.name, pub: p.pub, wish: p.wish, revealed: p.revealed })) };
+      people: ps.map(p => ({ id: p.pid, name: p.name, pub: p.pub, wish: p.wish, revealed: p.revealed, hasMatch: !!p.match, reset: p.salt.startsWith(RESET) })) };
   },
   async refDraw(b) {
     const e = await refAuth(b);
@@ -292,6 +318,19 @@ const A = {
     const at = Date.now(), log = [...(e.draw?.log || []), { round, at }].slice(-20);
     await updateRow(e.pid, { Draw: rt(JSON.stringify({ round, at, n: ids.length, checks, log })), 'Ref list': rt(blob(b.refList, 40000)), Status: sel('drawn') });
     return { ok: true, round };
+  },
+  // Re-send matches to people whose passphrase was reset after the draw (only fills empty matches).
+  async refReseal(b) {
+    const e = await refAuth(b);
+    if (!drawnOrLater(e)) throw err(409, 'There is no draw yet.');
+    const ps = joined(await getPeople(e.eid)), seals = b.seals && typeof b.seals === 'object' ? b.seals : {};
+    let n = 0;
+    for (const [id, s] of Object.entries(seals).slice(0, 200)) {
+      const p = ps.find(q => q.pid === id);
+      if (!p || p.match || p.salt.startsWith(RESET)) continue;
+      await updateRow(p.pid, { Match: rt(blob(s, 1500)), Revealed: cb(false) }); n++;
+    }
+    return { ok: true, n };
   },
   async refRelease(b) {
     const e = await refAuth(b);
