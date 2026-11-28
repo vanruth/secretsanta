@@ -18,7 +18,8 @@
 <meta property="og:image:alt" content="Secret Santa: a stack of wrapped gifts and three stockings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://secretsanta-kappa-lyart.vercel.app/og.png">
-<meta name="theme-color" content="#faf1e4">
+<meta name="theme-color" content="#f8f1e6">
+<script>try{if(localStorage.getItem('santa.theme')==='"dark"'||localStorage.getItem('santa.theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
@@ -28,8 +29,8 @@
    PICTURE: our own patterned stockings (stripes, dots, zigzags, stars, snowflakes), a stack of wrapped gifts, a key, a letter.
    COLOUR and TYPE: snow white-blue ground, deep pine headings, cranberry pill buttons, honey gold, mint, frost blue, plum. Krona One for titles and buttons, DM Sans for text.
    LAYOUT: every screen has fixed places for picture, title, helper line, content and actions; event pages go two columns on desktop. */
-/* Colour system: cream #faf1e4 (ground), white #ffffff (cards), blue #21508a (titles, banners; dark #183d6b, tint #e4eefa), pink #e8508f (actions; dark #d23d7c, tint #fde3ef, text #a3255f), green #2f5f4a (tint #e3efe8), gold #f2c84b (tint #fdf0cf), sky #b9d3ef, rose #f4a9c6, mint #a9d8c3, ink #1d2b3a, grey #6b7380, sand #eadcc7 (lines), oat #f1e4cf. */
-:root{--bg:#faf1e4;--card:#ffffff;--pine:#21508a;--pineD:#183d6b;--blueT:#e4eefa;--berry:#e8508f;--berryD:#d23d7c;--pinkT:#fde3ef;--pinkX:#a3255f;--gold:#f2c84b;--goldT:#fdf0cf;--mint:#a9d8c3;--frost:#b9d3ef;--blush:#f4a9c6;--green:#2f5f4a;--greenT:#e3efe8;--ink:#1d2b3a;--mute:#6b7380;--line:#eadcc7;--soft:#f1e4cf;--ok:var(--green);--bad:var(--berryD);color-scheme:light}
+/* Colour system: cream #f8f1e6 (ground), white #ffffff (cards), blue #1f5a3f (titles, banners; dark #164530, tint #e5efe2), pink #c9353a (actions; dark #ad2a2f, tint #fbe2da, text #8e1f24), green #2d6a45 (tint #e4efe3), gold #f0b94a (tint #fdefd0), sky #f4d3a1, rose #ec9a8f, mint #93c4a0, ink #2b211c, grey #7d6a5d, sand #ecd7b9 (lines), oat #f4e2c6. */
+:root{--bg:#f8f1e6;--card:#ffffff;--pine:#1f5a3f;--pineD:#164530;--blueT:#e5efe2;--berry:#c9353a;--berryD:#ad2a2f;--pinkT:#fbe2da;--pinkX:#8e1f24;--gold:#f0b94a;--goldT:#fdefd0;--mint:#93c4a0;--frost:#f4d3a1;--blush:#ec9a8f;--green:#2d6a45;--greenT:#e4efe3;--ink:#2b211c;--mute:#7d6a5d;--line:#ecd7b9;--soft:#f4e2c6;--ok:var(--green);--bad:var(--berryD);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:15.5px/1.55 'Lexend',system-ui,sans-serif;background:var(--bg);overflow-x:clip;min-height:100vh}
@@ -185,12 +186,12 @@ textarea{resize:vertical;min-height:90px}
 .evtop .role{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--berry);white-space:nowrap}
 .state{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .state .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
-.state .dot.open{background:var(--green)}.state .dot.locked{background:var(--gold)}.state .dot.drawn{background:var(--frost)}.state .dot.released{background:var(--berry)}
+.state .dot.open{background:var(--green)}.state .dot.locked{background:var(--gold)}.state .dot.drawn{background:var(--frost)}.state .dot.released{background:var(--berry)}.state .dot.done{background:var(--gold)}
 .evfoot{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;border-top:1.5px solid var(--bg);padding-top:10px;margin-top:4px}
 .evfoot .meta{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);white-space:nowrap}
 .state .ppl{margin-left:auto;display:inline-flex;align-items:flex-end;gap:1px;flex:none}.state .ppl>span{font-size:13px;color:var(--mute);margin-left:6px}
 
-.status.cta{background:var(--berry);color:#fff;border-radius:30px;padding:26px 24px 20px;position:relative;overflow:hidden;margin-top:20px;box-shadow:0 16px 34px rgba(232,80,143,.28)}
+.status.cta{background:var(--berry);color:#fff;border-radius:30px;padding:26px 24px 20px;position:relative;overflow:hidden;margin-top:20px;box-shadow:0 16px 34px rgba(201,53,58,.28)}
 .status.cta::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .status.cta .st{color:#fff;font-size:clamp(22px,2.6vw,28px);position:relative;max-width:calc(100% - 150px)}
 .status.cta .sh{color:rgba(255,255,255,.92);font-size:16px;position:relative;margin-top:-6px}
@@ -202,12 +203,13 @@ textarea{resize:vertical;min-height:90px}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.status.cta .btn{animation:none}}
 #app{padding-bottom:64px}
-.helpbtn{position:fixed;right:18px;bottom:18px;z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.92);color:var(--pine);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(29,43,58,.08);backdrop-filter:blur(6px);transition:border-color .15s}
+.helpbtn{position:fixed;right:var(--edge);bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.92);color:var(--pine);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(43,33,28,.08);backdrop-filter:blur(6px);transition:border-color .15s}
 .helpbtn:hover{border-color:var(--pine)}
-.hwrap{position:fixed;inset:0;z-index:50;background:rgba(29,43,58,.35);display:grid;place-items:center;padding:16px;animation:fade .2s}
-.hsheet{background:var(--bg);border-radius:30px;padding:30px 26px 22px;width:100%;max-width:520px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;position:relative;cursor:default}
-.hsheet .title{font-size:clamp(22px,3vw,28px);padding-right:48px;margin-top:2px}
-.hx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--pine);font-size:22px;line-height:1;cursor:pointer}
+.hwrap{position:fixed;inset:0;z-index:50;background:rgba(43,33,28,.35);display:grid;place-items:center;padding:16px;animation:fade .2s}
+.hsheet{background:var(--bg);border-radius:30px;padding:0 26px 22px;width:100%;max-width:520px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;position:relative;cursor:default}
+.htop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px;background:var(--bg)}
+.hsheet .title{font-size:clamp(22px,3vw,28px);margin:0}
+.hx{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--pine);font-size:22px;line-height:1;cursor:pointer}
 .hsteps{list-style:none;counter-reset:s;padding:0;margin:18px 0 14px;display:grid;gap:10px}
 .hsteps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--card);border-radius:18px;padding:12px 14px;font-size:14.5px}
 .hsteps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--pinkT);color:var(--berryD);display:grid;place-items:center;font-family:'Krona One',sans-serif;font-size:12px}
@@ -219,14 +221,51 @@ textarea{resize:vertical;min-height:90px}
 .hsec ul{margin:0;padding:0 0 14px 18px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
 .hsec b{font-weight:500}
 @keyframes fade{from{opacity:0}}
+/* ---------- lights off: a deep evergreen night with warm gold, like a snowy evening indoors ---------- */
+html[data-theme=dark]{--bg:#10251f;--card:#1a382f;--pine:#f2e3c3;--pineD:#e7d3a6;--ink:#f3ead8;--mute:#a7b7ab;--line:#2c4c42;--soft:#163128;--blueT:#21443a;--greenT:#21443a;--goldT:#3b3520;--pinkT:#4b2427;--pinkX:#f3a59b;--green:#8fd0a5;color-scheme:dark}
+html[data-theme=dark] body{background:
+  radial-gradient(900px 520px at 12% -10%,rgba(255,206,130,.13),transparent 65%),
+  radial-gradient(760px 460px at 96% 0%,rgba(255,190,110,.08),transparent 62%),
+  radial-gradient(1200px 700px at 50% 120%,rgba(0,0,0,.35),transparent 65%),
+  var(--bg);background-attachment:fixed}
+html[data-theme=dark] .count,html[data-theme=dark] .match,html[data-theme=dark] .mbuy,html[data-theme=dark] #toast{background:#0b1b16;color:#f3ead8;box-shadow:inset 0 0 0 1.5px rgba(242,200,110,.18)}
+html[data-theme=dark] .mbuy b,html[data-theme=dark] .match .who{color:var(--gold)}
+html[data-theme=dark] .wl .grp input:focus,html[data-theme=dark] .wl .grp textarea:focus{background:#10241e}
+html[data-theme=dark] .helpbtn{background:rgba(26,56,47,.92);color:var(--pine)}
+html[data-theme=dark] .stage,html[data-theme=dark] .invite{box-shadow:0 18px 40px rgba(0,0,0,.28)}
+html[data-theme=dark] .status.cta{box-shadow:0 16px 40px rgba(0,0,0,.3)}
+html[data-theme=dark] svg [stroke="#2b211c"]{stroke:#d9c9a6}
+html[data-theme=dark] .ifacts,html[data-theme=dark] .mfacts{background:#132d26}
+html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+
+/* the light switch, bottom left, opposite the info button */
+:root{--edge:calc(max((100vw - 1120px) / 2, 0px) + max(4vw,16px))}
+.lightsw{position:fixed;left:var(--edge);bottom:22px;z-index:40}
+.barR{display:flex;align-items:center;gap:6px}
+.lightsw{width:46px;height:46px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:12px}
+.lightsw svg{display:block}
+.lightsw .lever{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-origin:19px 23px}
+.lightsw[aria-pressed=false] .lever{transform:scaleY(-1)}
+.lightsw:hover svg{transform:rotate(-3deg)}.lightsw svg{transition:transform .2s}
+.lightsw:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+/* warm lighting: soft candle-glow pools behind everything, and twinkling fairy lights */
+body{background:
+  radial-gradient(1000px 560px at 14% -10%,rgba(255,226,178,.55),transparent 65%),
+  radial-gradient(800px 480px at 96% 0%,rgba(255,232,196,.40),transparent 62%),
+  radial-gradient(1200px 640px at 50% 115%,rgba(246,214,170,.30),transparent 65%),
+  var(--bg);background-attachment:fixed}
+.lights{overflow:visible}.lights .bulb{filter:drop-shadow(0 0 3px rgba(255,170,70,.9)) drop-shadow(0 0 8px rgba(255,150,60,.45));animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){.lights .bulb{animation:none}#snow{display:none}}
 .staff{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px;margin-top:22px;color:var(--mute)}
 .staff .lnk{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.staff .lnk:hover{color:var(--pine)}
 .ptag{font-style:normal;font-weight:400;font-size:12px;color:var(--berryD);background:var(--pinkT);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
 .resetcard{background:var(--bg);border-radius:18px;padding:14px;margin:4px 0 10px;display:grid;gap:8px}.resetcard .pass{padding:14px 10px;font-size:15px}.resetcard .note2{margin:0 4px}
 @media (prefers-reduced-motion:reduce){.hwrap{animation:none}}
-@media(max-width:600px){.helpbtn{right:14px;bottom:14px}#app:has(.sheet .acts .btn) .helpbtn{bottom:auto;top:78px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:26px 18px 20px}}
+@media(max-width:600px){:root{--edge:16px}.helpbtn,.lightsw{bottom:16px}#app:has(.sheet .acts .btn) .helpbtn,#app:has(.sheet .acts .btn) .lightsw{bottom:auto;top:78px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:0 18px 20px}}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start}
-.stage{background:var(--card);border-radius:32px;padding:34px 30px 28px;text-align:center;box-shadow:0 18px 40px rgba(33,80,138,.08)}
+.stage{background:var(--card);border-radius:32px;padding:34px 30px 28px;text-align:center;box-shadow:0 18px 40px rgba(150,90,30,.12)}
 .stage .eyebrow{margin-bottom:6px}
 .stage .shead{justify-content:center;text-align:left;margin-bottom:4px}
 .stage .smsg{color:var(--mute);margin:10px auto 0;max-width:440px}
@@ -244,7 +283,7 @@ textarea{resize:vertical;min-height:90px}
 .mside .quote{margin:0 4px;font-size:14px}
 .mside .btn{min-height:50px}
 @media(max-width:880px){.mgrid{grid-template-columns:minmax(0,1fr);gap:16px}.mfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px;border-radius:20px}.mfacts>div{flex-direction:column;gap:4px;padding:2px 6px;text-align:center}.mfacts>div+div{border-top:0;border-left:1.5px dashed var(--line)}.mfacts b{font-size:13.5px}.mfacts i{font-size:11.5px}.mside .btn{min-height:46px;font-size:12px}.mside .links{margin-top:-6px}.stage{padding:28px 16px 20px;border-radius:28px}.stage .socks{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}}
-.invite{max-width:500px;margin:8px auto 0;background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 18px 40px rgba(33,80,138,.10);text-align:center}
+.invite{max-width:500px;margin:8px auto 0;background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 18px 40px rgba(150,90,30,.14);text-align:center}
 .itop{padding:34px 28px 32px;display:grid;justify-items:center}
 .invite .ipic{margin:0 0 16px;width:190px;aspect-ratio:1;border-radius:50%;background:var(--blueT);display:grid;place-items:center}.invite .ipic svg{width:88%;height:auto;margin-top:6px}
 .invite .eyebrow{margin-bottom:6px}
@@ -261,6 +300,7 @@ textarea{resize:vertical;min-height:90px}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -375,21 +415,52 @@ const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=M
 function countdown(d){if(!d)return null;const t=new Date(d+'T00:00').getTime()-Date.now();if(isNaN(t))return null;if(t<=-864e5)return null;if(t<=0)return {past:true};return {days:Math.floor(t/864e5),hours:Math.floor(t%864e5/36e5),mins:Math.floor(t%36e5/6e4)}}
 
 /* ---------- pictures (all drawn for this site) ---------- */
-const sparkles=`<g><rect x="30" y="38" width="12" height="4" rx="2" fill="#b9d3ef" transform="rotate(-30 36 40)"/><rect x="256" y="28" width="12" height="4" rx="2" fill="#2f5f4a" transform="rotate(40 262 30)"/><rect x="266" y="120" width="13" height="4" rx="2" fill="#e8508f" transform="rotate(-50 272 122)"/><rect x="40" y="160" width="10" height="4" rx="2" fill="#f2c84b" transform="rotate(30 45 162)"/><rect x="226" y="62" width="9" height="4" rx="2" fill="#f4a9c6" transform="rotate(20 230 64)"/><circle cx="70" cy="104" r="3" fill="#21508a"/><circle cx="248" cy="86" r="3" fill="#f4a9c6"/><path d="M52 66l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="#b9d3ef" stroke-width="2"/><path d="M262 160l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="none" stroke="#f2c84b" stroke-width="2"/></g>`;
-const giftsSVG=(w=300)=>`<svg width="${w}" height="${Math.round(w*.7)}" viewBox="0 0 300 210" aria-hidden="true">${sparkles}
+const sparkles=`<g><rect x="30" y="38" width="12" height="4" rx="2" fill="#f4d3a1" transform="rotate(-30 36 40)"/><rect x="256" y="28" width="12" height="4" rx="2" fill="#2d6a45" transform="rotate(40 262 30)"/><rect x="266" y="120" width="13" height="4" rx="2" fill="#c9353a" transform="rotate(-50 272 122)"/><rect x="40" y="160" width="10" height="4" rx="2" fill="#f0b94a" transform="rotate(30 45 162)"/><rect x="226" y="62" width="9" height="4" rx="2" fill="#ec9a8f" transform="rotate(20 230 64)"/><circle cx="70" cy="104" r="3" fill="#1f5a3f"/><circle cx="248" cy="86" r="3" fill="#ec9a8f"/><path d="M52 66l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="#f4d3a1" stroke-width="2"/><path d="M262 160l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="none" stroke="#f0b94a" stroke-width="2"/></g>`;
+/* the arched window behind the gifts, looking out on a little Christmas market at dusk */
+function cityWindow(){
+  const id='cw'+(++sid),arch='M10 140 V54 A44 44 0 0 1 98 54 V140 Z';
+  const bulbs=[[16,75],[24,80],[32,82],[40,81],[48,77],[58,72],[66,68]];
+  const treeDots=[[73,72],[79,76],[70,84],[82,86],[76,81],[66,98],[86,100],[74,94],[80,104],[70,106]];
+  const flakes=[[20,30],[40,22],[62,40],[30,56],[52,50],[88,60],[18,96],[46,94],[90,44]];
+  const stall=(x0,x1,apex,eave,awn)=>{const w=x1-x0,stripes=[];for(let x=x0,i=0;x<x1;x+=4,i++)stripes.push(`<rect x="${x}" y="${eave}" width="4" height="5" fill="${i%2?'#fff7ea':awn}"/>`);
+    return `<path d="M${x0-3} ${eave} L${(x0+x1)/2} ${apex} L${x1+3} ${eave} Z" fill="#6b3a24"/><path d="M${x0-3} ${eave} L${(x0+x1)/2} ${apex} L${x1+3} ${eave}" fill="none" stroke="#f3efe6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="${x0}" y="${eave}" width="${w}" height="${140-eave}" fill="#8a4b2e"/><rect x="${x0+2}" y="${eave+6}" width="${w-4}" height="13" fill="url(#${id}l)"/><rect x="${x0+1}" y="${eave+19}" width="${w-2}" height="3" fill="#5a2f1d"/>${stripes.join('')}`};
+  const person=(x,scarf)=>`<circle cx="${x}" cy="${128}" r="2.3" fill="#2b211c"/><rect x="${x-2.8}" y="130.5" width="5.6" height="8" rx="2.4" fill="#2b211c"/><rect x="${x-2.6}" y="130.4" width="5.2" height="1.8" rx=".9" fill="${scarf}"/>`;
+  return `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b38"/><stop offset=".6" stop-color="#3d5a52"/><stop offset="1" stop-color="#c98656"/></linearGradient>
+    <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#f5a84e"/></linearGradient>
+    <radialGradient id="${id}h"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <clipPath id="${id}c"><path d="${arch}"/></clipPath></defs>
+  <path d="${arch}" fill="none" stroke="#ecd7b9" stroke-width="14" stroke-linejoin="round"/>
+  <g clip-path="url(#${id}c)"><rect x="0" y="0" width="110" height="150" fill="url(#${id}g)"/><circle cx="34" cy="32" r="8" fill="#fdefd0"/><circle cx="37.5" cy="29.5" r="7" fill="#24433f"/>
+    <g fill="#2f4c47"><rect x="10" y="96" width="14" height="44"/><rect x="22" y="88" width="10" height="52"/><rect x="40" y="94" width="12" height="46"/><rect x="88" y="92" width="10" height="48"/></g>
+    <g fill="#ffc65a" opacity=".75"><rect x="14" y="100" width="2.5" height="3"/><rect x="26" y="92" width="2.5" height="3"/><rect x="44" y="98" width="2.5" height="3"/><rect x="91" y="97" width="2.5" height="3"/></g>
+    <circle cx="76" cy="90" r="28" fill="url(#${id}h)"/>
+    <g fill="#1f5a3f"><path d="M76 60 L66 78 H86 Z"/><path d="M76 70 L62 93 H90 Z"/><path d="M76 84 L58 110 H94 Z"/></g><rect x="74" y="110" width="4" height="8" fill="#6b3a24"/>
+    <g fill="#ffd27a">${treeDots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2"/>`).join('')}</g>
+    <path d="M76 52.5 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#ffc65a"/>
+    <path d="M10 72 Q32 90 54 76 Q64 70 72 66" fill="none" stroke="#2b211c" stroke-width=".8"/>
+    <g>${bulbs.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="url(#${id}h)"/><circle cx="${x}" cy="${y}" r="1.3" fill="${['#ffd27a','#ff8a5c','#ffd27a','#9be0a8'][i%4]}"/>`).join('')}</g>
+    ${stall(13,35,100,110,'#c9353a')}${stall(40,64,104,113,'#2d6a45')}
+    ${person(38,'#c9353a')}${person(68,'#f0b94a')}
+    <rect x="0" y="137" width="110" height="6" fill="#f3efe6"/>
+    <g fill="#fff" opacity=".9">${flakes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')}</g><rect x="0" y="0" width="110" height="150" fill="#f8f1e6" opacity=".14"/></g>
+  <path d="${arch}" fill="none" stroke="#fff7ea" stroke-width="7" stroke-linejoin="round"/><path d="M54 12 V140 M10 92 H98" stroke="#fff7ea" stroke-width="4.5"/>
+  <rect x="2" y="137" width="104" height="9" rx="3" fill="#fff7ea" stroke="#ecd7b9" stroke-width="1.5"/>`;
+}
+const giftsSVG=(w=300)=>`<svg width="${w}" height="${Math.round(w*.7)}" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<g transform="translate(14 2) scale(.68)">${cityWindow()}</g>
 
-<rect x="72" y="112" width="96" height="84" rx="10" fill="#2f5f4a"/><g fill="#a9d8c3" opacity=".35">${[0,1,2,3].map(i=>`<rect x="${78+i*24}" y="112" width="10" height="84"/>`).join('')}</g><rect x="114" y="112" width="12" height="84" fill="#f2c84b"/>
-<rect x="158" y="128" width="78" height="68" rx="10" fill="#e8508f"/><g fill="#f4a9c6">${[[172,142],[220,142],[172,182],[220,182],[196,136]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g><rect x="158" y="156" width="78" height="10" fill="#fff"/>
-<rect x="100" y="66" width="64" height="48" rx="9" fill="#b9d3ef"/><path d="M100 82 L164 82 M100 98 L164 98" stroke="#fff" stroke-width="6"/><rect x="126" y="66" width="10" height="48" fill="#21508a"/>
-<path d="M131 66c-14-22-38-16-30-2 6 9 30 2 30 2zM131 66c14-22 38-16 30-2-6 9-30 2-30 2z" fill="#21508a"/><circle cx="131" cy="65" r="5" fill="#f2c84b"/><line x1="52" y1="197" x2="248" y2="197" stroke="#1d2b3a" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-const keySVG=`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<g transform="rotate(-24 150 110)"><circle cx="104" cy="110" r="34" fill="#f2c84b"/><circle cx="104" cy="110" r="14" fill="#faf1e4"/><rect x="132" y="100" width="92" height="20" rx="8" fill="#f2c84b"/><rect x="186" y="118" width="12" height="22" rx="3" fill="#f2c84b"/><rect x="206" y="118" width="12" height="16" rx="3" fill="#f2c84b"/></g><path d="M86 164 Q100 150 118 160" fill="none" stroke="#e8508f" stroke-width="4" stroke-linecap="round"/></svg>`;
-const letterSVG=`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<rect x="108" y="40" width="84" height="70" rx="6" fill="#fff" stroke="#eadcc7" stroke-width="2"/><g stroke="#b9d3ef" stroke-width="4" stroke-linecap="round"><line x1="122" y1="58" x2="178" y2="58"/><line x1="122" y1="72" x2="170" y2="72"/><line x1="122" y1="86" x2="160" y2="86"/></g><rect x="78" y="80" width="144" height="94" rx="12" fill="#ffffff" stroke="#2f5f4a" stroke-width="3"/><path d="M80 84 L150 134 L220 84" fill="none" stroke="#2f5f4a" stroke-width="3" stroke-linejoin="round"/><path d="M150 144c-6-8-20-4-14 6 4 6 14 12 14 12s10-6 14-12c6-10-8-14-14-6z" fill="#e8508f"/></svg>`;
-const tagSVG=(t,fill)=>`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<path d="M150 22 C130 22 128 50 150 58" fill="none" stroke="#f2c84b" stroke-width="3" stroke-linecap="round"/><rect x="96" y="54" width="108" height="140" rx="22" fill="${fill}"/><circle cx="150" cy="78" r="9" fill="#faf1e4"/><text x="150" y="146" text-anchor="middle" font-family="Krona One,sans-serif" font-size="${t.length>5?15:21}" fill="#fff">${esc(t)}</text></svg>`;
-const miniGifts=(s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="20" fill="#faf1e4"/><rect x="12" y="30" width="24" height="22" rx="4" fill="#2f5f4a"/><rect x="22" y="30" width="5" height="22" fill="#f2c84b"/><rect x="34" y="36" width="19" height="16" rx="4" fill="#e8508f"/><rect x="34" y="42" width="19" height="4" fill="#fff"/><rect x="19" y="18" width="18" height="13" rx="3" fill="#b9d3ef"/><rect x="26" y="18" width="4" height="13" fill="#21508a"/><path d="M28 18c-4-6-10-4-8 0 2 2 8 0 8 0zM28 18c4-6 10-4 8 0-2 2-8 0-8 0z" fill="#21508a"/></svg>`;
-const SOCK=[['#e8508f','#fff'],['#2f5f4a','#a9d8c3'],['#21508a','#f4a9c6'],['#b9d3ef','#2f5f4a'],['#f2c84b','#e8508f'],['#21508a','#fff'],['#a9d8c3','#21508a']];
+<rect x="72" y="112" width="96" height="84" rx="10" fill="#2d6a45"/><g fill="#93c4a0" opacity=".35">${[0,1,2,3].map(i=>`<rect x="${78+i*24}" y="112" width="10" height="84"/>`).join('')}</g><rect x="114" y="112" width="12" height="84" fill="#f0b94a"/>
+<rect x="158" y="128" width="78" height="68" rx="10" fill="#c9353a"/><g fill="#ec9a8f">${[[172,142],[220,142],[172,182],[220,182],[196,136]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g><rect x="158" y="156" width="78" height="10" fill="#fff"/>
+<rect x="100" y="66" width="64" height="48" rx="9" fill="#f4d3a1"/><path d="M100 82 L164 82 M100 98 L164 98" stroke="#fff" stroke-width="6"/><rect x="126" y="66" width="10" height="48" fill="#1f5a3f"/>
+<path d="M131 66c-14-22-38-16-30-2 6 9 30 2 30 2zM131 66c14-22 38-16 30-2-6 9-30 2-30 2z" fill="#1f5a3f"/><circle cx="131" cy="65" r="5" fill="#f0b94a"/><line x1="52" y1="197" x2="248" y2="197" stroke="#2b211c" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const keySVG=`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<g transform="rotate(-24 150 110)"><circle cx="104" cy="110" r="34" fill="#f0b94a"/><circle cx="104" cy="110" r="14" fill="#f8f1e6"/><rect x="132" y="100" width="92" height="20" rx="8" fill="#f0b94a"/><rect x="186" y="118" width="12" height="22" rx="3" fill="#f0b94a"/><rect x="206" y="118" width="12" height="16" rx="3" fill="#f0b94a"/></g><path d="M86 164 Q100 150 118 160" fill="none" stroke="#c9353a" stroke-width="4" stroke-linecap="round"/></svg>`;
+const letterSVG=`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<rect x="108" y="40" width="84" height="70" rx="6" fill="#fff" stroke="#ecd7b9" stroke-width="2"/><g stroke="#f4d3a1" stroke-width="4" stroke-linecap="round"><line x1="122" y1="58" x2="178" y2="58"/><line x1="122" y1="72" x2="170" y2="72"/><line x1="122" y1="86" x2="160" y2="86"/></g><rect x="78" y="80" width="144" height="94" rx="12" fill="#ffffff" stroke="#2d6a45" stroke-width="3"/><path d="M80 84 L150 134 L220 84" fill="none" stroke="#2d6a45" stroke-width="3" stroke-linejoin="round"/><path d="M150 144c-6-8-20-4-14 6 4 6 14 12 14 12s10-6 14-12c6-10-8-14-14-6z" fill="#c9353a"/></svg>`;
+const tagSVG=(t,fill)=>`<svg width="300" height="200" viewBox="0 0 300 210" aria-hidden="true">${sparkles}<path d="M150 22 C130 22 128 50 150 58" fill="none" stroke="#f0b94a" stroke-width="3" stroke-linecap="round"/><rect x="96" y="54" width="108" height="140" rx="22" fill="${fill}"/><circle cx="150" cy="78" r="9" fill="#f8f1e6"/><text x="150" y="146" text-anchor="middle" font-family="Krona One,sans-serif" font-size="${t.length>5?15:21}" fill="#fff">${esc(t)}</text></svg>`;
+const miniGifts=(s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="20" fill="#f8f1e6"/><rect x="12" y="30" width="24" height="22" rx="4" fill="#2d6a45"/><rect x="22" y="30" width="5" height="22" fill="#f0b94a"/><rect x="34" y="36" width="19" height="16" rx="4" fill="#c9353a"/><rect x="34" y="42" width="19" height="4" fill="#fff"/><rect x="19" y="18" width="18" height="13" rx="3" fill="#f4d3a1"/><rect x="26" y="18" width="4" height="13" fill="#1f5a3f"/><path d="M28 18c-4-6-10-4-8 0 2 2 8 0 8 0zM28 18c4-6 10-4 8 0-2 2-8 0-8 0z" fill="#1f5a3f"/></svg>`;
+const SOCK=[['#c9353a','#fff'],['#2d6a45','#93c4a0'],['#1f5a3f','#ec9a8f'],['#f4d3a1','#2d6a45'],['#f0b94a','#c9353a'],['#1f5a3f','#fff'],['#93c4a0','#1f5a3f']];
 let sid=0;
 function stocking(name,w=64){
-  const k=String(name).toLowerCase(),[body,acc]=SOCK[hash('c'+k)%SOCK.length],pat=hash('p'+k)%5,tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tc===body?'#f2c84b':tc,id='sk'+(++sid);
+  const k=String(name).toLowerCase(),[body,acc]=SOCK[hash('c'+k)%SOCK.length],pat=hash('p'+k)%5,tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tc===body?'#f0b94a':tc,id='sk'+(++sid);
   const shape='M16 18 H44 V48 Q44 55 51 58 Q60 62 57 70 Q54 78 43 77 L27 76 Q13 75 14 63 Z';
   const pats=[
     [0,1,2,3,4,5].map(i=>`<rect x="0" y="${22+i*10}" width="70" height="4" fill="${acc}"/>`).join(''),
@@ -397,17 +468,17 @@ function stocking(name,w=64){
     [0,1,2,3,4].map(i=>`<path d="M10 ${28+i*11} l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5" fill="none" stroke="${acc}" stroke-width="2.6"/>`).join(''),
     [[24,30],[36,42],[24,54],[40,64],[28,70]].map(([x,y])=>`<path d="M${x} ${y-4}l1.3 3 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="${acc}"/>`).join(''),
     [[30,34],[30,58]].map(([x,y])=>`<g stroke="${acc}" stroke-width="2" stroke-linecap="round"><line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}"/><line x1="${x-7}" y1="${y}" x2="${x+7}" y2="${y}"/><line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}"/><line x1="${x+5}" y1="${y-5}" x2="${x-5}" y2="${y+5}"/></g>`).join('')];
-  return `<svg width="${w}" height="${Math.round(w*1.35)}" viewBox="0 0 64 86" aria-hidden="true" style="flex:none;overflow:visible"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><path d="M30 7 q0 -6 5 -6" fill="none" stroke="#1d2b3a" stroke-width="2"/><path d="${shape}" fill="${body}"/><g clip-path="url(#${id})">${pats[pat]}<path d="M14 63 Q13 75 27 76 L29 67 Q20 67 14 63Z" fill="${toe}"/><path d="M51 58 Q60 62 57 70 Q54 78 43 77 Q48 67 51 58Z" fill="${toe}"/></g><rect x="11" y="6" width="38" height="15" rx="7.5" fill="#fff" stroke="#eadcc7" stroke-width="1.5"/><circle cx="17" cy="13" r="1.4" fill="#eadcc7"/><circle cx="25" cy="11" r="1.4" fill="#eadcc7"/><circle cx="34" cy="14" r="1.4" fill="#eadcc7"/><circle cx="42" cy="11" r="1.4" fill="#eadcc7"/></svg>`;
+  return `<svg width="${w}" height="${Math.round(w*1.35)}" viewBox="0 0 64 86" aria-hidden="true" style="flex:none;overflow:visible"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><path d="M30 7 q0 -6 5 -6" fill="none" stroke="#2b211c" stroke-width="2"/><path d="${shape}" fill="${body}"/><g clip-path="url(#${id})">${pats[pat]}<path d="M14 63 Q13 75 27 76 L29 67 Q20 67 14 63Z" fill="${toe}"/><path d="M51 58 Q60 62 57 70 Q54 78 43 77 Q48 67 51 58Z" fill="${toe}"/></g><rect x="11" y="6" width="38" height="15" rx="7.5" fill="#fff" stroke="#ecd7b9" stroke-width="1.5"/><circle cx="17" cy="13" r="1.4" fill="#ecd7b9"/><circle cx="25" cy="11" r="1.4" fill="#ecd7b9"/><circle cx="34" cy="14" r="1.4" fill="#ecd7b9"/><circle cx="42" cy="11" r="1.4" fill="#ecd7b9"/></svg>`;
 }
-const lights=()=>`<svg class="lights" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q100 22 200 4 Q300 22 400 4" fill="none" stroke="#1d2b3a" stroke-width="1.6"/>${[25,65,105,145,175,225,265,305,345,375].map((x,i)=>{const t=(x%200)/200,y=4+18*t*(1-t)*2;return `<ellipse cx="${x}" cy="${y+5}" rx="3.2" ry="5" fill="${['#e8508f','#f2c84b','#a9d8c3','#b9d3ef','#21508a'][i%5]}"/>`}).join('')}</svg>`;
+const lights=()=>`<svg class="lights" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q100 22 200 4 Q300 22 400 4" fill="none" stroke="#2b211c" stroke-width="1.6"/>${[25,65,105,145,175,225,265,305,345,375].map((x,i)=>{const t=(x%200)/200,y=4+18*t*(1-t)*2;return `<ellipse class="bulb" style="animation-delay:${(i*0.37)%2.4}s" cx="${x}" cy="${y+5}" rx="3.2" ry="5" fill="${['#e8473f','#ffc65a','#3f8a5a','#ff9d47','#ffe3a3'][i%5]}"/>`}).join('')}</svg>`;
 const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
   eye:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`};
 
 /* ---------- layout pieces ---------- */
-const ICO={clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f5f4a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21508a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
-  tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8508f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
-const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f2c84b"/></svg>Secret Santa</a>`;
-function topbar(backAct,backLabel){return `<div class="bar">${logo}${backAct?`<button class="back" data-act="${backAct}">← ${backLabel}</button>`:''}</div>`}
+const ICO={clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+  tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9353a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
+const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
+function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}">← ${backLabel}</button>`:''}</div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 function sheet({pic,title,help,body='',acts=''}){return `<div class="sheet"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
@@ -441,23 +512,36 @@ function homeView(){
   const list=Object.entries(saved).filter(([,x])=>x.name).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
   const cards=list.map(([id,x])=>{const info=S.home[id];if(info==='gone')return '';const e=info?.event;
     const role=x.ot?'Organiser':x.ref?'Referee':x.me?'Taking part':'';
-    const ppl=info?.people||[],st=e?.status,state=!e?'Loading…':{open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out'}[st];
+    const ppl=info?.people||[],st=e?.status,state=!e?'Loading…':statusWord(st);
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
       ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).join('');
-  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
+  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
     <div><h2 class="title s" style="margin-bottom:16px">Your exchanges</h2>${cards?`<div class="evlist">${cards}</div>`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}</div></div>`;
 }
-function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#e8508f'),title:'Name your exchange',help:'You can change these later.',
+function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later.',
   body:`<label class="field"><span class="label">Exchange name</span><input id="c-n" data-f="c.n" maxlength="80" value="${esc(c.n)}" placeholder="Team Christmas"></label>
   <div class="two"><label class="field"><span class="label">Exchange date</span><input id="c-d" data-f="c.d" type="date" value="${esc(c.d)}"></label><label class="field"><span class="label">Budget</span><input id="c-b" data-f="c.b" maxlength="30" value="${esc(c.b)}" placeholder="S$30"></label></div>
   <label class="field"><span class="label">Message to everyone (optional)</span><input id="c-m" data-f="c.m" maxlength="200" value="${esc(c.m)}" placeholder="Wrap it and bring it to the party"></label>`,
   acts:dots(0,2)+`<button class="btn" data-act="cnext">Next</button>`})}
-function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#21508a'),title:'Who checks the draw?',help:'The referee runs the draw and is the only one who sees every match.',
-  body:`<button class="opt ${c.ref==='invite'?'on':''}" data-act="cref" data-v="invite">${ICON.user('#e8508f')}<span><b>Someone else</b><span>You'll get a private invite to send them</span></span></button>
-  <button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#21508a')}<span><b>Me</b><span>You'll run the draw and see every match</span></span></button>`,
+function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#1f5a3f'),title:'Who checks the draw?',help:'The referee runs the draw and is the only one who sees every match.',
+  body:`<button class="opt ${c.ref==='invite'?'on':''}" data-act="cref" data-v="invite">${ICON.user('#c9353a')}<span><b>Someone else</b><span>You'll get a private invite to send them</span></span></button>
+  <button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#1f5a3f')}<span><b>Me</b><span>You'll run the draw and see every match</span></span></button>`,
   acts:dots(1,2)+`<button class="btn" data-act="create">Create exchange</button>`})}
 
+/* light switch: lights on = cosy cream, lights off = evergreen night */
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function switchUI(){const on=!isDark();
+  // drawn like the gifts and stockings: a sand-coloured plate, a little lever with a red knob, and sparkles for light
+  return `<button class="lightsw" data-act="lights" aria-pressed="${on}" aria-label="${on?'Turn the lights off':'Turn the lights on'}" title="${on?'Lights off':'Lights on'}"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+    <g transform="rotate(-4 19 23)"><path d="M10 5 Q19 3.2 28 5 Q32 6 32 11 L32.4 35 Q32.4 41 27 41.5 Q19 43 10.5 41.6 Q6 41 6 35.5 L5.6 11 Q5.8 6 10 5 Z" fill="${on?'#f4d3a1':'#e7c58e'}"/>
+    <circle cx="19" cy="8.2" r="1.6" fill="#d9a95b"/><circle cx="19" cy="37.8" r="1.6" fill="#d9a95b"/>
+    <rect x="15.5" y="16" width="7" height="14" rx="3.5" fill="#2b211c"/>
+    <g class="lever"><rect x="17.4" y="14" width="3.2" height="9.5" rx="1.6" fill="#fff7ea"/><circle cx="19" cy="14" r="2.8" fill="#c9353a"/></g></g>
+    ${on?'<g stroke="#f0b94a" stroke-width="2.2" stroke-linecap="round"><path d="M37 9 L41 6"/><path d="M38.5 16 L43.5 16"/><path d="M36.5 3.5 L37.5 1"/></g>'
+      :'<path d="M39 6l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#f0b94a"/><circle cx="42" cy="18" r="1.2" fill="#f2e3c3"/>'}
+  </svg></button>`;
+}
 /* help: a floating info button on every screen */
 function helpUI(){
   const btn=`<button class="helpbtn" data-act="help" aria-label="How it works" aria-expanded="${ui.help}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>`;
@@ -465,40 +549,43 @@ function helpUI(){
   const org=EID&&OT(),ref=EID&&isRef(),part=!org&&!ref;
   const sec=(open,title,items)=>`<details class="hsec" data-h="${title}" ${(ui.hopen[title]??open)?'open':''}><summary>${title}</summary><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
   return btn+`<div class="hwrap" data-act="helpclose"><div class="hsheet" role="dialog" aria-modal="true" aria-labelledby="h-t" data-stop="1">
-    <button class="hx" data-act="helpclose" aria-label="Close">×</button>
-    <h2 id="h-t" class="title">How it works</h2>
+    <div class="htop"><h2 id="h-t" class="title">How it works</h2><button class="hx" data-act="helpclose" aria-label="Close">×</button></div>
     <ol class="hsteps">
-      <li><span><b>Create.</b> The organiser starts an exchange and shares the join link.</span></li>
+      <li><span><b>Create.</b> The organiser starts an exchange, picks a passphrase and shares the join link.</span></li>
       <li><span><b>Join.</b> Everyone adds their name and wishlist, and saves their passphrase.</span></li>
       <li><span><b>Draw.</b> The organiser locks sign-ups, then the referee runs the draw and releases the matches.</span></li>
       <li><span><b>Reveal.</b> Tap <i>Reveal my match</i>. Only your person's stocking opens, with their wishlist inside.</span></li>
+      <li><span><b>Wrap up.</b> After gift day the organiser marks it done. The exchange stays here so you can look back.</span></li>
     </ol>
     ${sec(part||!EID,'Taking part',[
-      'Tap <b>Join the exchange</b>, add your name and wishlist (top 3 wishes, sizes, favourite colour, loves, things to avoid).',
-      "Save your passphrase somewhere safe. It's how you sign in on another device. If you forget it, the organiser can give you a new one.",
+      'Tap <b>Join the exchange</b>, add your name and wishlist: top 3 wishes, sizes, favourite colour, loves and things to avoid.',
+      "Save your passphrase somewhere safe. It's how you sign in on another device: tap <b>I've already joined</b> and paste it.",
       'This device remembers you, so next time just tap <b>Sign in as …</b>.',
       'You can <b>Edit my wishlist</b> any time, and <b>Leave</b> while sign-ups are open.',
-      "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret!"])}
+      "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret!",
+      'Once it says <b>All wrapped up</b>, you can still see who you had and their wishlist.'])}
     ${sec(org,'Organising',[
-      'Use <b>Copy join link</b> to invite people. You can see who has joined and read their wishlists.',
+      'Use <b>Copy join link</b> to invite people. You can see who has joined and read every wishlist, but never who has who.',
       'Set the date, budget and a note in <b>Event settings</b>.',
-      'Use <b>Keep these two apart</b> for people who shouldn\'t draw each other, like couples.',
-      'Pick a referee: send a private referee invite, or <b>Be the referee myself</b>.',
+      "Use <b>Keep these two apart</b> for people who shouldn't draw each other, like couples.",
+      'Pick a referee: send a private referee invite, or be the referee yourself.',
       'When everyone is in, tap <b>Lock sign-ups</b> so the referee can draw.',
-      "You get a passphrase too. If you also referee or take part, the same passphrase covers everything. On another device, tap <b>Sign in</b> at the bottom of the exchange.",
       'Someone forgot their passphrase? In <b>Event settings</b>, tap <b>New passphrase</b> next to their name and send it to them. Their wishlist and match stay the same.',
-      "You never see who has who. Keep your organiser passphrase and link private."])}
+      'After gift day, tap <b>Gift giving is done</b>. Changed your mind? Tap <b>Undo</b>.'])}
     ${sec(ref,'Refereeing',[
-      'Open your referee invite and tap <b>Get my referee passphrase</b>. Save it.',
+      "Open your referee invite and set up your passphrase. If you're the organiser too, it uses the one you already have.",
       'Once sign-ups are locked, tap <b>Run the draw</b> and check the results: everyone gives once, gets once, nobody draws themselves, and kept-apart pairs are respected.',
       'Happy? Tap <b>Release matches</b> so everyone can reveal theirs.',
-      'On another device, tap <b>Sign in</b> at the bottom of the exchange. If you also take part, your one passphrase covers both.',
       "You can see every match, so keep it to yourself. You can still join, but you'll know who's buying for you."])}
-    ${sec(false,'Privacy and passphrases',[
+    ${sec(false,'One passphrase for everything',[
+      "You have one passphrase per exchange. If you organise, referee and take part, the same one covers all three.",
+      'On another device, tap <b>Sign in</b> at the bottom of the exchange, or <b>I\'ve already joined</b>. One passphrase signs you in to every role you have.'])}
+    ${sec(false,'Privacy',[
       'Matches are scrambled in your browser before they are saved, so only the right person can read theirs.',
-      'Forgot your passphrase? Ask the organiser for a new one. You pick your own when you sign in, and your wishlist and match stay the same.',
-      "The organiser never sees your passphrase. They can only give you a temporary one, which you replace straight away.",
-      'Using a new device? Tap <b>I\'ve already joined</b> and sign in with your name and passphrase.'])}
+      "The organiser never sees your passphrase. If you forget it, they can give you a temporary one, which you swap for your own when you sign in."])}
+    ${sec(false,'Little extras',[
+      'Flick the <b>light switch</b> in the bottom-left corner for the evening look. Your device remembers it.',
+      'Tap the <b>i</b> button any time to open this guide again.'])}
   </div></div>`;
 }
 /* event page */
@@ -509,7 +596,7 @@ function eventView(){
   const tabs=roles.length>1?`<div class="tabs" role="tablist">${roles.map(r=>`<button role="tab" aria-selected="${ui.tab===r}" class="${ui.tab===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}</button>`).join('')}</div>`:'';
   const cd=countdown(e.date),cta=roles.length===1&&!S.me;
   const dateTxt=e.date?new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Not set';
-  const count=!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today!</span></div>`
+  const count=e.status==='done'?`<div class="count"><span class="ck">Gift day</span><span class="cbig">All wrapped up</span></div>`:!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today!</span></div>`
     :`<div class="count"><span class="ck">Gift day in</span><div class="cd"><div><b>${cd.days}</b><span>${cd.days===1?'day':'days'}</span></div><div><b>${String(cd.hours).padStart(2,'0')}</b><span>hours</span></div><div><b>${String(cd.mins).padStart(2,'0')}</b><span>mins</span></div></div></div>`;
   const left=`<div class="evhead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
     ${cta?partStatus():''}
@@ -523,18 +610,18 @@ function eventView(){
 }
 /* member home: the stockings take centre stage, details sit to the side */
 function memberView(e,cd,dateTxt){
-  const m=S.me,rel=e.status==='released',ppl=S.people;
+  const m=S.me,rel=isOut(e.status),done=e.status==='done',ppl=S.people;
   let msg,act='';
-  if(rel&&ui.mine){msg=`<div class="mbuy ${ui.swing?'swing':''}"><span>You're buying for</span><b>${esc(ui.mine)}</b></div>`;act=`<p class="smsg">Tap their glowing stocking to open the wishlist.</p>`}
+  if(rel&&ui.mine){msg=`${done?`<p class="smsg">The gifts have been exchanged. Hope you loved yours, ${esc(m.name)}!</p>`:''}<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>`;act=done?'':`<p class="smsg">Tap their glowing stocking to open the wishlist.</p>`}
   else if(rel&&m.waiting)msg=`<p class="smsg">Your match is on its way, ${esc(m.name)}. The referee will re-send it to your new passphrase soon.</p>`;
-  else if(rel){msg=`<p class="smsg">Your match is ready, ${esc(m.name)}. Only you can see it.</p>`;act=`<button class="btn sbtn" data-act="reveal">Reveal my match</button>`}
+  else if(rel){msg=done?`<p class="smsg">The gifts have been exchanged. You can still look back at who you had, ${esc(m.name)}.</p>`:`<p class="smsg">Your match is ready, ${esc(m.name)}. Only you can see it.</p>`;act=`<button class="btn sbtn" data-act="reveal">Reveal my match</button>`}
   else msg=`<p class="smsg">You're in, ${esc(m.name)}! When the matches are out, your person's stocking will light up.</p>`;
   const grid=ppl.length?sockGrid(ppl,nm=>{
     if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===m.name)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
     if(nm===m.name)return {can:true,you:true};
     return {};
   },72):'';
-  const left=!cd?'Date not set':cd.past?"It's today!":`${cd.days} ${cd.days===1?'day':'days'} to go`;
+  const left=done?'All done':!cd?'Date not set':cd.past?"It's today!":`${cd.days} ${cd.days===1?'day':'days'} to go`;
   return `<div class="mgrid">
     <section class="stage">
       <div class="evhead shead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1></div></div>
@@ -545,7 +632,7 @@ function memberView(e,cd,dateTxt){
       <div class="mfacts">
         <div>${ICO.cal}<span><b>${esc(dateTxt)}</b><i>exchange date</i></span></div>
         <div>${ICO.tag}<span><b>${e.budget?esc(e.budget):'Any'}</b><i>budget</i></span></div>
-        <div>${ICO.clock}<span><b>${left}</b><i>until gift day</i></span></div>
+        <div>${ICO.clock}<span><b>${left}</b><i>${done?'gift day':'until gift day'}</i></span></div>
       </div>
       ${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}
       <button class="btn alt" data-act="go" data-s="wish">Edit my wishlist</button>
@@ -553,12 +640,13 @@ function memberView(e,cd,dateTxt){
     </aside>
   </div>`;
 }
-const statusWord=s=>({open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out'}[s]||'');
+const statusWord=s=>({open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out',done:'All wrapped up'}[s]||'');
+const isOut=s=>s==='released'||s==='done';
 function sockGrid(names,opt,size=58){
   return lights()+`<div class="socks">${names.map(nm=>{const o=opt(nm);return `<button class="sock ${o.can?'can':''} ${o.cls||''}" ${o.can?`data-act="open" data-n="${esc(nm)}"`:'tabindex="-1" aria-disabled="true"'} aria-label="${esc(nm)}${o.can?': open wishlist':''}">${o.badge?`<span class="badge">${o.badge}</span>`:o.you?`<span class="you">you</span>`:''}${stocking(nm,size)}<span class="nm">${esc(nm)}</span><span class="st2">${o.sub||''}</span></button>`}).join('')}</div>`;
 }
 function partTeam(){
-  const ppl=S.people,me=S.me?.name,rel=S.ev.status==='released';
+  const ppl=S.people,me=S.me?.name,rel=isOut(S.ev.status);
   let hint;
   if(!S.me)hint='One stocking per person. Join to hang yours.';
   else if(!rel)hint="When the matches are out, only your person's stocking will open. Tap yours to see your own wishlist.";
@@ -573,8 +661,8 @@ function partTeam(){
 function partStatus(){
   const e=S.ev,m=S.me;
   if(m){
-    if(e.status==='released'){
-      if(ui.mine)return `<div class="status"><div class="match ${ui.swing?'swing':''}">${stocking(ui.mine,48)}<div><div class="lb">${esc(m.name)}, you're buying for</div><div class="who">${esc(ui.mine)}</div></div></div><button class="btn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
+    if(isOut(e.status)){
+      if(ui.mine)return `<div class="status"><div class="match ${ui.swing?'swing':''}">${stocking(ui.mine,48)}<div><div class="lb">${esc(m.name)}, ${e.status==='done'?'you gave to':"you're buying for"}</div><div class="who">${esc(ui.mine)}</div></div></div><button class="btn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
       if(m.waiting)return `<div class="status"><div class="st">Your match is on its way</div><div class="sh">The referee will re-send it to your new passphrase soon.</div></div>`;
       return `<div class="status"><div class="st">Your match is ready, ${esc(m.name)}</div><div class="sh">Only you can see who it is.</div><button class="btn" data-act="reveal">Reveal my match</button></div>`;
     }
@@ -583,7 +671,8 @@ function partStatus(){
   const refNote=isRef()?`<div class="sh">As referee you'll also see who's buying for you.</div>`:'';
   const mine=saved[EID]?.me;
   const art=`<div class="ctaart">${stocking(mine||'you',46)}${stocking('a'+(mine||'x'),40)}${stocking('b'+(mine||'y'),46)}</div>`;
-  if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${e.status==='released'?' and your match':''}.</div><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div>`;
+  if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div>`;
+  if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
   if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
   return `<div class="status cta">${art}<div class="st">’Tis the season to be giving!</div><div class="sh">Add your wishlist in under a minute.</div>${refNote}<button class="btn" data-act="go" data-s="join1">Join the exchange</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div>`;
 }
@@ -625,7 +714,7 @@ function wishSheet(joining){
 }
 
 /* join and sign-in steps */
-function join1(){return sheet({pic:tagSVG('HELLO','#e8508f'),title:'Who are you?',help:'Your name goes on your stocking.',
+function join1(){return sheet({pic:tagSVG('HELLO','#c9353a'),title:'Who are you?',help:'Your name goes on your stocking.',
   body:`<label class="field"><span class="label">Your name</span><input id="j-n" data-f="name" maxlength="40" autocomplete="name" value="${esc(ui.name)}" placeholder="Your name"></label>`,
   acts:dots(0,4)+`<button class="btn" data-act="namenext">Next</button>`})}
 function join3(){if(sess.k&&!ui.forceNew)return sheet({pic:keySVG,title:'Same passphrase',help:"You already have a passphrase for this exchange on this device, so you'll use that one to take part too.",
@@ -639,7 +728,7 @@ function savedView(){const c=ui.savedCard,role={p:'Name',ref:'Role',org:'Role'}[
   return sheet({pic:keySVG,title:'Keep it safe',help,
   body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${role}</span><b>${who}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
   acts:(c.role==='p'&&!c.repass?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
-function signinView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Welcome back',help:'Use the passphrase you saved. It signs you in to every role you have here. Forgot it? Ask the organiser for a new one.',
+function signinView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Welcome back',help:'Use the passphrase you saved. It signs you in to every role you have here. Forgot it? Ask the organiser for a new one.',
   body:`<label class="field"><span class="label">Your name</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>
   <label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="signin">Sign in</button>`})}
@@ -650,14 +739,15 @@ function orgStatus(){
   const e=o.event,st=e.status,ppl=o.people.filter(p=>p.status==='joined'),rev=ppl.filter(p=>p.revealed).length,d=o.draw;
   let k='Next step',t,sub='',act='';
   if(!e.refClaimed){
-    if(e.refMode==='self'){t='Set up your referee passphrase';sub='You chose to check the draw yourself.';act=`<button class="btn" data-act="tab" data-t="ref">Set it up</button>`}
+    if(e.refMode==='self'){t='Finish setting up as referee';sub='You chose to check the draw yourself.';act=`<button class="btn" data-act="tab" data-t="ref">Set it up</button>`}
     else if(saved[EID]?.code){t='Send your referee their invite';sub='Whoever opens it first becomes the referee, so send it to them alone.';act=`<button class="btn" data-act="copyinvite">Copy referee invite</button>`}
     else{t='Make a referee invite';act=`<button class="btn" data-act="newcode">Make invite</button>`}
   }else if(st==='open'&&ppl.length<3){t='Invite everyone';sub=`${ppl.length} joined. You need at least 3.`;act=`<button class="btn" data-act="copyjoin">Copy join link</button>`}
   else if(st==='open'){t='Lock sign-ups when everyone’s in';sub=`${ppl.length} joined.`;act=`<div class="btnrow"><button class="btn" data-act="lock">Lock sign-ups</button><button class="btn alt" data-act="copyjoin">Copy join link</button></div>`}
   else if(st==='locked'){k='Waiting';t='Your referee is running the draw';act=`<div class="links" style="justify-content:flex-start"><button class="lnk" data-act="unlock">Reopen sign-ups</button></div>`}
   else if(st==='drawn'){k='Waiting';t='Your referee is checking the draw'}
-  else{k='Matches are out';t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
+  else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='Everyone can still look back at their match and the wishlists.';act=`<div class="links" style="justify-content:flex-start"><button class="lnk" data-act="undone">Not done yet? Undo</button></div>`}
+  else{k='Matches are out';t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div><button class="btn alt" data-act="markdone">${ui.confirm==='done'?'Tap again to confirm':'Gift giving is done'}</button>`}
   let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ The draw passed every check':'✗ A check failed. Your referee needs to re-draw.'}${d.round>1?` · round ${d.round}`:''}</div>`}
   return `<div class="status"><p class="eyebrow" style="margin:0">${k}</p><div class="st" style="margin-top:-8px">${t}</div>${sub?`<div class="sh">${sub}</div>`:''}${act}${chk}<div class="links" style="justify-content:flex-start;margin-top:-6px"><button class="lnk" data-act="go" data-s="settings">Event settings</button></div></div>`;
 }
@@ -700,24 +790,25 @@ function refStatus(){
   if(st==='open'){k='Waiting';t='The organiser will lock sign-ups';sub=`${ppl.length} joined so far.`}
   else if(st==='locked'){t='Run the draw';sub=`${ppl.length} people${R.excl.length?`, ${R.excl.length} pair${R.excl.length>1?'s':''} kept apart`:''}.`;act=`<button class="btn" data-act="draw">Run the draw</button>`}
   else if(st==='drawn'){t='Check the draw, then release it';sub='Releasing lets everyone open their match. It can’t be redone after that.';act=`<button class="btn" data-act="release">Release matches</button>`}
+  else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='The pairs stay here for you to look back on.'}
   else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
-  const wt=(st==='drawn'||st==='released')?ppl.filter(p=>p.reset).map(p=>p.name):[];if(wt.length)sub+=`${sub?' ':''}Waiting for ${esc(wt.join(', '))} to choose a new passphrase. Their match is re-sent automatically.`;
+  const wt=(st==='drawn'||isOut(st))?ppl.filter(p=>p.reset).map(p=>p.name):[];if(wt.length)sub+=`${sub?' ':''}Waiting for ${esc(wt.join(', '))} to choose a new passphrase. Their match is re-sent automatically.`;
   let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ Every check passed: one gift each way, nobody drew themselves, kept-apart pairs respected':'✗ A check failed. Re-draw before releasing.'}</div>`}
   return `<div class="status"><p class="eyebrow" style="margin:0">${k}</p><div class="st" style="margin-top:-8px">${t}</div>${sub?`<div class="sh">${sub}</div>`:''}${act}${chk}<div class="links" style="justify-content:flex-start;margin-top:-6px">${st==='drawn'?`<button class="lnk" data-act="redraw">${ui.confirm==='redraw'?'Tap again to re-draw':'Re-draw'}</button>`:''}<button class="lnk mute" data-act="refsignout">Sign out as referee</button></div></div>`;
 }
 function refTeam(){
   if(!S.ref)return partTeam();
   const R=S.ref,st=R.event.status,ppl=R.people;
-  if(ui.pairs&&(st==='drawn'||st==='released'))return `<h2>Who gives to whom <span>${ui.pairs.length} pairs</span></h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
+  if(ui.pairs&&(st==='drawn'||isOut(st)))return `<h2>Who gives to whom <span>${ui.pairs.length} pairs</span></h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
   return `<h2>The stockings <span>${ppl.length} hung</span></h2><p class="hint">As referee you can open every wishlist.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>({can:true,sub:wishEmpty(parseWish(ppl.find(p=>p.name===nm)?.wish))?'no wishlist':''})):'<p class="help">No stockings yet.</p>'}`;
 }
 function orgPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:'Use it to sign in on any device. If you also referee or take part, this same passphrase covers those too.',
   body:`<div class="pass" aria-live="polite">${esc(ui.orgPass)}</div><div class="links"><button class="lnk" data-act="orgpassanother">↻ Show me another</button></div>${saved[EID]?.orgPass?'<p class="note2" style="text-align:center">This replaces your old organiser passphrase and link.</p>':''}`,
   acts:`<button class="btn" data-act="orgpassuse">Use this one</button>${saved[EID]?.needOrgPass?'<button class="lnk" data-act="orgpassskip">Skip for now</button>':''}`})}
-function orgSignView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function orgSignView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="o-p" data-f="orgSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.orgSign||'')}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="orgsignin">Sign in</button>`})}
-function refSignView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function refSignView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="r-p" data-f="refSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.refSign)}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="refsignin">Sign in</button>`})}
 function repassView(){return sheet({pic:keySVG,title:'Pick your own passphrase',help:'The organiser gave you a temporary one. Choose a new one that only you know.',
@@ -765,7 +856,7 @@ async function load(){
   if(sess.r)jobs.push(api('ref',{eid:EID,auth:sess.r.auth}).then(r=>{S.ref=r}).catch(e=>{if(e.status===403){delete sess.r;keepSess()}S.ref=null}));
   await Promise.all(jobs);
   if(S.ref?.refList&&sess.r){try{const m=await unseal(sess.r.priv,S.ref.refList);ui.pairs=m.eid===EID&&m.round===S.ref.draw?.round?m.pairs:null}catch{ui.pairs=null}}else ui.pairs=null;
-  if(S.ref&&ui.pairs&&sess.r&&['drawn','released'].includes(S.ref.event.status)){
+  if(S.ref&&ui.pairs&&sess.r&&['drawn','released','done'].includes(S.ref.event.status)){
     const need=S.ref.people.filter(p=>!p.hasMatch&&!p.reset),seals={},round=S.ref.draw?.round;
     for(const p of need){const pr=ui.pairs.find(([g])=>g===p.name);if(pr)seals[p.id]=await seal(p.pub,{eid:EID,round,to:pr[1]})}
     if(Object.keys(seals).length){try{const r=await api('refReseal',{eid:EID,auth:sess.r.auth,seals});if(r.n){toast(`Re-sent ${r.n} ${r.n>1?'matches':'match'} after a passphrase reset.`);S.ref=await api('ref',{eid:EID,auth:sess.r.auth})}}catch{}}
@@ -787,6 +878,8 @@ const acts={
   go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);if(s==='signin'&&!ui.signName&&saved[EID]?.me)ui.signName=saved[EID].me;ui.screen=s;ui.confirm=null},
   forgetme(){if(saved[EID]){delete saved[EID].me;keepSaved()}ui.signName=''},
   tab({t}){ui.tab=t;ui.confirm=null},
+  lights(){const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+    try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
   help(){ui.help=!ui.help},
   helpclose(){ui.help=false},
   open({n}){ui.noteFor=n;ui.screen='note'},
@@ -868,6 +961,8 @@ const acts={
     await api('orgExcl',{eid:EID,ot:OT(),excl});await load()},
   async exdel({i}){await api('orgExcl',{eid:EID,ot:OT(),excl:S.org.excl.filter((_,k)=>k!==+i)});await load()},
   async lock(){await api('orgStatus',{eid:EID,ot:OT(),to:'locked'});toast('Sign-ups locked. Over to your referee.');await load()},
+  async markdone(){if(ui.confirm!=='done'){ui.confirm='done';return}ui.confirm=null;await api('orgStatus',{eid:EID,ot:OT(),to:'done'});toast('Marked as done. Merry Christmas!');await load()},
+  async undone(){await api('orgStatus',{eid:EID,ot:OT(),to:'released'});toast('Back to “matches are out”');await load()},
   async unlock(){await api('orgStatus',{eid:EID,ot:OT(),to:'open'});toast('Sign-ups reopened');await load()},
   del(){ui.confirm='del'},nope(){ui.confirm=null},
   async delyes(){await api('orgDelete',{eid:EID,ot:OT()});delete saved[EID];keepSaved();LS.del('sess.'+EID);location.href=ORIGIN},
@@ -916,10 +1011,24 @@ app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const
 app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='INPUT')return;const scope=ev.target.closest('.sheet,.status,.panel');const b=scope?.querySelector('.btn:not(.alt)');if(b){ev.preventDefault();b.click()}});
 function render(){
   const a=document.activeElement,fid=a&&app.contains(a)?(a.id||a.dataset.f):null;
-  app.innerHTML=view()+helpUI();
+  app.innerHTML=view()+helpUI()+switchUI();
   const key=(ui.screen||'main')+(ui.savedCard?'saved':'')+(ui.noteFor||'');if(key!==lastScreen){lastScreen=key;window.scrollTo(0,0)}
   if(fid)(document.getElementById(fid)||app.querySelector(`[data-f="${fid}"]`))?.focus({preventScroll:true});
 }
+/* ---------- gentle snowfall (skipped when reduced motion is on) ---------- */
+(()=>{const c=document.getElementById('snow');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const x=c.getContext('2d');let W=0,H=0,F=[],last=0,on=true;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(90,Math.max(30,W*H/16000)));while(F.length<n)F.push(flake(true));F.length=n};
+  const flake=init=>({x:Math.random()*W,y:init?Math.random()*H:-8,r:1.4+Math.random()*2.6,v:.25+Math.random()*.7,s:Math.random()*6.28,w:.4+Math.random()*.8,o:.55+Math.random()*.4});
+  const tick=t=>{if(!on)return;const dt=Math.min(3,(t-(last||t))/16.7);last=t;x.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt*(0.6+f.r/3);f.s+=0.012*dt;f.x+=Math.sin(f.s)*f.w*.35*dt;
+      if(f.y>H+6){Object.assign(f,flake(false))}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
+      x.beginPath();x.arc(f.x+.3,f.y+.6,f.r*1.08,0,6.283);x.fillStyle=`rgba(170,110,60,${f.o*.38})`;x.fill();
+      x.beginPath();x.arc(f.x,f.y-.4,f.r*.92,0,6.283);x.fillStyle=`rgba(255,255,255,${f.o})`;x.fill()}
+    requestAnimationFrame(tick)};
+  addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{on=document.visibilityState==='visible';if(on){last=0;requestAnimationFrame(tick)}});
+  size();requestAnimationFrame(tick)})();
 if(EID&&saved[EID]?.needOrgPass&&saved[EID]?.ot){ui.screen='orgpass';ui.orgPass=newPass()}
 render();
 if(EID)load();else loadHome();
