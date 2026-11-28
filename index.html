@@ -445,7 +445,7 @@ function homeView(){
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
       ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).join('');
-  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Everyone hangs a stocking. Only one opens for you: the person you're buying for.</p><button class="btn" data-act="start">Start an exchange</button></div>
+  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
     <div><h2 class="title s" style="margin-bottom:16px">Your exchanges</h2>${cards?`<div class="evlist">${cards}</div>`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}</div></div>`;
 }
 function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#e8508f'),title:'Name your exchange',help:'You can change these later.',
