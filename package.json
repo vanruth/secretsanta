@@ -1,0 +1,7 @@
+{
+  "name": "secret-santa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Secret Santa with an external referee, stored in Notion",
+  "engines": { "node": ">=18" }
+}

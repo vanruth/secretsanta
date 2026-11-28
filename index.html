@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and quiet, festive but editorial: a well-made gift tag, not a party flyer.
+   IDEA: a parcel table. Each person's match is a sealed tag only they can turn over.
+   PICTURE: a garland of hanging tags across the band, and one large cut-card tag with a gold string that holds your match.
+   COLOUR and TYPE: fir green field, snow white, one cranberry accent, gold thread. Jost light titles, Jost regular text.
+   LAYOUT: green band with event name and progress; below, your tag beside the organiser or referee desk; one column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1714);--ink:light-dark(#16201c,#edf2ef);--mute:light-dark(#56655e,#9fb2a9);
+--line:light-dark(#dbe3de,#28382f);--paper:light-dark(#f1f5f2,#16241e);
+--fir:light-dark(#1c4a3a,#123227);--onfir:#f3f7f4;--berry:light-dark(#b3223a,#ea5d6d);--onberry:light-dark(#ffffff,#1c070b);
+--gold:#c9a24a;--ok:light-dark(#1d7449,#62d49c);--bad:light-dark(#b3223a,#ff8a96)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}.narrow{max-width:720px;margin:0 auto}
+a{color:inherit}
+h1{font-weight:300;font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-weight:500;font-size:20px;margin:0}
+h3{font-weight:500;font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.small{font-size:14px}.mute{color:var(--mute)}
+.top{background:var(--fir);color:var(--onfir);padding-top:0}
+.garland{display:block;width:calc(100% + 10vw + 32px);height:76px;margin:0 calc(-5vw - 16px) 8px}
+.lead{font-size:17px;max-width:62ch;margin-top:12px;color:rgba(243,247,244,.86)}
+.home{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;color:rgba(243,247,244,.85)}
+.meta{margin-top:10px;font-size:17px;color:rgba(243,247,244,.88)}.meta span{white-space:nowrap}
+.memo{margin-top:8px;max-width:62ch;color:rgba(243,247,244,.8);font-style:italic}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.steps li{padding:4px 12px;border-radius:999px;border:1px solid rgba(243,247,244,.28);font-size:14px;color:rgba(243,247,244,.66)}
+.steps li.done{color:#fff;border-color:var(--gold)}.steps li.now{background:var(--gold);border-color:var(--gold);color:#1b1a14}
+.who{margin-top:14px;font-size:14px;color:rgba(243,247,244,.82)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.col{display:grid;gap:20px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.panel.soft{background:var(--paper);border-color:transparent}
+.ph{display:grid;gap:4px;margin-bottom:12px}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.berry{background:var(--berry);border-color:var(--berry);color:var(--onberry)}.btn.berry:hover{filter:brightness(1.08)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--mute);padding-inline:10px}.btn.quiet:hover{color:var(--ink)}
+.btn.x{min-height:40px;min-width:44px;padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{resize:vertical}
+input[readonly]{background:var(--paper);color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;color:var(--ink);font-size:16px}
+.choice input{width:20px;min-height:20px;margin-top:3px;flex:none;accent-color:var(--berry)}
+.choice small{display:block;color:var(--mute);font-size:14px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list a{text-decoration:none}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);color:var(--mute);white-space:nowrap}
+.pill.ok{color:var(--ok)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1}
+.tabs .on{background:var(--fir);border-color:var(--fir);color:var(--onfir)}
+.tagbox{position:relative;padding:6px 0 6px 30px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.tagbox::before{content:"";position:absolute;left:0;top:calc(50% - 22px);width:70px;height:2px;background:var(--gold);transform:rotate(18deg);transform-origin:left;z-index:1}
+.tag{position:relative;min-height:230px;padding:30px 30px 30px 82px;background:var(--paper);color:var(--ink);clip-path:polygon(46px 0,100% 0,100% 100%,46px 100%,0 50%);border-radius:0 18px 18px 0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tag::before{content:"";position:absolute;left:26px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px var(--gold)}
+.tag .lab{font-size:14px;color:var(--mute)}
+.tag .big{font-size:clamp(32px,5vw,46px);font-weight:400;line-height:1.05;overflow-wrap:anywhere}
+.tag.hot{background:var(--berry);color:var(--onberry)}.tag.hot .lab{color:inherit;opacity:.85}
+.tag.swing{animation:swing .9s cubic-bezier(.2,.7,.3,1)}
+@keyframes swing{0%{transform:rotateY(90deg)}60%{transform:rotateY(-8deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.tag.swing{animation:none}}
+.wishout{white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:14px 16px;margin:8px 0 0}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:15px}
+.checks li.ok{color:var(--ok)}.checks li.bad{color:var(--bad);font-weight:500}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.alert{border-left:3px solid var(--berry);padding:8px 12px;background:var(--paper);border-radius:0 10px 10px 0;font-size:15px;margin:10px 0}
+.linkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}#toast.err{background:var(--berry);color:var(--onberry)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.tag{padding:24px 20px 24px 70px;min-height:200px}.tagbox{padding-left:18px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<div id="app"><header class="band top"><div class="wrap" style="padding-top:40px"><h1>Secret Santa</h1><p class="lead">Loading…</p></div></header></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const app=document.getElementById('app'),toastEl=document.getElementById('toast');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=['open','locked','drawn','released'],STL=['Sign-ups open','Sign-ups locked','Drawn','Matches released'];
+const EID=new URLSearchParams(location.search).get('e');
+const ORIGIN=location.origin+location.pathname;
+const LS={get(k,d){try{const v=localStorage.getItem('santa.'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('santa.'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('santa.'+k)}catch{}}};
+let saved=LS.get('saved',{});               // eid -> {name, ot, code, roles}
+let sess=EID?LS.get('sess.'+EID,{}):{};    // {p:{name,auth,priv}, r:{auth,priv}}
+const keepSaved=()=>LS.set('saved',saved),keepSess=()=>LS.set('sess.'+EID,sess);
+const S={ev:null,people:[],org:null,ref:null,me:null,err:'',loaded:false};
+const F={tab:'join',refMode:'invite'};       // form fields, bound by data-f
+const ui={editing:false,pairs:null,mine:null,swing:false,confirm:null};
+
+/* ---------- hash: #org=TOKEN, #ref=CODE, #referee ---------- */
+const H=Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(kv=>{const i=kv.indexOf('=');return i<0?[kv,true]:[kv.slice(0,i),decodeURIComponent(kv.slice(i+1))]}));
+if(EID&&H.org){saved[EID]={...(saved[EID]||{}),ot:H.org};keepSaved();history.replaceState(null,'',location.pathname+location.search)}
+const OT=()=>EID&&saved[EID]?.ot;
+const REFCODE=H.ref&&H.ref!==true?H.ref:null;
+const wantsRef=()=>!!(REFCODE||H.referee||sess.r||(EID&&saved[EID]?.ref));
+
+/* ---------- crypto ---------- */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64u=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64u=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const EC={name:'ECDH',namedCurve:'P-256'};
+async function aesSeal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return b64u(iv)+'.'+b64u(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj))))}
+async function aesOpen(key,s){const [iv,c]=String(s).split('.');return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64u(iv)},key,ub64u(c))))}
+async function kdf(pass,salt){
+  const base=await crypto.subtle.importKey('raw',te.encode(pass.normalize('NFKC')),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub64u(salt),iterations:600000},base,512));
+  return {wrap:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),auth:b64u(bits.slice(32))};
+}
+async function newIdentity(pass){
+  const salt=b64u(crypto.getRandomValues(new Uint8Array(16))),{wrap,auth}=await kdf(pass,salt);
+  const kp=await crypto.subtle.generateKey(EC,true,['deriveKey']);
+  const pub=await crypto.subtle.exportKey('jwk',kp.publicKey),priv=await crypto.subtle.exportKey('jwk',kp.privateKey);
+  return {salt,auth,pub:JSON.stringify({x:pub.x,y:pub.y}),key:await aesSeal(wrap,priv),priv};
+}
+const importPub=(x,y)=>crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x,y,ext:true},EC,false,[]);
+async function seal(pubStr,obj){
+  const {x,y}=JSON.parse(pubStr),pk=await importPub(x,y),eph=await crypto.subtle.generateKey(EC,true,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'ECDH',public:pk},eph.privateKey,{name:'AES-GCM',length:256},false,['encrypt']);
+  const ej=await crypto.subtle.exportKey('jwk',eph.publicKey);return ej.x+'.'+ej.y+'.'+await aesSeal(k,obj);
+}
+async function unseal(priv,s){
+  const [x,y,iv,c]=String(s).split('.');
+  const sk=await crypto.subtle.importKey('jwk',priv,EC,false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'ECDH',public:await importPub(x,y)},sk,{name:'AES-GCM',length:256},false,['decrypt']);
+  return aesOpen(k,iv+'.'+c);
+}
+const pubOf=priv=>JSON.stringify({x:priv.x,y:priv.y});
+
+/* ---------- draw ---------- */
+const rint=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const badSet=x=>new Set((x||[]).flatMap(p=>[p.a+'>'+p.b,p.b+'>'+p.a]));
+function pickPairs(mem,x){
+  const bad=badSet(x);
+  for(let t=0;t<4000;t++){const s=shuffle(mem.slice());const p=s.map((g,i)=>[g,s[(i+1)%s.length]]);if(p.every(([g,r])=>!bad.has(g+'>'+r)))return p}
+  for(let t=0;t<20000;t++){const r=shuffle(mem.slice());const p=mem.map((g,i)=>[g,r[i]]);if(p.every(([g,y])=>g!==y&&!bad.has(g+'>'+y)))return p}
+  return null;
+}
+function verify(mem,pairs,x){
+  const bad=badSet(x),g=new Set(pairs.map(p=>p[0])),r=new Set(pairs.map(p=>p[1]));
+  return {gives:pairs.length===mem.length&&g.size===mem.length&&mem.every(u=>g.has(u)),gets:r.size===mem.length&&mem.every(u=>r.has(u)),noSelf:pairs.every(([a,b])=>a!==b),excl:pairs.every(([a,b])=>!bad.has(a+'>'+b))};
+}
+
+/* ---------- api ---------- */
+async function api(action,body={}){
+  let r;try{r=await fetch('/api/santa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body})})}
+  catch{throw new Error("Can't reach the server. Check your connection and try again.")}
+  const j=await r.json().catch(()=>({error:'The server sent an unexpected reply.'}));
+  if(!r.ok){const e=new Error(j.error||'Something went wrong.');e.status=r.status;throw e}
+  return j;
+}
+
+/* ---------- helpers ---------- */
+const fmtDate=d=>{if(!d)return '';try{return new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
+const when=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+let tt=0;function toast(m,err){toastEl.textContent=m;toastEl.className='show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>toastEl.className='',err?6000:2800)}
+async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok||'Copied.')}catch{toast('Copying was blocked. Select the link and copy it by hand.',true)}}
+const v=id=>(document.getElementById(id)?.value??'').trim();
+function passOK(a,b){if(a.length<10)throw new Error('Use a passphrase of at least 10 characters, like three short words.');if(b!=null&&a!==b)throw new Error("The two passphrases don't match.")}
+const garland=()=>{const fills=['var(--berry)','#f3f7f4','var(--gold)','var(--berry)'];let t='';
+  [150,450,750,1050].forEach((x,i)=>{t+=`<g transform="translate(${x} 33) rotate(${[-6,4,-3,7][i]})"><line x1="0" y1="0" x2="0" y2="12" stroke="var(--gold)" stroke-width="1.5"/><polygon points="-13,22 0,12 13,22 13,58 -13,58" fill="${fills[i]}"/><circle cx="0" cy="21" r="2.6" fill="var(--fir)"/></g>`});
+  return `<svg class="garland" viewBox="0 0 1200 76" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6 Q150 60 300 6 Q450 60 600 6 Q750 60 900 6 Q1050 60 1200 6" fill="none" stroke="var(--gold)" stroke-width="1.5"/>${t}</svg>`};
+const tag=(lab,body,hot,swing)=>`<div class="tagbox"><div class="tag ${hot?'hot':''} ${swing?'swing':''}"><span class="lab">${lab}</span>${body}</div></div>`;
+const linkRow=(label,url,act)=>`<label>${label}</label><div class="linkrow"><input readonly value="${esc(url)}" aria-label="${esc(label)}"><button class="btn x" data-act="${act}">Copy</button></div>`;
+const joinLink=()=>ORIGIN+'?e='+EID,orgLink=()=>ORIGIN+'?e='+EID+'#org='+OT(),refLink=()=>ORIGIN+'?e='+EID+'#ref='+saved[EID]?.code;
+const checkList=c=>`<ul class="checks">${[['Everyone gives exactly one gift',c.gives],['Everyone receives exactly one gift',c.gets],['Nobody drew themselves',c.noSelf],['No kept-apart pairs matched',c.excl],["Every match is locked to its owner's key",c.keys]].map(([t,ok])=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✗'} ${t}</li>`).join('')}</ul>`;
+
+/* ---------- views ---------- */
+function view(){
+  if(!EID)return homeView();
+  if(S.err&&!S.ev)return `<header class="band top">${garland()}<div class="wrap"><a class="home" href="${ORIGIN}">← Secret Santa</a><h1>Can't open this event</h1><p class="lead">${esc(S.err)}</p></div></header>`;
+  if(!S.ev)return `<header class="band top">${garland()}<div class="wrap"><h1>Secret Santa</h1><p class="lead">Loading the event…</p></div></header>`;
+  const e=S.ev,idx=Math.max(0,ST.indexOf(e.status));
+  return `<header class="band top">${garland()}<div class="wrap"><a class="home" href="${ORIGIN}">← Secret Santa</a><h1>${esc(e.name)}</h1>
+    <p class="meta">${[e.date&&`<span>${fmtDate(e.date)}</span>`,e.budget&&`<span>Budget ${esc(e.budget)}</span>`,`<span>${S.people.length} taking part</span>`].filter(Boolean).join(' · ')}</p>
+    ${e.note?`<p class="memo">${esc(e.note)}</p>`:''}
+    <ol class="steps" aria-label="Event progress">${ST.map((s,i)=>`<li class="${i<idx?'done':i===idx?'now':''}">${STL[i]}</li>`).join('')}</ol>
+    <p class="who">Referee: ${e.refClaimed?'ready':'not set up yet'}${S.people.length?' · In so far: '+S.people.map(esc).join(', '):''}</p></div></header>
+  <main class="band"><div class="wrap grid"><section class="col">${personCol()}</section><section class="col">${OT()?orgDesk():''}${wantsRef()?refDesk():''}${!OT()&&!wantsRef()?about():''}</section></div></main>`;
+}
+
+function homeView(){
+  const list=Object.entries(saved).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  return `<header class="band top">${garland()}<div class="wrap"><h1>Secret Santa</h1><p class="lead">Gift exchanges where each person joins with their own wishlist, sees only their own match, and a referee runs and checks the draw. The organiser never sees who has whom.</p></div></header>
+  <main class="band"><div class="wrap grid">
+    <section class="col"><div class="panel"><div class="ph"><h2>Create an event</h2><span class="small mute">You'll be the organiser. You'll get a join link for everyone and a private invite for your referee.</span></div>
+      <label for="c-n">Event name</label><input id="c-n" data-f="cn" maxlength="80" value="${esc(F.cn||'')}" placeholder="Team Christmas exchange">
+      <div class="two"><div><label for="c-b">Budget</label><input id="c-b" data-f="cb" maxlength="30" value="${esc(F.cb||'')}" placeholder="S$30"></div><div><label for="c-d">Exchange date</label><input id="c-d" data-f="cd" type="date" value="${esc(F.cd||'')}"></div></div>
+      <label for="c-m">Message to everyone (optional)</label><textarea id="c-m" data-f="cm" rows="2" maxlength="400" placeholder="Wrap it, label it, bring it to the party.">${esc(F.cm||'')}</textarea>
+      <h3 style="margin-top:16px">External referee</h3>
+      <label class="choice"><input type="radio" name="refmode" value="invite" ${F.refMode==='invite'?'checked':''}><span>Invite someone else<small>They run the draw and see every match. You stay blind and can take part.</small></span></label>
+      <label class="choice"><input type="radio" name="refmode" value="self" ${F.refMode==='self'?'checked':''}><span>I'll be the referee<small>You run the draw and see every match, so you can't take part.</small></span></label>
+      <div class="row" style="margin-top:16px"><button class="btn berry" data-act="create">Create event</button></div></div></section>
+    <section class="col"><div class="panel soft"><h2>On this device</h2>${list.length?`<ul class="list" style="margin-top:8px">${list.map(([id,s])=>`<li><a href="${ORIGIN}?e=${id}"><b style="font-weight:500">${esc(s.name||'Event')}</b><br><span class="small mute">${[s.ot&&'Organiser',s.ref&&'Referee',s.me&&'Taking part as '+esc(s.me)].filter(Boolean).join(' · ')||'Visited'}</span></a><button class="btn x quiet" data-act="forget" data-id="${id}">${ui.confirm==='forget:'+id?'Sure? Tap again':'Remove'}</button></li>`).join('')}</ul>`:'<p class="small mute" style="margin-top:8px">Events you create, join or referee on this device appear here.</p>'}</div></section>
+  </div></main>`;
+}
+
+function about(){return `<div class="panel soft"><h2>How this works</h2><p class="small" style="margin-top:8px">Join with your name, a wishlist and a passphrase. When sign-ups close, the referee runs the draw. Your match is locked so that only your passphrase can open it. The organiser can't read it, and neither can whoever runs this site.</p><p class="small mute">Forgot your passphrase? Ask the organiser to remove you and join again before the draw.</p></div>`}
+
+function personCol(){
+  const e=S.ev,isRef=!!(sess.r||REFCODE||H.referee);
+  if(S.me)return meView();
+  if(isRef&&!sess.p)return tag('Your role','<span class="big">Referee</span><span>You run and check the draw and can see every match, so you\'re not in it.</span>');
+  if(OT()&&e.refMode==='self'&&!sess.p)return tag('Your role','<span class="big">Organiser and referee</span><span>You can see every match, so you can\'t take part.</span>');
+  const tab=e.status==='open'?F.tab:'signin';
+  const tabs=e.status==='open'?`<div class="tabs"><button class="btn ${tab==='join'?'on':''}" data-act="tab" data-t="join">Join</button><button class="btn ${tab==='signin'?'on':''}" data-act="tab" data-t="signin">I've already joined</button></div>`:'';
+  if(tab==='join')return tag('Join this exchange',`<span class="big">${esc(e.name)}</span><span>${[e.budget&&'Budget '+esc(e.budget),e.date&&'Exchange '+fmtDate(e.date)].filter(Boolean).join(' · ')}</span>`)+
+    `<div class="panel">${tabs}<label for="j-n" style="margin-top:0">Your name</label><input id="j-n" data-f="jn" maxlength="40" autocomplete="name" value="${esc(F.jn||'')}">
+     <label for="j-w">Your wishlist</label><textarea id="j-w" data-f="jw" rows="3" maxlength="600" placeholder="Sizes, things you'd love, things to avoid">${esc(F.jw||'')}</textarea>
+     <label for="j-p">Choose a passphrase</label><input id="j-p" type="password" autocomplete="new-password" placeholder="At least 10 characters, like three short words">
+     <label for="j-p2">Type it again</label><input id="j-p2" type="password" autocomplete="new-password">
+     <p class="small mute" style="margin-top:8px">Your passphrase is the only key to your match. Nobody can reset it, so write it down.</p>
+     <div class="row"><button class="btn berry" data-act="join">Join</button></div></div>`;
+  return tag(e.status==='open'?'Welcome back':'Sign-ups closed',`<span class="big">${e.status==='released'?'Matches are out':'Sign in'}</span><span>Use the name and passphrase you joined with.</span>`)+
+    `<div class="panel">${tabs}<label for="s-n" style="margin-top:0">Your name</label><input id="s-n" data-f="sn" maxlength="40" autocomplete="name" value="${esc(F.sn||'')}">
+     <label for="s-p">Passphrase</label><input id="s-p" type="password" autocomplete="current-password">
+     <div class="row" style="margin-top:12px"><button class="btn berry" data-act="signin">Sign in</button></div></div>`;
+}
+
+function meView(){
+  const e=S.ev,m=S.me;let face,below='';
+  if(e.status==='released'){
+    if(ui.mine)face=tag(`${esc(m.name)}, you're buying for`,`<span class="big">${esc(ui.mine)}</span><span>${[e.budget&&'Budget '+esc(e.budget),e.date&&'by '+fmtDate(e.date)].filter(Boolean).join(' · ')}</span>`,true,ui.swing),
+      below=`<div class="panel"><h2>Their wishlist</h2>${m.wishes?.[ui.mine]?`<p class="wishout">${esc(m.wishes[ui.mine])}</p>`:'<p class="mute" style="margin-top:6px">They haven\'t added a wishlist. You\'re on your own, Santa.</p>'}</div>`;
+    else face=tag('Your match is ready',`<span class="big">Turn me over</span><div class="row"><button class="btn berry" data-act="reveal">Reveal my match</button></div><span class="small">Only you can open this.</span>`);
+  }else face=tag(`You're in, ${esc(m.name)}`,`<span class="big">${e.status==='open'?'Waiting for sign-ups to close':'The draw is on its way'}</span><span>Come back to this page when the referee releases the matches.</span>`);
+  below+=`<div class="panel"><label for="w" style="margin-top:0;color:var(--ink);font-size:16px;font-weight:500">Your wishlist</label><p class="small mute">Your Santa sees this when they open their match.</p>
+    <textarea id="w" data-f="w" rows="4" maxlength="600">${esc(F.w??m.wish)}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="wish">Save wishlist</button>${e.status==='open'?`<button class="btn quiet" data-act="leave">${ui.confirm==='leave'?'Sure? Tap again to leave':'Leave this event'}</button>`:''}<button class="btn quiet" data-act="signout">Sign out on this device</button></div></div>`;
+  return face+below;
+}
+
+function orgDesk(){
+  const o=S.org;
+  if(!o)return `<div class="panel"><h2>Organiser desk</h2><p class="small mute" style="margin-top:6px">${S.orgErr?esc(S.orgErr):'Loading…'}</p></div>`;
+  const e=o.event,st=e.status,pre=st==='open'||st==='locked',ppl=o.people.filter(p=>p.status==='joined'),gone=o.people.filter(p=>p.status==='removed'),d=o.draw;
+  let h=`<div class="panel"><div class="ph"><h2>Organiser desk</h2><span class="small mute">${e.refMode==='self'?'You\'re also the referee, so the full list is in the referee desk.':'You run the event. The matches stay hidden from you.'}</span></div>`;
+  h+=linkRow('Join link: share with everyone',joinLink(),'copyjoin')+linkRow('Your organiser link: keep it private, it lets you manage this event',orgLink(),'copyorg');
+  // referee
+  h+=`<div class="sec"><h3>External referee</h3>`;
+  if(e.refClaimed)h+=`<p class="small">${e.refMode==='self'?'You are the referee.':'Your referee has accepted and set their passphrase.'}</p>${pre?`<button class="btn x quiet" data-act="newcode">Replace the referee</button>`:''}`;
+  else{
+    h+=e.refMode==='self'?`<p class="small">Set your referee passphrase to finish setting up.</p><a class="btn" href="${refLink()}">Set up my referee passphrase</a>`
+      :saved[EID]?.code?`<p class="small">Send this invite privately to your referee. Whoever opens it first becomes the referee.</p>${linkRow('Referee invite',refLink(),'copyref')}`:`<p class="small">No invite on this device.</p>`;
+    if(pre)h+=`<div class="row" style="margin-top:8px"><button class="btn x" data-act="newcode">Make a new invite</button>${e.refMode==='invite'?'<button class="btn x quiet" data-act="selfref">Be the referee myself</button>':''}</div>`;
+  }
+  h+=`</div>`;
+  // details
+  if(st==='open'){
+    h+=ui.editing?`<div class="sec"><h3>Details</h3><label for="e-n">Event name</label><input id="e-n" maxlength="80" value="${esc(e.name)}"><div class="two"><div><label for="e-b">Budget</label><input id="e-b" maxlength="30" value="${esc(e.budget)}"></div><div><label for="e-d">Exchange date</label><input id="e-d" type="date" value="${esc(e.date)}"></div></div><label for="e-m">Message</label><textarea id="e-m" rows="2" maxlength="400">${esc(e.note)}</textarea><div class="row" style="margin-top:10px"><button class="btn berry" data-act="savedetails">Save</button><button class="btn quiet" data-act="noedit">Cancel</button></div></div>`
+      :`<div class="sec"><button class="btn x" data-act="edit">Edit details</button></div>`;
+  }
+  // people
+  const rev=ppl.filter(p=>p.revealed).length;
+  h+=`<div class="sec"><div class="row" style="justify-content:space-between"><h3 style="margin:0">People · ${ppl.length}</h3><button class="btn x quiet" data-act="refresh">Refresh</button></div>`;
+  h+=ppl.length?`<ul class="list">${ppl.map(p=>`<li><span>${esc(p.name)} ${p.wish?'<span class="pill">wishlist</span>':''}</span><span class="row">${st==='released'?(p.revealed?'<span class="pill ok">✓ opened</span>':'<span class="pill">not opened</span>'):''}${pre?`<button class="btn x quiet" data-act="remove" data-id="${p.id}">${ui.confirm==='rm:'+p.id?'Sure?':'Remove'}</button>`:''}</span></li>`).join('')}</ul>`:'<p class="small mute">No one yet. Share the join link.</p>';
+  if(gone.length)h+=`<p class="small mute" style="margin-top:6px">Removed: ${gone.map(p=>esc(p.name)).join(', ')}</p>`;
+  h+=`</div>`;
+  // exclusions
+  if(pre||o.excl.length){
+    h+=`<div class="sec"><h3>Pairs who shouldn't match</h3><p class="small mute">Couples, housemates, anyone who'd rather not draw each other. Applies both ways.</p>`;
+    if(o.excl.length)h+=`<ul class="list">${o.excl.map((x,i)=>`<li><span>${esc(x.a)} ↔ ${esc(x.b)}</span>${pre?`<button class="btn x quiet" data-act="exdel" data-i="${i}">Remove</button>`:''}</li>`).join('')}</ul>`;
+    if(pre&&ppl.length>=2){const opts=ppl.map(p=>`<option>${esc(p.name)}</option>`).join('');h+=`<div class="two" style="margin-top:8px"><select id="x-a" aria-label="First person"><option value="">Choose…</option>${opts}</select><select id="x-b" aria-label="Second person"><option value="">Choose…</option>${opts}</select></div><div class="row" style="margin-top:8px"><button class="btn x" data-act="exadd">Add pair</button></div>`}
+    h+=`</div>`;
+  }
+  // draw
+  h+=`<div class="sec"><h3>The draw</h3>`;
+  if(st==='open'){const why=ppl.length<3?`You need at least 3 people (${ppl.length} so far).`:!e.refClaimed?'Your referee needs to accept their invite first.':'';
+    h+=`<p class="small">${why||'Locking stops new sign-ups and hands the draw to your referee.'}</p><button class="btn berry" data-act="lock" ${why?'disabled':''}>Lock sign-ups</button>`}
+  else if(st==='locked')h+=`<p class="small">Waiting for the referee to run the draw.</p><button class="btn x" data-act="unlock">Reopen sign-ups</button>`;
+  else if(d){h+=`<p class="small">Drawn ${when(d.at)}${d.round>1?` · round ${d.round} (re-drawn ${d.round-1}×)`:''}.</p>${checkList(d.checks||{})}`;
+    h+=st==='drawn'?'<p class="small mute" style="margin-top:8px">Waiting for the referee to release the matches.</p>':`<p class="small" style="margin-top:10px">${rev} of ${ppl.length} have opened their match.</p><div class="bar"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
+  h+=`</div><div class="sec">${ui.confirm==='del'?'<p class="small">Delete this event and everyone\'s sign-ups? This can\'t be undone.</p><div class="row"><button class="btn berry" data-act="delyes">Delete event</button><button class="btn quiet" data-act="nope">Keep it</button></div>':'<button class="btn x quiet" data-act="del">Delete event</button>'}</div>`;
+  return h+`</div>`;
+}
+
+function refDesk(){
+  const e=S.ev;
+  let h=`<div class="panel"><div class="ph"><h2>Referee desk</h2><span class="small mute">You run and check the draw. Only you can open the full list.</span></div>`;
+  if(!S.ref){
+    if(REFCODE&&!e.refClaimed)return h+`<p class="small">You've been invited to referee <b>${esc(e.name)}</b>. Choose a passphrase: you'll need it to run the draw and see the list, on any device.</p>
+      <label for="r-p">Referee passphrase</label><input id="r-p" type="password" autocomplete="new-password" placeholder="At least 10 characters"><label for="r-p2">Type it again</label><input id="r-p2" type="password" autocomplete="new-password">
+      <div class="row" style="margin-top:12px"><button class="btn berry" data-act="claim">Accept and set passphrase</button></div></div>`;
+    if(!e.refClaimed)return h+`<p class="small">No referee has accepted yet. Open the invite link the organiser sent you.</p></div>`;
+    return h+`<label for="rs-p" style="margin-top:0">Referee passphrase</label><input id="rs-p" type="password" autocomplete="current-password"><div class="row" style="margin-top:12px"><button class="btn berry" data-act="refsignin">Sign in as referee</button></div></div>`;
+  }
+  const R=S.ref,st=R.event.status,d=R.draw;
+  if(st==='open')h+=`<p class="small">Waiting for the organiser to lock sign-ups. ${R.people.length} people have joined.</p><button class="btn x quiet" data-act="refresh">Refresh</button>`;
+  if(st==='locked')h+=`<p class="small">${R.people.length} people are in, with ${R.excl.length} pair${R.excl.length===1?'':'s'} kept apart.</p><button class="btn berry" data-act="draw">Run the draw</button>`;
+  if(d&&(st==='drawn'||st==='released')){
+    h+=`<p class="small">Round ${d.round}, drawn ${when(d.at)}.</p>${checkList(d.checks||{})}`;
+    if(ui.pairs)h+=`<div class="sec"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Who gives to whom</h3><button class="btn x quiet" data-act="hidelist">Hide</button></div><table class="stack" style="margin-top:8px"><thead><tr><th>Gives a gift to</th><th>Receiver</th>${st==='released'?'<th>Opened</th>':''}</tr></thead><tbody>${ui.pairs.map(([g,r])=>`<tr><td data-l="Giver">${esc(g)}</td><td data-l="Receiver">${esc(r)}</td>${st==='released'?`<td data-l="Opened">${R.people.find(p=>p.name===g)?.revealed?'Yes':'Not yet'}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
+    else h+=`<div class="row" style="margin-top:12px"><button class="btn" data-act="showlist">Show all matches</button></div>`;
+    if(st==='drawn')h+=`<div class="sec"><p class="small">Happy with it? Releasing lets each person open their own match. After that the draw can't be redone.</p><div class="row"><button class="btn berry" data-act="release">Release matches</button>${ui.confirm==='redraw'?'<button class="btn" data-act="draw">Yes, re-draw</button>':'<button class="btn quiet" data-act="askredraw">Re-draw</button>'}</div><p class="small mute" style="margin-top:6px">A re-draw is logged, and the organiser sees the round number.</p></div>`;
+  }
+  return h+`<div class="sec"><button class="btn x quiet" data-act="refsignout">Sign out as referee on this device</button></div></div>`;
+}
+
+/* ---------- loading ---------- */
+async function load(){
+  try{const j=await api('event',{eid:EID});S.ev=j.event;S.people=j.people;S.err='';
+    saved[EID]={...(saved[EID]||{}),name:j.event.name,at:Date.now()};keepSaved()}
+  catch(e){S.err=e.message;render();return}
+  const jobs=[];
+  if(OT())jobs.push(api('org',{eid:EID,ot:OT()}).then(o=>{S.org=o;S.orgErr=''}).catch(e=>{S.org=null;S.orgErr=e.message}));
+  if(sess.p)jobs.push(api('me',{eid:EID,name:sess.p.name,auth:sess.p.auth}).then(m=>{S.me=m}).catch(e=>{if(e.status===403){delete sess.p;keepSess()}S.me=null}));
+  if(sess.r)jobs.push(api('ref',{eid:EID,auth:sess.r.auth}).then(r=>{S.ref=r}).catch(e=>{if(e.status===403){delete sess.r;keepSess()}S.ref=null}));
+  await Promise.all(jobs);render();
+}
+
+/* ---------- actions ---------- */
+const acts={
+  tab({t}){F.tab=t},
+  async create(){
+    const name=(F.cn||'').trim();if(!name)throw new Error('Give the event a name.');
+    const r=await api('create',{name,budget:F.cb,date:F.cd,note:F.cm,refMode:F.refMode});
+    saved[r.eid]={name,ot:r.ot,code:r.code,at:Date.now()};keepSaved();
+    location.href=ORIGIN+'?e='+r.eid+(F.refMode==='self'?'#ref='+r.code:'');
+  },
+  async join(){
+    const name=v('j-n'),p=document.getElementById('j-p').value,p2=document.getElementById('j-p2').value;
+    if(!name)throw new Error('Enter your name.');passOK(p,p2);
+    toast('Locking your key with your passphrase…');
+    const id=await newIdentity(p),r=await api('join',{eid:EID,name,wish:F.jw||'',salt:id.salt,auth:id.auth,pub:id.pub,key:id.key});
+    sess.p={name:r.name,auth:id.auth,priv:id.priv};keepSess();saved[EID]={...saved[EID],me:r.name};keepSaved();
+    F.jw='';toast("You're in!");await load();
+  },
+  async signin(){
+    const name=v('s-n'),p=document.getElementById('s-p').value;if(!name||!p)throw new Error('Enter your name and passphrase.');
+    const {salt,name:real}=await api('salt',{eid:EID,name});
+    const {wrap,auth}=await kdf(p,salt),m=await api('me',{eid:EID,name:real,auth});
+    let priv;try{priv=await aesOpen(wrap,m.key)}catch{throw new Error('That passphrase is wrong.')}
+    sess.p={name:real,auth,priv};keepSess();saved[EID]={...saved[EID],me:real};keepSaved();S.me=m;F.w=undefined;toast('Signed in.');
+  },
+  async wish(){await api('wish',{eid:EID,name:sess.p.name,auth:sess.p.auth,wish:F.w??S.me.wish});S.me.wish=F.w??S.me.wish;toast('Wishlist saved.')},
+  async leave(){if(ui.confirm!=='leave'){ui.confirm='leave';return}await api('leave',{eid:EID,name:sess.p.name,auth:sess.p.auth});delete sess.p;keepSess();delete saved[EID].me;keepSaved();S.me=null;ui.confirm=null;toast('You left the event.');await load()},
+  signout(){delete sess.p;keepSess();S.me=null;ui.mine=null},
+  async reveal(){
+    const m=await api('me',{eid:EID,name:sess.p.name,auth:sess.p.auth});S.me=m;
+    if(!m.match)throw new Error("Your match isn't there. Ask the referee to check the draw.");
+    let r;try{r=await unseal(sess.p.priv,m.match)}catch{throw new Error("Your match couldn't be opened with your key. Ask the referee.")}
+    if(r.eid!==EID||r.round!==m.event.round)throw new Error("This match doesn't belong to the current draw. Ask the referee.");
+    ui.mine=r.to;ui.swing=true;setTimeout(()=>{ui.swing=false},1200);
+    if(!m.revealed)api('revealed',{eid:EID,name:sess.p.name,auth:sess.p.auth}).catch(()=>{});
+  },
+  // organiser
+  async refresh(){await load();toast('Up to date.')},
+  copyjoin(){return copy(joinLink(),'Join link copied. Share it with everyone.')},
+  copyorg(){return copy(orgLink(),'Organiser link copied. Keep it somewhere private.')},
+  copyref(){return copy(refLink(),'Referee invite copied. Send it privately.')},
+  async newcode(){const r=await api('orgNewCode',{eid:EID,ot:OT(),self:S.org.event.refMode==='self'});saved[EID]={...saved[EID],code:r.code};keepSaved();toast('New referee invite made. Older invites no longer work.');await load()},
+  async selfref(){const r=await api('orgNewCode',{eid:EID,ot:OT(),self:true});saved[EID]={...saved[EID],code:r.code};keepSaved();location.href=ORIGIN+'?e='+EID+'#ref='+r.code;location.reload()},
+  edit(){ui.editing=true},noedit(){ui.editing=false},
+  async savedetails(){await api('orgSave',{eid:EID,ot:OT(),name:v('e-n'),budget:v('e-b'),date:v('e-d'),note:v('e-m')});ui.editing=false;toast('Details saved.');await load()},
+  async remove({id}){if(ui.confirm!=='rm:'+id){ui.confirm='rm:'+id;return}ui.confirm=null;await api('orgRemove',{eid:EID,ot:OT(),id});toast('Removed.');await load()},
+  async exadd(){const a=v('x-a'),b=v('x-b');if(!a||!b)throw new Error('Pick two people.');if(a===b)throw new Error('Pick two different people.');
+    if(S.org.excl.some(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a)))throw new Error('That pair is already kept apart.');
+    const excl=[...S.org.excl,{a,b}];if(!pickPairs(S.org.people.filter(p=>p.status==='joined').map(p=>p.name),excl))throw new Error('Keeping that pair apart would make a valid draw impossible.');
+    await api('orgExcl',{eid:EID,ot:OT(),excl});await load()},
+  async exdel({i}){await api('orgExcl',{eid:EID,ot:OT(),excl:S.org.excl.filter((_,k)=>k!==+i)});await load()},
+  async lock(){await api('orgStatus',{eid:EID,ot:OT(),to:'locked'});toast('Sign-ups locked. Your referee can run the draw.');await load()},
+  async unlock(){await api('orgStatus',{eid:EID,ot:OT(),to:'open'});toast('Sign-ups reopened.');await load()},
+  del(){ui.confirm='del'},nope(){ui.confirm=null},
+  async delyes(){await api('orgDelete',{eid:EID,ot:OT()});delete saved[EID];keepSaved();LS.del('sess.'+EID);location.href=ORIGIN},
+  // referee
+  async claim(){
+    const p=document.getElementById('r-p').value,p2=document.getElementById('r-p2').value;passOK(p,p2);
+    toast('Locking your key with your passphrase…');
+    const id=await newIdentity(p);await api('refClaim',{eid:EID,code:REFCODE,salt:id.salt,auth:id.auth,pub:id.pub,key:id.key});
+    sess.r={auth:id.auth,priv:id.priv};keepSess();saved[EID]={...saved[EID],ref:true,code:undefined};keepSaved();
+    history.replaceState(null,'',location.pathname+location.search+'#referee');toast("You're the referee.");await load();
+  },
+  async refsignin(){
+    const p=document.getElementById('rs-p').value;if(!p)throw new Error('Enter your referee passphrase.');
+    const {salt}=await api('salt',{eid:EID,role:'ref'}),{wrap,auth}=await kdf(p,salt),r=await api('ref',{eid:EID,auth});
+    let priv;try{priv=await aesOpen(wrap,r.key)}catch{throw new Error('That passphrase is wrong.')}
+    sess.r={auth,priv};keepSess();saved[EID]={...saved[EID],ref:true};keepSaved();S.ref=r;toast('Signed in as referee.');
+  },
+  refsignout(){delete sess.r;keepSess();S.ref=null;ui.pairs=null;if(saved[EID]){delete saved[EID].ref;keepSaved()}},
+  askredraw(){ui.confirm='redraw'},
+  async draw(){
+    const R=await api('ref',{eid:EID,auth:sess.r.auth});S.ref=R;
+    const ppl=R.people;if(ppl.length<3)throw new Error('There need to be at least 3 people.');
+    const byName=Object.fromEntries(ppl.map(p=>[p.name,p])),names=ppl.map(p=>p.name);
+    const pairs=pickPairs(names,R.excl);if(!pairs)throw new Error('No valid draw exists with these pairs kept apart. Ask the organiser to remove one.');
+    const round=(R.draw?.round||0)+1,checks=verify(names,pairs,R.excl),seals={};
+    for(const [g,r] of pairs)seals[byName[g].id]=await seal(byName[g].pub,{eid:EID,round,to:r});
+    const refList=await seal(pubOf(sess.r.priv),{eid:EID,round,pairs});
+    await api('refDraw',{eid:EID,auth:sess.r.auth,round,seals,refList,checks});
+    ui.pairs=pairs;ui.confirm=null;toast(round>1?'Re-drawn. Check the list, then release.':'Draw complete. Check the list, then release.');await load();
+  },
+  async showlist(){
+    const R=S.ref;if(!R.refList)throw new Error('There is no list yet.');
+    let m;try{m=await unseal(sess.r.priv,R.refList)}catch{throw new Error("This list was locked to a different referee's key.")}
+    if(m.eid!==EID||m.round!==R.draw?.round)throw new Error("This list doesn't match the current draw. Re-draw to fix it.");
+    ui.pairs=m.pairs;
+  },
+  hidelist(){ui.pairs=null},
+  async release(){await api('refRelease',{eid:EID,auth:sess.r.auth});toast('Released. Everyone can open their match now.');await load()},
+  // home
+  forget({id}){if(ui.confirm!=='forget:'+id){ui.confirm='forget:'+id;return}delete saved[id];keepSaved();LS.del('sess.'+id);ui.confirm=null}
+};
+
+app.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const fn=acts[b.dataset.act];if(!fn)return;
+  ev.preventDefault();const label=b.textContent;b.disabled=true;
+  if(['join','claim','signin','refsignin','draw'].includes(b.dataset.act))b.textContent='Working…';
+  try{await fn({...b.dataset})}catch(err){toast(err?.message||String(err),true)}
+  finally{if(b.isConnected){b.disabled=false;b.textContent=label}render()}
+});
+app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(f)F[f]=ev.target.value});
+app.addEventListener('change',ev=>{if(ev.target.name==='refmode')F.refMode=ev.target.value});
+function render(){
+  const a=document.activeElement,fid=a&&app.contains(a)?a.id:null;
+  const pw={};app.querySelectorAll('input[type=password]').forEach(el=>{if(el.id)pw[el.id]=el.value});
+  app.innerHTML=view();
+  for(const id in pw){const el=document.getElementById(id);if(el)el.value=pw[id]}
+  if(fid)document.getElementById(fid)?.focus({preventScroll:true});
+}
+render();
+if(EID)load();
+setInterval(()=>{if(EID&&document.visibilityState==='visible'&&(S.org||S.ref)&&!app.contains(document.activeElement)&&!ui.confirm)load()},45000);
+}
+</script>
+</body>
+</html>
