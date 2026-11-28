@@ -174,6 +174,32 @@ textarea{resize:vertical;min-height:90px}
 .evfoot{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;border-top:1.5px solid var(--bg);padding-top:10px;margin-top:4px}
 .evfoot .meta{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);white-space:nowrap}
 .state .ppl{margin-left:auto;display:inline-flex;align-items:flex-end;gap:1px;flex:none}.state .ppl>span{font-size:13px;color:var(--mute);margin-left:6px}
+
+.status.cta{background:var(--berry);color:#fff;border-radius:30px;padding:26px 24px 20px;position:relative;overflow:hidden;margin-top:20px;box-shadow:0 16px 34px rgba(232,80,143,.28)}
+.status.cta::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.status.cta .st{color:#fff;font-size:clamp(22px,2.6vw,28px);position:relative;max-width:calc(100% - 120px)}
+.status.cta .sh{color:rgba(255,255,255,.92);font-size:16px;position:relative;margin-top:-6px}
+.status.cta .btn{background:#fff;color:var(--berry);min-height:64px;font-size:15px;position:relative;box-shadow:0 6px 0 var(--berryD);animation:nudge 2.8s ease-in-out infinite}
+.status.cta .btn:hover{background:var(--pinkT)}
+.status.cta .lnk{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ctaart{position:absolute;right:18px;top:14px;display:flex;align-items:flex-start;gap:2px}
+.ctaart svg:nth-child(2){margin-top:14px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.status.cta .btn{animation:none}}
+.invite{max-width:500px;margin:8px auto 0;background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 18px 40px rgba(33,80,138,.10);text-align:center}
+.itop{padding:34px 28px 32px;display:grid;justify-items:center}
+.invite .ipic{margin:0 0 16px;width:190px;aspect-ratio:1;border-radius:50%;background:var(--blueT);display:grid;place-items:center}.invite .ipic svg{width:88%;height:auto;margin-top:6px}
+.invite .eyebrow{margin-bottom:6px}
+.invite .quote{margin-top:8px}
+.ifacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:22px;background:var(--bg);border-radius:20px;padding:14px 4px}
+.ifacts div{display:grid;gap:2px;padding:0 6px}
+.ifacts div+div{border-left:1.5px dashed var(--line)}
+.ifacts b{font-family:'Krona One',sans-serif;font-weight:400;color:var(--pine);font-size:clamp(15px,2.2vw,18px);line-height:1.3}
+.ifacts span{font-size:12.5px;color:var(--mute)}
+.invite .status.cta{margin:0;border-radius:0;box-shadow:none;text-align:left;padding:38px 28px 32px}
+@media(max-width:600px){.invite{border-radius:28px}.itop{padding:30px 18px 28px}.invite .ipic{width:168px;margin-bottom:14px}.ifacts{margin-top:18px}.invite .status.cta{padding:34px 22px 28px}}
+@media(max-width:600px){.ctaart svg:nth-child(3){display:none}.status.cta .st{max-width:calc(100% - 92px)}}
+
 </style>
 </head>
 <body>
@@ -349,7 +375,7 @@ function homeView(){
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
       ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).join('');
-  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise..</p><button class="btn" data-act="start">Start an exchange</button></div>
+  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
     <div><h2 class="title s" style="margin-bottom:16px">Your exchanges</h2>${cards?`<div class="evlist">${cards}</div>`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}</div></div>`;
 }
 function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#e8508f'),title:'Name your exchange',help:'You can change these later.',
@@ -368,14 +394,16 @@ function eventView(){
   if(!roles.includes(ui.tab))ui.tab=roles[0];
   const names={org:'Organise',ref:'Referee',part:'Take part'};
   const tabs=roles.length>1?`<div class="tabs" role="tablist">${roles.map(r=>`<button role="tab" aria-selected="${ui.tab===r}" class="${ui.tab===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}</button>`).join('')}</div>`:'';
-  const cd=countdown(e.date);
+  const cd=countdown(e.date),cta=ui.tab==='part'&&!S.me;
   const dateTxt=e.date?new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Not set';
   const count=!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today!</span></div>`
     :`<div class="count"><span class="ck">Gift day in</span><div class="cd"><div><b>${cd.days}</b><span>${cd.days===1?'day':'days'}</span></div><div><b>${String(cd.hours).padStart(2,'0')}</b><span>hours</span></div><div><b>${String(cd.mins).padStart(2,'0')}</b><span>mins</span></div></div></div>`;
   const left=`<div class="evhead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
+    ${cta?partStatus():''}
     <div class="tiles"><div class="tile"><b>${esc(dateTxt)}</b><span>exchange date</span></div><div class="tile"><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div></div>
     ${count}
-    ${ui.tab==='org'?orgStatus():ui.tab==='ref'?refStatus():partStatus()}`;
+    ${cta?'':ui.tab==='org'?orgStatus():ui.tab==='ref'?refStatus():partStatus()}`;
+  if(cta)return tabs+inviteView(e,cd,dateTxt);
   const right=ui.tab==='org'?orgTeam():ui.tab==='ref'?refTeam():partTeam();
   return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`;
 }
@@ -405,9 +433,25 @@ function partStatus(){
     }
     return `<div class="status"><div class="st">You're in, ${esc(m.name)}</div><div class="sh">Your match appears here once the referee releases the draw.</div><div class="btnrow"><button class="btn alt" data-act="go" data-s="wish">Edit my wishlist</button></div><div class="links" style="justify-content:flex-start">${e.status==='open'?`<button class="lnk mute" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave'}</button>`:''}<button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
   }
-  const refNote=isRef()?`<div class="sh" style="margin-top:0">As referee you'll also see who's buying for you.</div>`:'';
-  if(e.status!=='open')return `<div class="status"><div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
-  return `<div class="status"><div class="st">Hang your stocking</div><div class="sh">Add your name and wishlist. It takes a minute.</div>${refNote}<button class="btn" data-act="go" data-s="join1">Join</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div>`;
+  const refNote=isRef()?`<div class="sh">As referee you'll also see who's buying for you.</div>`:'';
+  const mine=saved[EID]?.me;
+  const art=`<div class="ctaart">${stocking(mine||'you',46)}${stocking('a'+(mine||'x'),40)}${stocking('b'+(mine||'y'),46)}</div>`;
+  if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${e.status==='released'?' and your match':''}.</div><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div>`;
+  if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
+  return `<div class="status cta">${art}<div class="st">’Tis the season to be giving!</div><div class="sh">Add your wishlist in under a minute.</div>${refNote}<button class="btn" data-act="go" data-s="join1">Join the exchange</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div>`;
+}
+
+/* invitation page: what you see from the join link before you're in */
+function inviteView(e,cd,dateTxt){
+  const n=S.people.length;
+  return `<div class="invite"><div class="itop">
+    <div class="ipic">${giftsSVG(300)}</div>
+    <p class="eyebrow">You're invited to</p>
+    <h1 class="title">${esc(e.name)}</h1>
+    ${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}
+    <div class="ifacts"><div><b>${e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):'TBC'}</b><span>${e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'long'})):'exchange date'}</span></div><div><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div><div><b>${n}</b><span>${n===1?'person':'people'} in</span></div></div>
+    </div>${partStatus()}
+  </div>`;
 }
 
 /* wishlist note */
@@ -540,7 +584,8 @@ async function loadHome(){
 const acts={
   home(){location.href=ORIGIN},
   main(){ui.screen=null;ui.confirm=null;ui.editDetails=false;ui.noteFor=null},
-  go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);ui.screen=s;ui.confirm=null},
+  go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);if(s==='signin'&&!ui.signName&&saved[EID]?.me)ui.signName=saved[EID].me;ui.screen=s;ui.confirm=null},
+  forgetme(){if(saved[EID]){delete saved[EID].me;keepSaved()}ui.signName=''},
   tab({t}){ui.tab=t;ui.confirm=null},
   open({n}){ui.noteFor=n;ui.screen='note'},
   start(){ui.screen='create1'},back1(){ui.screen='create1'},
