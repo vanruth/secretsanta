@@ -60,8 +60,9 @@ async function notion(method, path, body) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       if (r.status === 401) throw err(500, 'Notion rejected the token. Check NOTION_TOKEN in Vercel.');
-      if (r.status === 404 && j.code === 'object_not_found') throw err(500, "Notion can't see the page. In Notion, open the page, choose ••• → Connections, and add your integration.");
-      throw err(502, 'Notion error: ' + (j.message || r.status));
+      const step = method + ' ' + path.split('?')[0];
+      if (r.status === 404 && j.code === 'object_not_found') throw Object.assign(err(500, "Notion can't see the page. In Notion, open the page, choose ••• → Connections, and add your integration."), { step, notion: j.message });
+      throw Object.assign(err(502, 'Notion error: ' + (j.message || r.status)), { step, notion: j.message });
     }
     return j;
   }
@@ -157,7 +158,19 @@ const pre = e => { if (!['open', 'locked'].includes(e.status)) throw err(409, 'T
 
 /* ---------- actions ---------- */
 const A = {
-  async health() { const ds = await ensureDS(); return { ok: true, databases: Object.keys(ds) }; },
+  async health() {
+    const raw = String(process.env.NOTION_PAGE_ID || ''), pid = pageIdOf(raw);
+    if (!process.env.NOTION_TOKEN) throw err(500, 'NOTION_TOKEN is missing in Vercel. Add it, then redeploy.');
+    if (!pid) throw err(500, 'NOTION_PAGE_ID has no Notion page ID in it. Paste the page link from Notion (••• → Copy link), then redeploy.');
+    let me;
+    try { me = await notion('GET', 'users/me'); }
+    catch (e) { throw err(500, 'Step 1 failed, the token: ' + e.message + (e.notion ? ' (Notion says: ' + e.notion + ')' : '')); }
+    const conn = { connection: me.name || '?', workspace: me.bot?.workspace_name || '?', pageIdUsed: pid };
+    try { await notion('GET', 'pages/' + pid); }
+    catch (e) { const x = err(500, 'Step 2 failed: the connection “' + conn.connection + '” in workspace “' + conn.workspace + '” cannot open page ' + pid + '. Check that this ID matches your Secret Santa page link, that the page is in that workspace, and that this exact connection is added under ••• → Connections.' + (e.notion ? ' (Notion says: ' + e.notion + ')' : '')); x.detail = conn; throw x; }
+    try { const ds = await ensureDS(); return { ok: true, ...conn, databases: Object.keys(ds) }; }
+    catch (e) { const x = err(500, 'Step 3 failed while setting up the databases at ' + (e.step || '?') + ': ' + e.message + (e.notion ? ' (Notion says: ' + e.notion + ')' : '')); x.detail = conn; throw x; }
+  },
 
   async create(b) {
     const ds = await ensureDS(), name = clean(b.name, 80);
@@ -297,6 +310,6 @@ module.exports = async (req, res) => {
   const fn = A[b?.action];
   if (!fn) return res.status(400).json({ error: 'Unknown action.' });
   try { res.status(200).json(await fn(b)); }
-  catch (e) { res.status(e.status || 500).json({ error: e.status ? e.message : 'Something went wrong on the server: ' + e.message }); }
+  catch (e) { res.status(e.status || 500).json({ error: e.status ? e.message : 'Something went wrong on the server: ' + e.message, ...(e.detail ? { detail: e.detail } : {}) }); }
 };
 module.exports._test = { A, reset: () => { DS = null; } };
