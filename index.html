@@ -271,6 +271,10 @@ html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:back
 .lightsw[aria-pressed=false] .lever{transform:scaleY(-1)}
 .lightsw:hover svg{transform:rotate(-3deg)}.lightsw svg{transition:transform .2s}
 .lightsw:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+@media(max-width:520px){.back span{display:none}.back{font-size:22px;padding:8px 6px}.barR{gap:2px}}
+.soundbtn{width:40px;height:46px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:12px}
+.soundbtn svg{display:block;transition:transform .2s}.soundbtn:hover svg{transform:rotate(6deg)}
+.soundbtn:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
 /* warm lighting: soft candle-glow pools behind everything, and twinkling fairy lights */
 body{background:
   radial-gradient(1000px 560px at 14% -10%,rgba(255,226,178,.55),transparent 65%),
@@ -502,7 +506,7 @@ const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none"
 const ICO={clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9353a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
 const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
-function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}">← ${backLabel}</button>`:''}${switchUI()}</div></div>`}
+function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←<span> ${backLabel}</span></button>`:''}${soundUI()}${switchUI()}</div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 function sheet({pic,title,help,body='',acts=''}){return `<div class="sheet"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
@@ -553,6 +557,35 @@ function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#1f5a3f'),ti
   <button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#1f5a3f')}<span><b>Me</b><span>You'll run the draw and see every match</span></span></button>`,
   acts:dots(1,2)+`<button class="btn" data-act="create">Create exchange</button>`})}
 
+/* ---------- sound effects: made on the fly with Web Audio, so there are no files to load ---------- */
+const SFX=(()=>{let ctx=null,on=(()=>{try{return localStorage.getItem('santa.sound')!=='off'}catch{return true}})();
+  const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+  const out=(c,v=.5)=>{const g=c.createGain();g.gain.value=v;g.connect(c.destination);return g};
+  // a soft bell: a few inharmonic partials that ring and fade
+  const bell=(c,dest,f,t,len=1.2,v=.22)=>{[[1,1],[2.76,.35],[5.4,.12],[2,.25]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len/(m>2?2.2:1));o.connect(g).connect(dest);o.start(t);o.stop(t+len)})};
+  const noise=c=>{const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+  // a quick filtered shake, like a sleigh bell or a paper rustle
+  const shake=(c,dest,t,len,freq,q,v)=>{const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=noise(c);f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f).connect(g).connect(dest);n.start(t);n.stop(t+len+.02)};
+  const N=n=>440*Math.pow(2,(n-69)/12);
+  const play={
+    click(c,o,t){shake(c,o,t,.03,2600,1.2,.9);shake(c,o,t+.045,.025,1800,1.5,.6)},
+    pop(c,o,t){const s=c.createOscillator(),g=c.createGain();s.type='sine';s.frequency.setValueAtTime(880,t);s.frequency.exponentialRampToValueAtTime(330,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);s.connect(g).connect(o);s.start(t);s.stop(t+.16)},
+    chime(c,o,t){[76,79,84].forEach((n,i)=>bell(c,o,N(n),t+i*.09,1.1,.16))},
+    rustle(c,o,t){for(let i=0;i<4;i++)shake(c,o,t+i*.045,.06,3200+i*500,.8,.35);bell(c,o,N(88),t+.16,.8,.08)},
+    shuffle(c,o,t){for(let i=0;i<9;i++)shake(c,o,t+i*.055,.04,2200+(i%3)*700,1,.45)},
+    jingle(c,o,t){for(let i=0;i<10;i++)shake(c,o,t+i*.07+(i%2)*.02,.09,7600+(i%3)*900,6,.55);[72,76,79,84].forEach((n,i)=>bell(c,o,N(n),t+.25+i*.11,1.4,.15))},
+    fanfare(c,o,t){[[72,0],[76,.12],[79,.24],[84,.36],[79,.52],[84,.62]].forEach(([n,d])=>bell(c,o,N(n),t+d,1.3,.15));for(let i=0;i<8;i++)shake(c,o,t+.6+i*.07,.08,8000,6,.4)}
+  };
+  return {get on(){return on},toggle(){on=!on;try{localStorage.setItem('santa.sound',on?'on':'off')}catch{}if(on)this.play('chime')},
+    play(name){if(!on||!play[name])return;try{const c=ac();if(!c)return;play[name](c,out(c,.6),c.currentTime+.01)}catch{}}};
+})();
+function soundUI(){const on=SFX.on;
+  return `<button class="soundbtn" data-act="sound" aria-pressed="${on}" aria-label="${on?'Turn sounds off':'Turn sounds on'}" title="${on?'Sounds on':'Sounds off'}"><svg width="40" height="46" viewBox="0 0 40 46" aria-hidden="true">
+    <g transform="rotate(${on?-8:0} 18 22)"><path d="M18 9 C10 9 8.5 16 8.5 22 C8.5 27 7 29.5 5 31.5 L31 31.5 C29 29.5 27.5 27 27.5 22 C27.5 16 26 9 18 9Z" fill="${on?'#f0b94a':'#d9c9a6'}"/><path d="M5 31.5 L31 31.5" stroke="${on?'#d9a62c':'#bfae8c'}" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="35" r="3.2" fill="${on?'#c9353a':'#a99a7c'}"/>
+    <path d="M13 7.5 C15 4 21 4 23 7.5 L18 10Z" fill="#c9353a"/><path d="M13 7.5 C10 5 9.5 2.5 12 2 C14 1.8 16 5 18 8 C20 5 22 1.8 24 2 C26.5 2.5 26 5 23 7.5" fill="none" stroke="#c9353a" stroke-width="2.2" stroke-linecap="round"/></g>
+    ${on?'<g stroke="#f0b94a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M33 14 Q36 18 33 22"/><path d="M36.5 11 Q41 18 36.5 25"/></g>':'<path d="M31 13 L38 21 M38 13 L31 21" stroke="#bfae8c" stroke-width="2.4" stroke-linecap="round"/>'}
+  </svg></button>`;
+}
 /* light switch: lights on = cosy cream, lights off = evergreen night */
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 function switchUI(){const on=!isDark();
@@ -609,6 +642,7 @@ function helpUI(){
       "The organiser never sees your passphrase. If you forget it, they can give you a temporary one, which you swap for your own when you sign in."])}
     ${sec(false,'Little extras',[
       'Flick the <b>light switch</b> at the top right for the evening look. Your device remembers it.',
+      'Tap the <b>bell</b> next to it to turn sound effects on or off.',
       'Tap the <b>i</b> button any time to open this guide again.'])}
   </div></div>`;
 }
@@ -902,6 +936,7 @@ const acts={
   go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);if(s==='signin'&&!ui.signName&&saved[EID]?.me)ui.signName=saved[EID].me;ui.screen=s;ui.confirm=null},
   forgetme(){if(saved[EID]){delete saved[EID].me;keepSaved()}ui.signName=''},
   tab({t}){ui.tab=t;ui.confirm=null},
+  sound(){SFX.toggle()},
   lights(){const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
     try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
   help(){ui.help=!ui.help},
@@ -1021,7 +1056,11 @@ app.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act],[data-stop]');if(!b||!b.dataset.act)return;const fn=acts[b.dataset.act];if(!fn)return;
   ev.preventDefault();const label=b.innerHTML;const slow=['join','claim','refstart','signin','refsignin','orgsignin','orgpassuse','repassuse','draw','redraw','namenext','create','reveal','release','lock','savedetails','wishsave'].includes(b.dataset.act);
   b.disabled=true;if(slow)b.textContent='One moment…';
-  try{await fn({...b.dataset})}catch(err){toast(err?.message||String(err),true)}
+  try{const act=b.dataset.act,before=S.ev?.status;if(act==='lights')SFX.play('click');
+  let ok=true;try{await fn({...b.dataset})}catch(err){ok=false;toast(err?.message||String(err),true)}
+  if(ok){const after=(S.org||S.ref)?.event?.status||S.ev?.status,snd={reveal:'jingle',open:'rustle',join:'chime',claim:'chime',refstart:'chime',orgpassuse:'chime',repassuse:'chime',create:'chime',wishsave:'chime',
+    draw:'shuffle',redraw:'shuffle',release:'jingle',copyjoin:'pop',copyinvite:'pop',copyorg:'pop',copysaved:'pop',copyreset:'pop',help:'pop',tab:'pop',signin:'chime',refsignin:'chime',orgsignin:'chime'}[act];
+    if(act==='markdone'){if(after==='done'&&before!=='done')SFX.play('fanfare')}else if(act==='lock'){SFX.play('pop')}else if(snd)SFX.play(snd)}}
   finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render()}
 });
 app.addEventListener('toggle',ev=>{const h=ev.target.dataset?.h;if(h)ui.hopen[h]=ev.target.open},true);
