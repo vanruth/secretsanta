@@ -199,12 +199,25 @@ const A = {
     return { salt: reset ? p.salt.slice(RESET.length) : p.salt, name: p.name, reset };
   },
 
+  // One passphrase for every role: the browser derives the same secret from it, and this finds
+  // every role in the event that it unlocks (organiser, referee, participant).
+  async whoami(b) {
+    const e = await getEvent(b.eid), a = blob(b.auth, 200), h = sha(a), out = { org: false, ref: null, person: null };
+    if (same(sha(sha(a + ':org')), e.orgHash)) out.org = true;
+    if (e.refClaimed && same(h, e.refAuthHash)) out.ref = { key: e.refKey };
+    const p = joined(await getPeople(e.eid)).find(q => same(h, q.authHash));
+    if (p) out.person = { name: p.name, key: p.key, reset: p.salt.startsWith(RESET) };
+    return out;
+  },
+
   async join(b) {
     const ds = await ensureDS(), e = await getEvent(b.eid);
     if (e.status !== 'open') throw err(409, 'Sign-ups for this event are closed.');
     const name = clean(b.name, 40); if (!name) throw err(400, 'Enter your name.');
     const ps = await getPeople(e.eid);
     if (findByName(ps, name)) throw err(409, 'Someone called “' + name + '” is already in this event. Add an initial, or sign in if it\'s you.');
+    const ah = sha(blob(b.auth, 200));
+    if (joined(ps).some(q => same(ah, q.authHash))) throw err(409, 'That passphrase is already taken in this event. Tap “Show me another”.');
     await createRow(ds.people, {
       Name: title(name), 'Event ID': rt(e.eid), Wishlist: rt(clean(b.wish, 2400)), Status: sel('joined'), Revealed: cb(false),
       'Auth hash': rt(sha(blob(b.auth, 200))), Salt: rt(blob(b.salt, 100)), Pub: rt(blob(b.pub, 400)), Key: rt(blob(b.key, 2000))
