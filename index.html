@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secret Santa</title>
 <!-- Link previews (WhatsApp, iMessage, Slack, Teams, LinkedIn). Edit the text here; swap og.png to change the picture. -->
-<!-- Replace secretsanta-kappa-lyart.vercel.app with your real Vercel address (twice below): previews need the full link to the image. -->
 <meta name="description" content="Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Secret Santa">
 <meta property="og:title" content="You're invited to Secret Santa 🎁">
 <meta property="og:description" content="Share the magic of Christmas. One name, one thoughtful gift, one lovely surprise.">
 <meta property="og:image" content="https://secretsanta-kappa-lyart.vercel.app/og.png">
+<meta property="og:image:secure_url" content="https://secretsanta-kappa-lyart.vercel.app/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Secret Santa: a stack of wrapped gifts and three stockings">
@@ -218,8 +219,12 @@ textarea{resize:vertical;min-height:90px}
 .hsec ul{margin:0;padding:0 0 14px 18px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
 .hsec b{font-weight:500}
 @keyframes fade{from{opacity:0}}
+.staff{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 6px;margin-top:22px;color:var(--mute)}
+.staff .lnk{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.staff .lnk:hover{color:var(--pine)}
+.ptag{font-style:normal;font-weight:400;font-size:12px;color:var(--berryD);background:var(--pinkT);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.resetcard{background:var(--bg);border-radius:18px;padding:14px;margin:4px 0 10px;display:grid;gap:8px}.resetcard .pass{padding:14px 10px;font-size:15px}.resetcard .note2{margin:0 4px}
 @media (prefers-reduced-motion:reduce){.hwrap{animation:none}}
-@media(max-width:600px){.helpbtn{right:14px;bottom:14px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:26px 18px 20px}}
+@media(max-width:600px){.helpbtn{right:14px;bottom:14px}#app:has(.sheet .acts .btn) .helpbtn{bottom:auto;top:78px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:26px 18px 20px}}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start}
 .stage{background:var(--card);border-radius:32px;padding:34px 30px 28px;text-align:center;box-shadow:0 18px 40px rgba(33,80,138,.08)}
 .stage .eyebrow{margin-bottom:6px}
@@ -330,6 +335,9 @@ async function unseal(priv,s){
   return aesOpen(k,iv+'.'+c);
 }
 const pubOf=priv=>JSON.stringify({x:priv.x,y:priv.y});
+// The organiser secret is derived from the organiser passphrase with a per-event salt, so it works on any device.
+const orgSalt=eid=>b64u(te.encode('santa-org:'+eid));
+const deriveOt=async pass=>(await kdf(pass,orgSalt(EID))).auth;
 
 /* ---------- draw ---------- */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -415,6 +423,10 @@ function view(){
   if(s==='note')return topbar('main','Back to stockings')+M(noteView());
   if(s==='signin')return topbar('main','Back')+M(signinView());
   if(s==='refpass')return topbar('main','Back')+M(refPassView());
+  if(s==='orgpass')return topbar('main','Back')+M(orgPassView());
+  if(s==='orgsign')return topbar('main','Back')+M(orgSignView());
+  if(s==='refsign')return topbar('main','Back')+M(refSignView());
+  if(s==='repass')return topbar()+M(repassView());
   if(s==='settings')return topbar('main','Back to exchange')+M(settingsView());
   return topbar('home','All exchanges')+M(eventView());
 }
@@ -458,7 +470,7 @@ function helpUI(){
     </ol>
     ${sec(part||!EID,'Taking part',[
       'Tap <b>Join the exchange</b>, add your name and wishlist (top 3 wishes, sizes, favourite colour, loves, things to avoid).',
-      "Save your passphrase somewhere safe. It's how you sign in on another device, and it can't be reset.",
+      "Save your passphrase somewhere safe. It's how you sign in on another device. If you forget it, the organiser can give you a new one.",
       'This device remembers you, so next time just tap <b>Sign in as …</b>.',
       'You can <b>Edit my wishlist</b> any time, and <b>Leave</b> while sign-ups are open.',
       "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret!"])}
@@ -468,15 +480,19 @@ function helpUI(){
       'Use <b>Keep these two apart</b> for people who shouldn\'t draw each other, like couples.',
       'Pick a referee: send a private referee invite, or <b>Be the referee myself</b>.',
       'When everyone is in, tap <b>Lock sign-ups</b> so the referee can draw.',
-      "You never see who has who. Keep your organiser link private: it's your key to manage the exchange."])}
+      "You get an organiser passphrase too. On another device, open the exchange and tap <b>Sign in as organiser</b> at the bottom.",
+      'Someone forgot their passphrase? In <b>Event settings</b>, tap <b>New passphrase</b> next to their name and send it to them. Their wishlist and match stay the same.',
+      "You never see who has who. Keep your organiser passphrase and link private."])}
     ${sec(ref,'Refereeing',[
       'Open your referee invite and tap <b>Get my referee passphrase</b>. Save it.',
       'Once sign-ups are locked, tap <b>Run the draw</b> and check the results: everyone gives once, gets once, nobody draws themselves, and kept-apart pairs are respected.',
       'Happy? Tap <b>Release matches</b> so everyone can reveal theirs.',
+      'On another device, open the exchange and tap <b>Sign in as referee</b> at the bottom.',
       "You can see every match, so keep it to yourself. You can still join, but you'll know who's buying for you."])}
     ${sec(false,'Privacy and passphrases',[
       'Matches are scrambled in your browser before they are saved, so only the right person can read theirs.',
-      "Forgot your passphrase? It can't be recovered. Ask the organiser to remove you so you can rejoin while sign-ups are open.",
+      'Forgot your passphrase? Ask the organiser for a new one. You pick your own when you sign in, and your wishlist and match stay the same.',
+      "The organiser never sees your passphrase. They can only give you a temporary one, which you replace straight away.",
       'Using a new device? Tap <b>I\'ve already joined</b> and sign in with your name and passphrase.'])}
   </div></div>`;
 }
@@ -495,16 +511,17 @@ function eventView(){
     <div class="tiles"><div class="tile"><b>${esc(dateTxt)}</b><span>exchange date</span></div><div class="tile"><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div></div>
     ${count}
     ${cta?'':ui.tab==='org'?orgStatus():ui.tab==='ref'?refStatus():partStatus()}`;
-  if(cta)return tabs+inviteView(e,cd,dateTxt);
-  if(roles.length===1)return memberView(e,cd,dateTxt);
+  if(cta)return tabs+inviteView(e,cd,dateTxt)+staffLinks();
+  if(roles.length===1)return memberView(e,cd,dateTxt)+staffLinks();
   const right=ui.tab==='org'?orgTeam():ui.tab==='ref'?refTeam():partTeam();
-  return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`;
+  return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`+staffLinks();
 }
 /* member home: the stockings take centre stage, details sit to the side */
 function memberView(e,cd,dateTxt){
   const m=S.me,rel=e.status==='released',ppl=S.people;
   let msg,act='';
   if(rel&&ui.mine){msg=`<div class="mbuy ${ui.swing?'swing':''}"><span>You're buying for</span><b>${esc(ui.mine)}</b></div>`;act=`<p class="smsg">Tap their glowing stocking to open the wishlist.</p>`}
+  else if(rel&&m.waiting)msg=`<p class="smsg">Your match is on its way, ${esc(m.name)}. The referee will re-send it to your new passphrase soon.</p>`;
   else if(rel){msg=`<p class="smsg">Your match is ready, ${esc(m.name)}. Only you can see it.</p>`;act=`<button class="btn sbtn" data-act="reveal">Reveal my match</button>`}
   else msg=`<p class="smsg">You're in, ${esc(m.name)}! When the matches are out, your person's stocking will light up.</p>`;
   const grid=ppl.length?sockGrid(ppl,nm=>{
@@ -553,6 +570,7 @@ function partStatus(){
   if(m){
     if(e.status==='released'){
       if(ui.mine)return `<div class="status"><div class="match ${ui.swing?'swing':''}">${stocking(ui.mine,48)}<div><div class="lb">${esc(m.name)}, you're buying for</div><div class="who">${esc(ui.mine)}</div></div></div><button class="btn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
+      if(m.waiting)return `<div class="status"><div class="st">Your match is on its way</div><div class="sh">The referee will re-send it to your new passphrase soon.</div></div>`;
       return `<div class="status"><div class="st">Your match is ready, ${esc(m.name)}</div><div class="sh">Only you can see who it is.</div><button class="btn" data-act="reveal">Reveal my match</button></div>`;
     }
     return `<div class="status"><div class="st">You're in, ${esc(m.name)}</div><div class="sh">Your match appears here once the referee releases the draw.</div><div class="btnrow"><button class="btn alt" data-act="go" data-s="wish">Edit my wishlist</button></div><div class="links" style="justify-content:flex-start">${e.status==='open'?`<button class="lnk mute" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave'}</button>`:''}<button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
@@ -606,12 +624,15 @@ function join1(){return sheet({pic:tagSVG('HELLO','#e8508f'),title:'Who are you?
   body:`<label class="field"><span class="label">Your name</span><input id="j-n" data-f="name" maxlength="40" autocomplete="name" value="${esc(ui.name)}" placeholder="Your name"></label>`,
   acts:dots(0,4)+`<button class="btn" data-act="namenext">Next</button>`})}
 function join3(){return sheet({pic:keySVG,title:'Your passphrase',help:'Your private key to your match. Pick one you like.',
-  body:`<div class="pass" aria-live="polite">${esc(ui.pass)}</div><div class="links"><button class="lnk" data-act="another">↻ Show me another</button></div>`,
+  body:`<div class="pass" aria-live="polite">${esc(ui.pass)}</div><div class="links"><button class="lnk" data-act="another">↻ Show me another</button></div><p class="note2" style="text-align:center">Forget it later? The organiser can give you a new one.</p>`,
   acts:dots(2,4)+`<button class="btn" data-act="join">Use this one</button>`})}
-function savedView(){const c=ui.savedCard;return sheet({pic:keySVG,title:'Keep it safe',help:"You'll need these to see your match. Nobody can reset them. You'll stay signed in on this device.",
-  body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${c.role==='ref'?'Role':'Name'}</span><b>${c.role==='ref'?'Referee':esc(c.name)}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
-  acts:(c.role==='p'?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
-function signinView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Welcome back',help:'Use the name and passphrase you saved.',
+function savedView(){const c=ui.savedCard,role={p:'Name',ref:'Role',org:'Role'}[c.role],who=c.role==='ref'?'Referee':c.role==='org'?'Organiser':esc(c.name);
+  const help=c.role==='p'?"You'll need these to see your match. Forget them? The organiser can give you a new passphrase. You'll stay signed in on this device."
+    :c.role==='org'?"Use it with “Sign in as organiser” on any device. Nobody can reset it, so keep it safe.":"You'll need it to run the draw and see the list, on any device. Nobody can reset it.";
+  return sheet({pic:keySVG,title:'Keep it safe',help,
+  body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${role}</span><b>${who}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
+  acts:(c.role==='p'&&!c.repass?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
+function signinView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Welcome back',help:'Use the name and passphrase you saved. Forgot it? Ask the organiser for a new one.',
   body:`<label class="field"><span class="label">Your name</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>
   <label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="signin">Sign in</button>`})}
@@ -643,7 +664,8 @@ function settingsView(){
   const e=o.event,pre=e.status==='open'||e.status==='locked',ppl=o.people.filter(p=>p.status==='joined');
   let h=`<div class="set"><h1 class="title s" style="text-align:center;margin-bottom:4px">Event settings</h1>`;
   h+=`<div class="panel"><h3>Links</h3><div class="copyrow"><input readonly value="${esc(joinLink())}" aria-label="Join link"><button class="btn sm" data-act="copyjoin">Copy</button></div><p class="note2">Join link: share it with everyone.</p>
-    <div class="copyrow" style="margin-top:12px"><input readonly value="${esc(orgLink())}" aria-label="Your organiser link"><button class="btn sm alt" data-act="copyorg">Copy</button></div><p class="note2">Your organiser link: keep it private. It's how you manage this exchange on another device.</p></div>`;
+    <div class="copyrow" style="margin-top:12px"><input readonly value="${esc(orgLink())}" aria-label="Your organiser link"><button class="btn sm alt" data-act="copyorg">Copy</button></div><p class="note2">Your organiser link: keep it private. It opens this exchange as organiser on another device.</p></div>`;
+  h+=`<div class="panel"><h3>Organiser passphrase</h3><p class="note2" style="margin:0 0 6px">${saved[EID]?.orgPass?'Set. Use “Sign in as organiser” on any device.':'Set one so you can sign in as organiser on any device, without your link.'}</p><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="orgpassstart">${saved[EID]?.orgPass?'Make a new one':'Set my organiser passphrase'}</button></div></div>`;
   if(e.status==='open')h+=`<div class="panel"><h3>Details</h3>${ui.editDetails?`<div style="display:grid;gap:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
     :`<div class="kv" style="background:var(--bg)"><span>${[e.date&&fmtDate(e.date),e.budget].filter(Boolean).join(' · ')||'No date or budget yet'}</span><button class="lnk" data-act="editdetails">Edit</button></div>`}</div>`;
   h+=`<div class="panel"><h3>Referee</h3><p class="note2" style="margin:0 0 6px">${e.refMode==='self'?(e.refClaimed?'You are the referee.':'You chose to be the referee.'):(e.refClaimed?'Your referee has accepted.':'Waiting for your referee to accept.')}</p>${pre?`<div class="links" style="justify-content:flex-start">${!e.refClaimed&&e.refMode==='invite'&&saved[EID]?.code?'<button class="lnk" data-act="copyinvite">Copy invite</button>':''}<button class="lnk" data-act="newcode">${e.refClaimed?'Replace referee':'Make a new invite'}</button>${e.refMode==='invite'?'<button class="lnk" data-act="selfref">Be the referee myself</button>':''}</div>`:''}</div>`;
@@ -652,7 +674,7 @@ function settingsView(){
     if(pre&&ppl.length>=2){const opts=ppl.map(p=>`<option>${esc(p.name)}</option>`).join('');h+=`<div class="two"><select id="x-a" aria-label="First person"><option value="">Choose…</option>${opts}</select><select id="x-b" aria-label="Second person"><option value="">Choose…</option>${opts}</select></div><button class="btn alt" style="margin-top:10px" data-act="exadd">Keep these two apart</button>`}
     h+='</div>';
   }
-  if(pre&&ppl.length)h+=`<div class="panel"><h3>People</h3>${ppl.map(p=>`<div class="prow">${stocking(p.name,28)}<span>${esc(p.name)}</span><button class="lnk mute" data-act="remove" data-id="${p.id}">${ui.confirm==='rm:'+p.id?'Tap again':'Remove'}</button></div>`).join('')}</div>`;
+  if(ppl.length){const rc=ui.resetCard;h+=`<div class="panel"><h3>People</h3><p class="note2" style="margin:0 0 8px">Someone forgot their passphrase? Give them a new one. Their wishlist${e.status==='drawn'||e.status==='released'?' and match':''} stay the same.</p>${ppl.map(p=>`<div class="prow">${stocking(p.name,28)}<span>${esc(p.name)}${p.reset?' <i class="ptag">new passphrase sent</i>':''}</span><button class="lnk" data-act="resetp" data-id="${p.id}">${ui.confirm==='rs:'+p.id?'Tap again':'New passphrase'}</button>${pre?`<button class="lnk mute" data-act="remove" data-id="${p.id}">${ui.confirm==='rm:'+p.id?'Tap again':'Remove'}</button>`:''}</div>${rc&&rc.id===p.id?`<div class="resetcard"><div class="pass">${esc(rc.pass)}</div><p class="note2">Send this to ${esc(rc.name)} privately. They'll pick their own passphrase when they sign in.${rc.resend?' Their match is re-sent automatically the next time the referee opens the site.':''}</p><button class="btn sm" data-act="copyreset">Copy for ${esc(rc.name)}</button></div>`:''}`).join('')}</div>`}
   h+=`<div class="panel"><h3>Delete exchange</h3>${ui.confirm==='del'?'<p class="note2" style="margin:0 0 6px">This removes the exchange and everyone’s sign-ups.</p><div class="links" style="justify-content:flex-start"><button class="lnk bad" data-act="delyes">Delete for good</button><button class="lnk" data-act="nope">Keep it</button></div>':'<button class="lnk bad" data-act="del">Delete this exchange</button>'}</div>`;
   return h+'</div>';
 }
@@ -672,6 +694,7 @@ function refStatus(){
   else if(st==='locked'){t='Run the draw';sub=`${ppl.length} people${R.excl.length?`, ${R.excl.length} pair${R.excl.length>1?'s':''} kept apart`:''}.`;act=`<button class="btn" data-act="draw">Run the draw</button>`}
   else if(st==='drawn'){t='Check the draw, then release it';sub='Releasing lets everyone open their match. It can’t be redone after that.';act=`<button class="btn" data-act="release">Release matches</button>`}
   else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
+  const wt=(st==='drawn'||st==='released')?ppl.filter(p=>p.reset).map(p=>p.name):[];if(wt.length)sub+=`${sub?' ':''}Waiting for ${esc(wt.join(', '))} to choose a new passphrase. Their match is re-sent automatically.`;
   let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ Every check passed: one gift each way, nobody drew themselves, kept-apart pairs respected':'✗ A check failed. Re-draw before releasing.'}</div>`}
   return `<div class="status"><p class="eyebrow" style="margin:0">${k}</p><div class="st" style="margin-top:-8px">${t}</div>${sub?`<div class="sh">${sub}</div>`:''}${act}${chk}<div class="links" style="justify-content:flex-start;margin-top:-6px">${st==='drawn'?`<button class="lnk" data-act="redraw">${ui.confirm==='redraw'?'Tap again to re-draw':'Re-draw'}</button>`:''}<button class="lnk mute" data-act="refsignout">Sign out as referee</button></div></div>`;
 }
@@ -680,6 +703,23 @@ function refTeam(){
   const R=S.ref,st=R.event.status,ppl=R.people;
   if(ui.pairs&&(st==='drawn'||st==='released'))return `<h2>Who gives to whom <span>${ui.pairs.length} pairs</span></h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
   return `<h2>The stockings <span>${ppl.length} hung</span></h2><p class="hint">As referee you can open every wishlist.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>({can:true,sub:wishEmpty(parseWish(ppl.find(p=>p.name===nm)?.wish))?'no wishlist':''})):'<p class="help">No stockings yet.</p>'}`;
+}
+function orgPassView(){return sheet({pic:keySVG,title:'Your organiser passphrase',help:'Use it to sign in as organiser on any device. Keep it to yourself.',
+  body:`<div class="pass" aria-live="polite">${esc(ui.orgPass)}</div><div class="links"><button class="lnk" data-act="orgpassanother">↻ Show me another</button></div>${saved[EID]?.orgPass?'<p class="note2" style="text-align:center">This replaces your old organiser passphrase and link.</p>':''}`,
+  acts:`<button class="btn" data-act="orgpassuse">Use this one</button>${saved[EID]?.needOrgPass?'<button class="lnk" data-act="orgpassskip">Skip for now</button>':''}`})}
+function orgSignView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Organiser sign in',help:'Use the organiser passphrase you saved.',
+  body:`<label class="field"><span class="label">Organiser passphrase</span><input id="o-p" data-f="orgSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.orgSign||'')}" placeholder="Paste it here"></label>`,
+  acts:`<button class="btn" data-act="orgsignin">Sign in</button>`})}
+function refSignView(){return sheet({pic:tagSVG('HI','#21508a'),title:'Referee sign in',help:'Use the referee passphrase you saved.',
+  body:`<label class="field"><span class="label">Referee passphrase</span><input id="r-p" data-f="refSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.refSign)}" placeholder="Paste it here"></label>`,
+  acts:`<button class="btn" data-act="refsignin">Sign in</button>`})}
+function repassView(){return sheet({pic:keySVG,title:'Pick your own passphrase',help:'The organiser gave you a temporary one. Choose a new one that only you know.',
+  body:`<div class="pass" aria-live="polite">${esc(ui.newPass||'')}</div><div class="links"><button class="lnk" data-act="repassanother">↻ Show me another</button></div>`,
+  acts:`<button class="btn" data-act="repassuse">Use this one</button>`})}
+function staffLinks(){
+  const a=[];if(!OT())a.push('<button class="lnk" data-act="go" data-s="orgsign">Sign in as organiser</button>');
+  if(!sess.r&&S.ev?.refClaimed)a.push('<button class="lnk" data-act="go" data-s="refsign">Sign in as referee</button>');
+  return a.length?`<div class="staff">${a.join('<span aria-hidden="true">·</span>')}</div>`:'';
 }
 function refPassView(){return sheet({pic:keySVG,title:'Your referee passphrase',help:"You'll need it to run the draw and see the list, on any device.",
   body:`<div class="pass" aria-live="polite">${esc(ui.refPass)}</div><div class="links"><button class="lnk" data-act="refanother">↻ Show me another</button></div>`,
@@ -695,6 +735,12 @@ async function load(){
   if(sess.r)jobs.push(api('ref',{eid:EID,auth:sess.r.auth}).then(r=>{S.ref=r}).catch(e=>{if(e.status===403){delete sess.r;keepSess()}S.ref=null}));
   await Promise.all(jobs);
   if(S.ref?.refList&&sess.r){try{const m=await unseal(sess.r.priv,S.ref.refList);ui.pairs=m.eid===EID&&m.round===S.ref.draw?.round?m.pairs:null}catch{ui.pairs=null}}else ui.pairs=null;
+  if(S.ref&&ui.pairs&&sess.r&&['drawn','released'].includes(S.ref.event.status)){
+    const need=S.ref.people.filter(p=>!p.hasMatch&&!p.reset),seals={},round=S.ref.draw?.round;
+    for(const p of need){const pr=ui.pairs.find(([g])=>g===p.name);if(pr)seals[p.id]=await seal(p.pub,{eid:EID,round,to:pr[1]})}
+    if(Object.keys(seals).length){try{const r=await api('refReseal',{eid:EID,auth:sess.r.auth,seals});if(r.n){toast(`Re-sent ${r.n} ${r.n>1?'matches':'match'} after a passphrase reset.`);S.ref=await api('ref',{eid:EID,auth:sess.r.auth})}}catch{}}
+  }
+  if(S.me?.reset&&sess.p&&!ui.screen&&!ui.savedCard){ui.screen='repass';if(!ui.newPass)ui.newPass=newPass()}
   if(S.me?.match&&S.me.revealed&&sess.p&&!ui.mine){try{const r=await unseal(sess.p.priv,S.me.match);if(r.eid===EID&&r.round===S.me.event.round)ui.mine=r.to}catch{}}
   render();
 }
@@ -717,7 +763,7 @@ const acts={
   start(){ui.screen='create1'},back1(){ui.screen='create1'},
   cnext(){if(!ui.c.n.trim())throw new Error('Give your exchange a name.');ui.screen='create2'},
   cref({v}){ui.c.ref=v},
-  async create(){const c=ui.c,r=await api('create',{name:c.n.trim(),budget:c.b,date:c.d,note:c.m,refMode:c.ref});saved[r.eid]={name:c.n.trim(),ot:r.ot,code:r.code,at:Date.now()};keepSaved();location.href=ORIGIN+'?e='+r.eid},
+  async create(){const c=ui.c,r=await api('create',{name:c.n.trim(),budget:c.b,date:c.d,note:c.m,refMode:c.ref});saved[r.eid]={name:c.n.trim(),ot:r.ot,code:r.code,at:Date.now(),needOrgPass:true};keepSaved();location.href=ORIGIN+'?e='+r.eid},
   tojoin1(){ui.screen='join1'},tojoin2(){ui.screen='join2'},
   async namenext(){
     const name=ui.name.trim();if(!name)throw new Error('Enter your name.');
@@ -734,14 +780,43 @@ const acts={
     sess.p={name:r.name,auth:id.auth,priv:id.priv};keepSess();saved[EID]={...saved[EID],me:r.name};keepSaved();
     ui.savedCard={role:'p',name:r.name,pass:ui.pass};ui.name='';ui.wl=blankWL();ui.screen=null;ui.tab='part';await load();
   },
-  copysaved(){const c=ui.savedCard;return copy(`Secret Santa: ${S.ev.name}\n${c.role==='ref'?'Role: Referee':'Name: '+c.name}\nPassphrase: ${c.pass}\nLink: ${c.role==='ref'?refLink():joinLink()}`,'Copied. Paste it somewhere safe.')},
-  savedok(){ui.savedCard=null;ui.pass='';ui.refPass=''},
+  copysaved(){const c=ui.savedCard;return copy(`Secret Santa: ${S.ev.name}\n${c.role==='ref'?'Role: Referee':c.role==='org'?'Role: Organiser':'Name: '+c.name}\nPassphrase: ${c.pass}\nLink: ${c.role==='ref'?refLink():joinLink()}`,'Copied. Paste it somewhere safe.')},
+  savedok(){ui.savedCard=null;ui.pass='';ui.refPass='';ui.orgPass='';ui.newPass=''},
+  orgpassstart(){ui.orgPass=newPass();ui.screen='orgpass'},
+  orgpassanother(){ui.orgPass=newPass()},
+  orgpassskip(){if(saved[EID]){delete saved[EID].needOrgPass;keepSaved()}ui.screen=null;ui.orgPass=''},
+  async orgpassuse(){
+    toast('Setting up your organiser passphrase…');
+    const pass=ui.orgPass,newOt=await deriveOt(pass);await api('orgSetPass',{eid:EID,ot:OT(),newOt});
+    saved[EID]={...saved[EID],ot:newOt,orgPass:true};delete saved[EID].needOrgPass;keepSaved();
+    ui.savedCard={role:'org',pass};ui.screen=null;ui.tab='org';await load();
+  },
+  async orgsignin(){
+    const p=cleanPass(ui.orgSign);if(!p)throw new Error('Paste your organiser passphrase.');
+    const ot=await deriveOt(p);
+    try{await api('org',{eid:EID,ot})}catch(e){if(e.status===403)throw new Error("That organiser passphrase is wrong. Made this exchange before passphrases existed? Open it with your organiser link and set one in Event settings.");throw e}
+    saved[EID]={...saved[EID],ot,orgPass:true};keepSaved();ui.orgSign='';ui.screen=null;ui.tab='org';toast('Signed in as organiser');await load();
+  },
+  repassanother(){ui.newPass=newPass()},
+  async repassuse(){
+    toast('Saving your new passphrase…');
+    const pass=ui.newPass,salt=b64u(crypto.getRandomValues(new Uint8Array(16))),{wrap,auth}=await kdf(pass,salt),key=await aesSeal(wrap,sess.p.priv);
+    await api('repass',{eid:EID,name:sess.p.name,auth:sess.p.auth,newAuth:auth,salt,key});
+    sess.p={...sess.p,auth};keepSess();ui.savedCard={role:'p',name:sess.p.name,pass,repass:true};ui.screen=null;ui.newPass='';await load();
+  },
+  async resetp({id}){
+    if(ui.confirm!=='rs:'+id){ui.confirm='rs:'+id;return}ui.confirm=null;
+    const p=S.org.people.find(x=>x.id===id);if(!p)throw new Error('That person is no longer in the event.');
+    const pass=newPass(),idn=await newIdentity(pass),r=await api('orgReset',{eid:EID,ot:OT(),id,salt:idn.salt,auth:idn.auth,pub:idn.pub,key:idn.key});
+    ui.resetCard={id,name:p.name,pass,resend:r.resend};toast('New passphrase made for '+p.name);await load();
+  },
+  copyreset(){const c=ui.resetCard;return copy(`Secret Santa: ${S.ev.name}\nName: ${c.name}\nNew passphrase: ${c.pass}\nLink: ${joinLink()}\nSign in with “I've already joined”, then pick your own passphrase.`,'Copied. Send it to '+c.name+' privately.')},
   async signin(){
     const name=ui.signName.trim(),p=cleanPass(ui.signPass);if(!name||!p)throw new Error('Enter your name and passphrase.');
-    const {salt,name:real}=await api('salt',{eid:EID,name});
+    const {salt,name:real,reset}=await api('salt',{eid:EID,name});
     const {wrap,auth}=await kdf(p,salt),m=await api('me',{eid:EID,name:real,auth});
     let priv;try{priv=await aesOpen(wrap,m.key)}catch{throw new Error('That passphrase is wrong.')}
-    sess.p={name:real,auth,priv};keepSess();saved[EID]={...saved[EID],me:real};keepSaved();ui.signPass='';ui.screen=null;ui.tab='part';toast('Signed in');await load();
+    sess.p={name:real,auth,priv};keepSess();saved[EID]={...saved[EID],me:real};keepSaved();ui.signPass='';ui.screen=reset?'repass':null;if(reset)ui.newPass=newPass();ui.tab='part';toast('Signed in');await load();
   },
   async wishsave(){const s=wishString(ui.wl);await api('wish',{eid:EID,name:sess.p.name,auth:sess.p.auth,wish:s});S.me.wish=s;ui.screen=null;toast('Wishlist saved')},
   async leave(){if(ui.confirm!=='leave'){ui.confirm='leave';return}await api('leave',{eid:EID,name:sess.p.name,auth:sess.p.auth});delete sess.p;keepSess();if(saved[EID])delete saved[EID].me;keepSaved();S.me=null;ui.confirm=null;toast('You left the exchange');await load()},
@@ -783,7 +858,7 @@ const acts={
     const p=cleanPass(ui.refSign);if(!p)throw new Error('Paste your referee passphrase.');
     const {salt}=await api('salt',{eid:EID,role:'ref'}),{wrap,auth}=await kdf(p,salt),r=await api('ref',{eid:EID,auth});
     let priv;try{priv=await aesOpen(wrap,r.key)}catch{throw new Error('That passphrase is wrong.')}
-    sess.r={auth,priv};keepSess();saved[EID]={...saved[EID],ref:true};keepSaved();ui.refSign='';toast('Signed in as referee');await load();
+    sess.r={auth,priv};keepSess();saved[EID]={...saved[EID],ref:true};keepSaved();ui.refSign='';ui.screen=null;ui.tab='ref';toast('Signed in as referee');await load();
   },
   refsignout(){delete sess.r;keepSess();S.ref=null;ui.pairs=null;if(saved[EID]){delete saved[EID].ref;keepSaved()}},
   async redraw(){if(ui.confirm!=='redraw'){ui.confirm='redraw';return}ui.confirm=null;await acts.draw()},
@@ -803,7 +878,7 @@ const acts={
 let lastScreen=null;
 app.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act],[data-stop]');if(!b||!b.dataset.act)return;const fn=acts[b.dataset.act];if(!fn)return;
-  ev.preventDefault();const label=b.innerHTML;const slow=['join','claim','signin','refsignin','draw','redraw','namenext','create','reveal','release','lock','savedetails','wishsave'].includes(b.dataset.act);
+  ev.preventDefault();const label=b.innerHTML;const slow=['join','claim','signin','refsignin','orgsignin','orgpassuse','repassuse','draw','redraw','namenext','create','reveal','release','lock','savedetails','wishsave'].includes(b.dataset.act);
   b.disabled=true;if(slow)b.textContent='One moment…';
   try{await fn({...b.dataset})}catch(err){toast(err?.message||String(err),true)}
   finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render()}
@@ -814,6 +889,7 @@ app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const
   if(f.startsWith('c.'))ui.c[f.slice(2)]=val;
   else if(f.startsWith('wl.top'))ui.wl.top[+f.slice(6)]=val;
   else if(f.startsWith('wl.'))ui.wl[f.slice(3)]=val;
+  else if(f==='orgSign')ui.orgSign=val;
   else ui[f]=val});
 app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='INPUT')return;const scope=ev.target.closest('.sheet,.status,.panel');const b=scope?.querySelector('.btn:not(.alt)');if(b){ev.preventDefault();b.click()}});
 function render(){
@@ -822,6 +898,7 @@ function render(){
   const key=(ui.screen||'main')+(ui.savedCard?'saved':'')+(ui.noteFor||'');if(key!==lastScreen){lastScreen=key;window.scrollTo(0,0)}
   if(fid)(document.getElementById(fid)||app.querySelector(`[data-f="${fid}"]`))?.focus({preventScroll:true});
 }
+if(EID&&saved[EID]?.needOrgPass&&saved[EID]?.ot){ui.screen='orgpass';ui.orgPass=newPass()}
 render();
 if(EID)load();else loadHome();
 setInterval(()=>{if(!EID||ui.help||document.visibilityState!=='visible'||app.contains(document.activeElement)||ui.confirm||ui.savedCard||ui.screen)return;if(S.org||S.ref)load();else render()},60000);
