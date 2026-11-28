@@ -221,6 +221,30 @@ textarea{resize:vertical;min-height:90px}
 .hsec ul{margin:0;padding:0 0 14px 18px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
 .hsec b{font-weight:500}
 @keyframes fade{from{opacity:0}}
+/* centred text where it reads better: status cards and panel headings */
+.team h2{justify-content:center;text-align:center}.team .hint{text-align:center}
+.status:not(.cta){text-align:center;justify-items:center}
+.status:not(.cta) .eyebrow{margin:0 auto!important}
+.status:not(.cta) .links{justify-content:center!important}
+.status:not(.cta) .btnrow{justify-content:center;width:100%}
+.status:not(.cta)>.btn{width:100%}
+.status:not(.cta) .bar8{width:100%}
+.status .match{text-align:left;width:100%}
+
+/* dark mode fixes */
+html[data-theme=dark]{--berryD:#ff8f84;--bad:#ff8f84}
+html[data-theme=dark] .btn:hover{background:#b02e33}
+html[data-theme=dark] .status.cta .btn{box-shadow:0 6px 0 #8e1f24}
+html[data-theme=dark] .hsteps li::before{background:var(--berry);color:#fff}
+html[data-theme=dark] svg[stroke="#1f5a3f"],html[data-theme=dark] svg[stroke="#2d6a45"]{stroke:#8fd0a5}
+html[data-theme=dark] .opt svg [stroke="#1f5a3f"],html[data-theme=dark] .opt svg [stroke="#2d6a45"]{stroke:#8fd0a5}
+html[data-theme=dark] .sheet .pic svg>rect[fill="#1f5a3f"]{fill:#3f8a5a}
+html[data-theme=dark] .sock.target{background:rgba(240,185,74,.12);box-shadow:inset 0 0 0 1.5px rgba(240,185,74,.55)}
+html[data-theme=dark] .sock .badge{color:#2b211c}
+html[data-theme=dark] .sock.can:hover{background:#21443a}
+html[data-theme=dark] .ptag{color:#ffd0c9}
+html[data-theme=dark] .tag{background:#21443a}
+html[data-theme=dark] .lnk.bad{color:#ff8f84}
 /* ---------- lights off: a deep evergreen night with warm gold, like a snowy evening indoors ---------- */
 html[data-theme=dark]{--bg:#10251f;--card:#1a382f;--pine:#f2e3c3;--pineD:#e7d3a6;--ink:#f3ead8;--mute:#a7b7ab;--line:#2c4c42;--soft:#163128;--blueT:#21443a;--greenT:#21443a;--goldT:#3b3520;--pinkT:#4b2427;--pinkX:#f3a59b;--green:#8fd0a5;color-scheme:dark}
 html[data-theme=dark] body{background:
@@ -228,7 +252,7 @@ html[data-theme=dark] body{background:
   radial-gradient(760px 460px at 96% 0%,rgba(255,190,110,.08),transparent 62%),
   radial-gradient(1200px 700px at 50% 120%,rgba(0,0,0,.35),transparent 65%),
   var(--bg);background-attachment:fixed}
-html[data-theme=dark] .count,html[data-theme=dark] .match,html[data-theme=dark] .mbuy,html[data-theme=dark] #toast{background:#0b1b16;color:#f3ead8;box-shadow:inset 0 0 0 1.5px rgba(242,200,110,.18)}
+html[data-theme=dark] .count,html[data-theme=dark] .match,html[data-theme=dark] .mbuy,html[data-theme=dark] #toast{background:#0b1b16;color:#f3ead8;box-shadow:inset 0 0 0 1.5px rgba(242,200,110,.22)}
 html[data-theme=dark] .mbuy b,html[data-theme=dark] .match .who{color:var(--gold)}
 html[data-theme=dark] .wl .grp input:focus,html[data-theme=dark] .wl .grp textarea:focus{background:#10241e}
 html[data-theme=dark] .helpbtn{background:rgba(26,56,47,.92);color:var(--pine)}
@@ -238,8 +262,9 @@ html[data-theme=dark] svg [stroke="#2b211c"]{stroke:#d9c9a6}
 html[data-theme=dark] .ifacts,html[data-theme=dark] .mfacts{background:#132d26}
 html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
 
-/* the light switch, top right in the bar */
+/* the light switch, bottom left, opposite the info button */
 :root{--edge:calc(max((100vw - 1120px) / 2, 0px) + max(4vw,16px))}
+.lightsw{position:fixed;left:var(--edge);bottom:22px;z-index:40}
 .barR{display:flex;align-items:center;gap:6px}
 .lightsw{width:46px;height:46px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:12px}
 .lightsw svg{display:block}
@@ -262,7 +287,7 @@ body{background:
 .ptag{font-style:normal;font-weight:400;font-size:12px;color:var(--berryD);background:var(--pinkT);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
 .resetcard{background:var(--bg);border-radius:18px;padding:14px;margin:4px 0 10px;display:grid;gap:8px}.resetcard .pass{padding:14px 10px;font-size:15px}.resetcard .note2{margin:0 4px}
 @media (prefers-reduced-motion:reduce){.hwrap{animation:none}}
-@media(max-width:600px){:root{--edge:16px}.helpbtn{bottom:16px}#app:has(.sheet .acts .btn) .helpbtn{bottom:auto;top:78px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:0 18px 20px}}
+@media(max-width:600px){:root{--edge:16px}.helpbtn,.lightsw{bottom:16px}#app:has(.sheet .acts .btn) .helpbtn,#app:has(.sheet .acts .btn) .lightsw{bottom:auto;top:78px}.hwrap{align-items:end;padding:0}.hsheet{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding:0 18px 20px}}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start}
 .stage{background:var(--card);border-radius:32px;padding:34px 30px 28px;text-align:center;box-shadow:0 18px 40px rgba(150,90,30,.12)}
 .stage .eyebrow{margin-bottom:6px}
@@ -477,7 +502,7 @@ const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none"
 const ICO={clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9353a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
 const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
-function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}">← ${backLabel}</button>`:''}${switchUI()}</div></div>`}
+function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}">← ${backLabel}</button>`:''}</div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 function sheet({pic,title,help,body='',acts=''}){return `<div class="sheet"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
@@ -583,7 +608,7 @@ function helpUI(){
       'Matches are scrambled in your browser before they are saved, so only the right person can read theirs.',
       "The organiser never sees your passphrase. If you forget it, they can give you a temporary one, which you swap for your own when you sign in."])}
     ${sec(false,'Little extras',[
-      'Flick the <b>light switch</b> at the top right for the evening look. Your device remembers it.',
+      'Flick the <b>light switch</b> in the bottom-left corner for the evening look. Your device remembers it.',
       'Tap the <b>i</b> button any time to open this guide again.'])}
   </div></div>`;
 }
@@ -651,7 +676,7 @@ function partTeam(){
   else if(!rel)hint="When the matches are out, only your person's stocking will open. Tap yours to see your own wishlist.";
   else if(!ui.mine)hint='Reveal your match to find the stocking you can open.';
   else hint=`Tap ${esc(ui.mine)}'s glowing stocking to open their wishlist.`;
-  return `<h2>The stockings <span>${ppl.length} hung</span></h2><p class="hint">${hint}</p>${ppl.length?sockGrid(ppl,nm=>{
+  return `<h2>The stockings</h2><p class="hint">${hint}</p>${ppl.length?sockGrid(ppl,nm=>{
     if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===me)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
     if(nm===me)return {can:true,you:true};
     return {};
@@ -753,7 +778,7 @@ function orgStatus(){
 function orgTeam(){
   const o=S.org;if(!o)return `<h2>The stockings</h2>`;
   const st=o.event.status,ppl=o.people.filter(p=>p.status==='joined');
-  return `<h2>The stockings <span>${ppl.length} hung</span></h2><p class="hint">As organiser you can open every wishlist, but never see who's buying for whom.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>{const p=ppl.find(x=>x.name===nm);return {can:true,you:sess.p?.name===nm,sub:st==='released'?(p.revealed?'✓ opened':'not yet'):(wishEmpty(parseWish(p.wish))?'no wishlist':'')}}):'<p class="help">No stockings yet. Share the join link.</p>'}`;
+  return `<h2>The stockings</h2><p class="hint">As organiser you can open every wishlist, but never see who's buying for whom.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>{const p=ppl.find(x=>x.name===nm);return {can:true,you:sess.p?.name===nm,sub:st==='released'?(p.revealed?'✓ opened':'not yet'):(wishEmpty(parseWish(p.wish))?'no wishlist':'')}}):'<p class="help">No stockings yet. Share the join link.</p>'}`;
 }
 function settingsView(){
   const o=S.org;if(!o)return '';
@@ -798,8 +823,8 @@ function refStatus(){
 function refTeam(){
   if(!S.ref)return partTeam();
   const R=S.ref,st=R.event.status,ppl=R.people;
-  if(ui.pairs&&(st==='drawn'||isOut(st)))return `<h2>Who gives to whom <span>${ui.pairs.length} pairs</span></h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
-  return `<h2>The stockings <span>${ppl.length} hung</span></h2><p class="hint">As referee you can open every wishlist.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>({can:true,sub:wishEmpty(parseWish(ppl.find(p=>p.name===nm)?.wish))?'no wishlist':''})):'<p class="help">No stockings yet.</p>'}`;
+  if(ui.pairs&&(st==='drawn'||isOut(st)))return `<h2>Who gives to whom</h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
+  return `<h2>The stockings</h2><p class="hint">As referee you can open every wishlist.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>({can:true,sub:wishEmpty(parseWish(ppl.find(p=>p.name===nm)?.wish))?'no wishlist':''})):'<p class="help">No stockings yet.</p>'}`;
 }
 function orgPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:'Use it to sign in on any device. If you also referee or take part, this same passphrase covers those too.',
   body:`<div class="pass" aria-live="polite">${esc(ui.orgPass)}</div><div class="links"><button class="lnk" data-act="orgpassanother">↻ Show me another</button></div>${saved[EID]?.orgPass?'<p class="note2" style="text-align:center">This replaces your old organiser passphrase and link.</p>':''}`,
@@ -1010,7 +1035,7 @@ app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const
 app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='INPUT')return;const scope=ev.target.closest('.sheet,.status,.panel');const b=scope?.querySelector('.btn:not(.alt)');if(b){ev.preventDefault();b.click()}});
 function render(){
   const a=document.activeElement,fid=a&&app.contains(a)?(a.id||a.dataset.f):null;
-  app.innerHTML=view()+helpUI();
+  app.innerHTML=view()+helpUI()+switchUI();
   const key=(ui.screen||'main')+(ui.savedCard?'saved':'')+(ui.noteFor||'');if(key!==lastScreen){lastScreen=key;window.scrollTo(0,0)}
   if(fid)(document.getElementById(fid)||app.querySelector(`[data-f="${fid}"]`))?.focus({preventScroll:true});
 }
