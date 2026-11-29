@@ -787,10 +787,18 @@ html[data-theme=dark] .xsheet .ev:hover{border-color:var(--line)}
 html[data-theme=dark] .xsheet .hx{background:var(--bg)}
 
 /* ===== pass 11: invite red runs to the very bottom, even under the browser bar ===== */
-html:has(.inv2){background:var(--berry)}
-body:has(.inv2){background:transparent}
-#app:has(.inv2){background:var(--bg)}
 .invite.inv2{min-height:calc(100svh - var(--barh) - 8px);min-height:calc(100dvh - var(--barh) - 8px)}
+
+/* ===== pass 12: phones. The red panel starts higher; the picture shrinks to fit the screen so nothing hides behind the buttons ===== */
+@media(max-width:600px){
+.invite.inv2 .itop{padding-top:8px!important}
+.inv2 .ipic{margin-bottom:20px!important}
+.inv2 .ofacts{margin-top:20px!important}
+.iwave{margin-top:calc(28px - 12px * var(--sq,0))!important}
+.iwave .status.cta{padding-top:calc(56px - 28px * var(--sq,0))!important}
+.iwave .ctas{padding-top:calc(48px - 28px * var(--sq,0))!important}
+.inv2 .ipic svg{width:auto!important;height:var(--pich,168px)!important;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -1565,10 +1573,24 @@ app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const
   else if(f==='orgSign')ui.orgSign=val;
   else ui[f]=val});
 app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='INPUT')return;const scope=ev.target.closest('.sheet,.status,.panel');const b=scope?.querySelector('.btn:not(.alt)');if(b){ev.preventDefault();b.click()}});
+/* invite on phones: shrink the picture just enough that the words never sit behind the bottom buttons */
+/* phone browser bars: Safari and Chrome tint their bars from the page. The top takes the colour at the top of this screen
+   (green on member pages, cream elsewhere); the bottom and overscroll take the colour at the bottom (red only on the invite). */
+function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2'),mt=app.querySelector('.mtop');
+  const top=mt?cs.getPropertyValue('--forest').trim():bg,bottom=inv?cs.getPropertyValue('--berry').trim():bg;
+  R.style.backgroundColor=bottom;document.body.style.backgroundColor=inv?'transparent':'';app.style.backgroundColor=inv?bg:'';
+  let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.setAttribute('content',top)}
+function fitInvite(){const pic=app.querySelector('.inv2 .ipic'),inv=app.querySelector('.inv2');if(!pic||innerWidth>600)return;pic.style.display='';const ct0=app.querySelector('.iwave .ctas');if(ct0)ct0.style.position='';pic.style.removeProperty('--pich');inv.style.removeProperty('--sq');
+  const over=document.documentElement.scrollHeight-innerHeight;if(over<=0)return;
+  pic.style.setProperty('--pich',Math.max(84,168-over)+'px');const rest=over-(168-84);
+  if(rest>0)inv.style.setProperty('--sq',Math.min(1,rest/68).toFixed(3));pic.style.display=rest>68?'none':'';const ct=app.querySelector('.iwave .ctas');if(ct)ct.style.position=document.documentElement.scrollHeight>innerHeight+1?'static':''}
+addEventListener('resize',()=>fitInvite());document.fonts?.ready?.then(()=>fitInvite());
 function render(){
   const a=document.activeElement,fid=a&&app.contains(a)?(a.id||a.dataset.f):null;
   app.innerHTML=view()+helpUI();
   {const f=app.querySelector('.fab'),b=app.querySelector('.bar .barR');if(f&&b){b.appendChild(f);f.classList.add('inbar')}}
+  fitInvite();
+  paintChrome();
   const key=(ui.screen||'main')+(ui.savedCard?'saved':'')+(ui.noteFor||'');if(key!==lastScreen){lastScreen=key;window.scrollTo(0,0)}
   if(fid)(document.getElementById(fid)||app.querySelector(`[data-f="${fid}"]`))?.focus({preventScroll:true});
 }
