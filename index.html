@@ -221,6 +221,141 @@ textarea{resize:vertical;min-height:90px}
 .hsec ul{margin:0;padding:0 0 14px 18px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
 .hsec b{font-weight:500}
 @keyframes fade{from{opacity:0}}
+/* ================= UI pass: hierarchy, layout and mobile fit ================= */
+/* type scale: page title > card title > body > meta */
+:root{--t-card:17px;--t-body:15.5px;--t-meta:13px}
+.status .st,.team h2,.panel h3,.set h3{font-family:'Krona One',sans-serif;font-weight:400;font-size:var(--t-card);line-height:1.35;color:var(--ink);margin:0}
+.status .sh,.team .hint,.help{font-size:14.5px;color:var(--mute);line-height:1.5}
+.sheet .help{margin-top:10px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em}
+.tile b{font-size:clamp(18px,2.1vw,22px)}
+.tile span,.mfacts i,.ifacts span{font-size:var(--t-meta)}
+.sock .nm{font-size:14.5px}
+.opt b{font-size:16px}
+/* status cards: heading block, then content, then actions */
+.status{gap:16px;text-align:center;justify-items:stretch}
+.sthead{display:grid;gap:4px;justify-items:center}.sthead .eyebrow{margin:0}
+.status .btnrow{justify-content:center}
+.checks{justify-self:center;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--greenT);color:var(--green)}
+.checks.bad{background:var(--pinkT);color:var(--berryD)}
+.status .match{text-align:left}
+.team h2{justify-content:center;text-align:center}.team .hint{text-align:center;margin-top:6px}
+/* toolbar: role tabs on the left, Settings / Sign out on the right */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .tabs{margin:0}
+.pills{display:flex;gap:8px;margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--pine);font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--pine)}
+.logo,.back{white-space:nowrap}.back .sm{display:none}
+@media(max-width:600px){.back .lg{display:none}.back .sm{display:inline}.mact{display:grid;grid-template-columns:1fr 1fr}.mact .btn{min-height:48px;padding:0 12px;font-size:12px}}
+.btn svg{flex:none;margin-right:8px}
+/* member page: one hero card with everything about the exchange, actions underneath */
+.mwrap{max-width:720px;margin:0 auto;display:grid;gap:16px}
+.mwrap .stage{padding:30px 28px 22px}
+.mwrap .mfacts{margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px;border-radius:22px;background:var(--bg)}
+.mwrap .mfacts>div{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:2px 6px}
+.mwrap .mfacts>div+div{border-top:0;border-left:1.5px dashed var(--line)}
+.mwrap .mfacts b{font-size:15px}
+.mhero{display:grid;justify-items:center;margin-top:22px}
+.mhero .smsg{margin:0 auto;font-size:var(--t-body);color:var(--ink)}
+.mhero .mbuy{margin-top:0;padding:14px 32px}.mhero .mbuy b{font-size:clamp(24px,3.4vw,30px)}
+.mhero .sbtn{margin-top:14px}
+.mwrap .shead .quote{margin-top:6px;font-size:14.5px}
+.mact .btn{min-height:50px}
+/* highlighted stocking: warm light only, no box */
+.sock.target,html[data-theme=dark] .sock.target{background:radial-gradient(closest-side,rgba(255,196,92,.42),rgba(255,196,92,.12) 60%,transparent)!important;box-shadow:none!important}
+.sock.target svg{filter:drop-shadow(0 0 12px rgba(255,186,70,.95))}
+/* home: collapsible list */
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.count-pill{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--goldT);color:var(--ink);font-family:'Lexend',sans-serif;font-size:14px;font-weight:500;vertical-align:middle;margin-left:6px}
+.chev{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--pine);display:grid;place-items:center;cursor:pointer}
+.chev svg{transition:transform .2s}.chev.up svg{transform:rotate(180deg)}.chev:hover{border-color:var(--pine)}
+.more{display:block;margin:12px auto 0;background:none;border:0;color:var(--pine);font-size:14.5px;font-weight:500;cursor:pointer;min-height:44px;padding:0 12px}
+/* mobile fit */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.sheet{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
+@media(max-width:600px){
+  .sheet .pic{height:132px}.sheet .pic svg{height:132px;width:auto}
+  .sheet .head{margin-top:8px}.sheet .body{margin-top:18px}.sheet .acts{margin-top:20px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .bar{padding-top:12px;padding-bottom:12px;gap:8px}
+  .logo{font-size:14px;gap:8px}.logo svg{width:22px;height:22px}
+  .back{font-size:14px}
+  .barR{gap:2px}
+  .soundbtn,.lightsw{width:32px;height:36px}.soundbtn svg{width:28px;height:32px}.lightsw svg{width:34px;height:34px}
+  .toolbar{gap:8px}.pills{margin-left:0;width:100%}.pills .pill{flex:1;justify-content:center}
+  .mwrap .stage{padding:24px 16px 18px}
+}
+
+/* settings */
+.set{max-width:620px;margin:0 auto;display:grid;gap:14px}
+.sethead{text-align:center}.sethead .eyebrow{margin-bottom:2px}
+.settabs{justify-self:center;margin:4px 0 4px}
+.tabs .tc{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bg);font-size:12.5px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slist{display:grid;margin-top:8px}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1.5px dashed var(--line)}.srow:last-child{border-bottom:0}
+.srow span{color:var(--mute);font-size:14px;min-width:72px}.srow b{flex:1;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.plist{display:grid;margin-top:8px}
+.plist .prow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1.5px dashed var(--line)}
+.plist .prow:last-of-type{border-bottom:0}
+.pn{flex:1;font-weight:500}
+.more-btn{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--pine);display:grid;place-items:center;cursor:pointer}
+.more-btn[aria-expanded=true]{background:var(--blueT)}
+.pacts{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 12px 42px}
+.btn.danger{color:var(--berryD)!important}.btn.danger-solid{background:var(--berryD)}
+.set .copyrow .btn{min-height:48px}
+.set .panel h3{margin:0;font-size:var(--t-card)}
+.set .panel>h3+.plist,.set .panel>h3+.slist{margin-top:10px}
+
+/* ---- follow-up fixes ---- */
+/* bell and switch sit together */
+.barR{gap:14px}.toggles{display:flex;align-items:center;gap:0}
+.soundbtn,.lightsw{width:auto!important;padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.soundbtn svg{margin-right:0}.lightsw svg{margin-left:6px}
+.barR .toggles{margin-left:10px}
+/* member hero: banner and button share one width */
+.mhero{max-width:440px;margin-left:auto;margin-right:auto;width:100%}
+.mhero .mbuy{display:grid;width:100%;box-sizing:border-box}.mhero .sbtn{max-width:none;width:100%}
+/* home list: plain arrow right after the heading */
+.listhead{justify-content:flex-start;gap:4px}
+.chev{border:0;background:none;width:36px;height:36px}.chev:hover{background:var(--soft)}
+/* steps: picture, title and form sit together near the top; the button follows with a clear gap */
+.sheet{justify-content:flex-start;min-height:0!important}
+.sheet .body{flex:none;align-content:start;margin-top:24px}
+.sheet .acts{position:static;margin-top:56px;padding:0 0 8px;background:none}
+/* long forms (the wishlist) keep the button in reach while you scroll */
+.sheet:has(.wl) .acts{position:sticky;bottom:0;margin-top:28px;padding:16px 0 calc(14px + env(safe-area-inset-bottom));background:var(--bg)}
+/* helper line under a step title: short, quiet, never wider than the title */
+.sheet .help{max-width:320px;margin:8px auto 0;font-size:14.5px;line-height:1.5;text-wrap:balance}
+/* form steps fit on one phone screen: small picture, date and budget side by side */
+@media(max-width:600px){
+  .sheet:has(.field) .pic{height:84px}.sheet:has(.field) .pic svg{height:84px;width:auto}
+  .sheet:has(.field) .head .title{font-size:24px}
+  .sheet:has(.field) .body{gap:12px;margin-top:20px}
+  .sheet .acts{margin-top:48px}
+  .sheet:has(.wl) .acts{margin-top:24px}
+  .sheet .pic{height:100px}.sheet .pic svg{height:100px;width:auto}
+  .sheet .help{max-width:280px}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  input,textarea,select{min-height:50px;padding:12px 14px}
+  .sheet{min-height:calc(100vh - 96px);min-height:calc(100svh - 96px)}
+  main:has(>.sheet){padding-bottom:12px}
+  #app:has(.sheet .acts .btn){padding-bottom:0}
+}
+@media(max-width:340px){.two{grid-template-columns:minmax(0,1fr)}}
+/* dark mode: softer red text, flat cards (no black shading) */
+html[data-theme=dark]{--redText:#ff9d92}
+html[data-theme=dark] svg[stroke="#c9353a"]{stroke:#ff9d92}
+html[data-theme=dark] .eyebrow,html[data-theme=dark] .evtop .role,html[data-theme=dark] .num b{color:var(--redText)}
+html[data-theme=dark] .ev,html[data-theme=dark] .panel,html[data-theme=dark] .status:not(.cta),html[data-theme=dark] .tile,html[data-theme=dark] .stage{box-shadow:none}
+html[data-theme=dark] .status.cta{box-shadow:none}
+html[data-theme=dark] .mwrap .mfacts,html[data-theme=dark] .ifacts{background:#21443a}
+html[data-theme=dark] .chev:hover{background:#21443a}
+/* the floating info button steps aside while you scroll */
+.helpbtn{transition:opacity .25s,transform .25s}
+body.scrolling .helpbtn{opacity:0;transform:translateY(12px);pointer-events:none}
 /* centred text where it reads better: status cards and panel headings */
 .team h2{justify-content:center;text-align:center}.team .hint{text-align:center}
 .status:not(.cta){text-align:center;justify-items:center}
@@ -239,7 +374,7 @@ html[data-theme=dark] .hsteps li::before{background:var(--berry);color:#fff}
 html[data-theme=dark] svg[stroke="#1f5a3f"],html[data-theme=dark] svg[stroke="#2d6a45"]{stroke:#8fd0a5}
 html[data-theme=dark] .opt svg [stroke="#1f5a3f"],html[data-theme=dark] .opt svg [stroke="#2d6a45"]{stroke:#8fd0a5}
 html[data-theme=dark] .sheet .pic svg>rect[fill="#1f5a3f"]{fill:#3f8a5a}
-html[data-theme=dark] .sock.target{background:rgba(240,185,74,.12);box-shadow:inset 0 0 0 1.5px rgba(240,185,74,.55)}
+
 html[data-theme=dark] .sock .badge{color:#2b211c}
 html[data-theme=dark] .sock.can:hover{background:#21443a}
 html[data-theme=dark] .ptag{color:#ffd0c9}
@@ -247,16 +382,11 @@ html[data-theme=dark] .tag{background:#21443a}
 html[data-theme=dark] .lnk.bad{color:#ff8f84}
 /* ---------- lights off: a deep evergreen night with warm gold, like a snowy evening indoors ---------- */
 html[data-theme=dark]{--bg:#10251f;--card:#1a382f;--pine:#f2e3c3;--pineD:#e7d3a6;--ink:#f3ead8;--mute:#a7b7ab;--line:#2c4c42;--soft:#163128;--blueT:#21443a;--greenT:#21443a;--goldT:#3b3520;--pinkT:#4b2427;--pinkX:#f3a59b;--green:#8fd0a5;color-scheme:dark}
-html[data-theme=dark] body{background:
-  radial-gradient(900px 520px at 12% -10%,rgba(255,206,130,.13),transparent 65%),
-  radial-gradient(760px 460px at 96% 0%,rgba(255,190,110,.08),transparent 62%),
-  radial-gradient(1200px 700px at 50% 120%,rgba(0,0,0,.35),transparent 65%),
-  var(--bg);background-attachment:fixed}
-html[data-theme=dark] .count,html[data-theme=dark] .match,html[data-theme=dark] .mbuy,html[data-theme=dark] #toast{background:#0b1b16;color:#f3ead8;box-shadow:inset 0 0 0 1.5px rgba(242,200,110,.22)}
+html[data-theme=dark] .count,html[data-theme=dark] .match,html[data-theme=dark] .mbuy,html[data-theme=dark] #toast{background:#2a5a47;color:#f3ead8;box-shadow:none}
 html[data-theme=dark] .mbuy b,html[data-theme=dark] .match .who{color:var(--gold)}
 html[data-theme=dark] .wl .grp input:focus,html[data-theme=dark] .wl .grp textarea:focus{background:#10241e}
 html[data-theme=dark] .helpbtn{background:rgba(26,56,47,.92);color:var(--pine)}
-html[data-theme=dark] .stage,html[data-theme=dark] .invite{box-shadow:0 18px 40px rgba(0,0,0,.28)}
+html[data-theme=dark] .stage,html[data-theme=dark] .invite{box-shadow:none}
 html[data-theme=dark] .status.cta{box-shadow:0 16px 40px rgba(0,0,0,.3)}
 html[data-theme=dark] svg [stroke="#2b211c"]{stroke:#d9c9a6}
 html[data-theme=dark] .ifacts,html[data-theme=dark] .mfacts{background:#132d26}
@@ -271,16 +401,11 @@ html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:back
 .lightsw[aria-pressed=false] .lever{transform:scaleY(-1)}
 .lightsw:hover svg{transform:rotate(-3deg)}.lightsw svg{transition:transform .2s}
 .lightsw:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
-@media(max-width:520px){.back span{display:none}.back{font-size:22px;padding:8px 6px}.barR{gap:2px}}
+
 .soundbtn{width:40px;height:46px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:12px}
 .soundbtn svg{display:block;transition:transform .2s}.soundbtn:hover svg{transform:rotate(6deg)}
 .soundbtn:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
 /* warm lighting: soft candle-glow pools behind everything, and twinkling fairy lights */
-body{background:
-  radial-gradient(1000px 560px at 14% -10%,rgba(255,226,178,.55),transparent 65%),
-  radial-gradient(800px 480px at 96% 0%,rgba(255,232,196,.40),transparent 62%),
-  radial-gradient(1200px 640px at 50% 115%,rgba(246,214,170,.30),transparent 65%),
-  var(--bg);background-attachment:fixed}
 .lights{overflow:visible}.lights .bulb{filter:drop-shadow(0 0 3px rgba(255,170,70,.9)) drop-shadow(0 0 8px rgba(255,150,60,.45));animation:twinkle 2.4s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
@@ -298,7 +423,7 @@ body{background:
 .stage .smsg{color:var(--mute);margin:10px auto 0;max-width:440px}
 .stage .sbtn{max-width:320px;margin-top:18px}
 .stage .lights{margin-top:22px}
-.stage .socks{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px 10px}
+.stage .socks{grid-template-columns:repeat(auto-fit,minmax(96px,120px));gap:8px 10px;justify-content:center}
 .stage .sock .nm{font-size:15px}
 .mbuy{display:inline-grid;gap:2px;margin-top:16px;background:var(--pine);color:#fff;border-radius:22px;padding:12px 26px}
 .mbuy span{font-size:13px;opacity:.85}.mbuy b{font-family:'Krona One',sans-serif;font-weight:400;font-size:clamp(20px,2.6vw,26px);line-height:1.2;overflow-wrap:anywhere}
@@ -310,7 +435,7 @@ body{background:
 .mside .quote{margin:0 4px;font-size:14px;text-align:center}
 @media(max-width:880px){.homegrid h2.title{text-align:center}}
 .mside .btn{min-height:50px}
-@media(max-width:880px){.mgrid{grid-template-columns:minmax(0,1fr);gap:16px}.mfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px;border-radius:20px}.mfacts>div{flex-direction:column;gap:4px;padding:2px 6px;text-align:center}.mfacts>div+div{border-top:0;border-left:1.5px dashed var(--line)}.mfacts b{font-size:13.5px}.mfacts i{font-size:11.5px}.mside .btn{min-height:46px;font-size:12px}.mside .links{margin-top:-6px}.stage{padding:28px 16px 20px;border-radius:28px}.stage .socks{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}}
+@media(max-width:880px){.mgrid{grid-template-columns:minmax(0,1fr);gap:16px}.mfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px;border-radius:20px}.mfacts>div{flex-direction:column;gap:4px;padding:2px 6px;text-align:center}.mfacts>div+div{border-top:0;border-left:1.5px dashed var(--line)}.mfacts b{font-size:13.5px}.mfacts i{font-size:11.5px}.mside .btn{min-height:46px;font-size:12px}.mside .links{margin-top:-6px}.stage{padding:28px 16px 20px;border-radius:28px}.stage .socks{grid-template-columns:repeat(auto-fit,minmax(84px,108px));gap:4px}}
 .invite{max-width:500px;margin:8px auto 0;background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 18px 40px rgba(150,90,30,.14);text-align:center}
 .itop{padding:34px 28px 32px;display:grid;justify-items:center}
 .invite .ipic{margin:0 0 16px;width:190px;aspect-ratio:1;border-radius:50%;background:var(--blueT);display:grid;place-items:center}.invite .ipic svg{width:88%;height:auto;margin-top:6px}
@@ -503,10 +628,12 @@ const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none"
   eye:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`};
 
 /* ---------- layout pieces ---------- */
-const ICO={clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+const ICO={pen:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,gear:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,out:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9353a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
 const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
-function topbar(backAct,backLabel){return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←<span> ${backLabel}</span></button>`:''}${soundUI()}${switchUI()}</div></div>`}
+// Phones get a shorter back label so the bar stays on one line.
+const SHORT={'All exchanges':'Exchanges','Back to exchange':'Back','Back to stockings':'Back'};
+function topbar(backAct,backLabel){const sh=SHORT[backLabel];return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←${sh?`<span class="lg"> ${backLabel}</span><span class="sm"> ${sh}</span>`:`<span> ${backLabel}</span>`}</button>`:''}<div class="toggles">${soundUI()}${switchUI()}</div></div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 function sheet({pic,title,help,body='',acts=''}){return `<div class="sheet"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
@@ -528,8 +655,7 @@ function view(){
   if(s==='signin')return topbar('main','Back')+M(signinView());
   if(s==='refpass')return topbar('main','Back')+M(refPassView());
   if(s==='orgpass')return topbar('main','Back')+M(orgPassView());
-  if(s==='orgsign')return topbar('main','Back')+M(orgSignView());
-  if(s==='refsign')return topbar('main','Back')+M(refSignView());
+  if(s==='orgsign'||s==='refsign')return topbar('main','Back')+M(signinView());
   if(s==='repass')return topbar()+M(repassView());
   if(s==='settings')return topbar('main','Back to exchange')+M(settingsView());
   return topbar('home','All exchanges')+M(eventView());
@@ -543,9 +669,11 @@ function homeView(){
     const ppl=info?.people||[],st=e?.status,state=!e?'Loading…':statusWord(st);
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
-      ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).join('');
-  return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
-    <div><h2 class="title s" style="margin-bottom:16px">Your exchanges</h2>${cards?`<div class="evlist">${cards}</div>`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}</div></div>`;
+      ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`})
+  ;return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Everyone hangs a stocking. Only one opens for you: the person you're buying for.</p><button class="btn" data-act="start">Start an exchange</button></div>
+    <div>${(()=>{const all=cards.filter(Boolean),many=all.length>2,open=ui.homeAll||!many;
+      return `<div class="listhead"><h2 class="title s">Your exchanges</h2>${many?`<button class="chev ${open?'up':''}" data-act="homeall" aria-expanded="${open}" aria-label="${open?'Show fewer':'Show all'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</div>
+      ${all.length?`<div class="evlist">${(open?all:all.slice(0,2)).join('')}</div>${many&&!open?`<button class="more" data-act="homeall">Show ${all.length-2} more</button>`:''}`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}`})()}</div></div>`;
 }
 function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later.',
   body:`<label class="field"><span class="label">Exchange name</span><input id="c-n" data-f="c.n" maxlength="80" value="${esc(c.n)}" placeholder="Team Christmas"></label>
@@ -651,7 +779,9 @@ function eventView(){
   const e=S.ev,roles=[OT()&&'org',isRef()&&'ref','part'].filter(Boolean);
   if(!roles.includes(ui.tab))ui.tab=roles[0];
   const names={org:'Organise',ref:'Referee',part:'Take part'};
-  const tabs=roles.length>1?`<div class="tabs" role="tablist">${roles.map(r=>`<button role="tab" aria-selected="${ui.tab===r}" class="${ui.tab===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}</button>`).join('')}</div>`:'';
+  const tabsEl=roles.length>1?`<div class="tabs" role="tablist">${roles.map(r=>`<button role="tab" aria-selected="${ui.tab===r}" class="${ui.tab===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}</button>`).join('')}</div>`:'';
+  const tools=[OT()?`<button class="pill" data-act="go" data-s="settings">${ICO.gear}Settings</button>`:'',(sess.p||sess.r)?`<button class="pill" data-act="signoutall">${ICO.out}Sign out</button>`:''].join('');
+  const tabs=tabsEl||tools?`<div class="toolbar">${tabsEl}<div class="pills">${tools}</div></div>`:'';
   const cd=countdown(e.date),cta=roles.length===1&&!S.me;
   const dateTxt=e.date?new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Not set';
   const count=e.status==='done'?`<div class="count"><span class="ck">Gift day</span><span class="cbig">All wrapped up</span></div>`:!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today!</span></div>`
@@ -661,41 +791,38 @@ function eventView(){
     <div class="tiles"><div class="tile"><b>${esc(dateTxt)}</b><span>exchange date</span></div><div class="tile"><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div></div>
     ${count}
     ${cta?'':ui.tab==='org'?orgStatus():ui.tab==='ref'?refStatus():partStatus()}`;
-  if(cta)return tabs+inviteView(e,cd,dateTxt)+staffLinks();
-  if(roles.length===1)return memberView(e,cd,dateTxt)+staffLinks();
+  if(cta)return tabs+inviteView(e,cd,dateTxt);
+  if(roles.length===1)return memberView(e,cd,dateTxt);
   const right=ui.tab==='org'?orgTeam():ui.tab==='ref'?refTeam():partTeam();
-  return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`+staffLinks();
+  return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`;
 }
 /* member home: the stockings take centre stage, details sit to the side */
 function memberView(e,cd,dateTxt){
   const m=S.me,rel=isOut(e.status),done=e.status==='done',ppl=S.people;
-  let msg,act='';
-  if(rel&&ui.mine){msg=`${done?`<p class="smsg">The gifts have been exchanged. Hope you loved yours, ${esc(m.name)}!</p>`:''}<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>`;act=done?'':`<p class="smsg">Tap their glowing stocking to open the wishlist.</p>`}
-  else if(rel&&m.waiting)msg=`<p class="smsg">Your match is on its way, ${esc(m.name)}. The referee will re-send it to your new passphrase soon.</p>`;
-  else if(rel){msg=done?`<p class="smsg">The gifts have been exchanged. You can still look back at who you had, ${esc(m.name)}.</p>`:`<p class="smsg">Your match is ready, ${esc(m.name)}. Only you can see it.</p>`;act=`<button class="btn sbtn" data-act="reveal">Reveal my match</button>`}
-  else msg=`<p class="smsg">You're in, ${esc(m.name)}! When the matches are out, your person's stocking will light up.</p>`;
+  // the hero: one clear message and at most one main action
+  let hero;
+  if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}!</p>`:`<button class="btn sbtn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button>`}`;
+  else if(rel&&m.waiting)hero=`<p class="smsg">Your match is on its way, ${esc(m.name)}.</p>`;
+  else if(rel)hero=`<p class="smsg">${done?`You can still look back at who you had, ${esc(m.name)}.`:`Your match is ready, ${esc(m.name)}.`}</p><button class="btn sbtn" data-act="reveal">Reveal my match</button>`;
+  else hero=`<p class="smsg">You're in, ${esc(m.name)}! When the matches are out, your person's stocking will light up.</p>`;
   const grid=ppl.length?sockGrid(ppl,nm=>{
     if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===m.name)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
     if(nm===m.name)return {can:true,you:true};
     return {};
   },72):'';
-  const left=done?'All done':!cd?'Date not set':cd.past?"It's today!":`${cd.days} ${cd.days===1?'day':'days'} to go`;
-  return `<div class="mgrid">
+  const left=done?'All done':!cd?'Not set':cd.past?"It's today!":`${cd.days} ${cd.days===1?'day':'days'}`;
+  return `<div class="mwrap">
     <section class="stage">
-      <div class="evhead shead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1></div></div>
-      ${msg}${act}
-      ${grid}
-    </section>
-    <aside class="mside">
+      <div class="evhead shead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
       <div class="mfacts">
         <div>${ICO.cal}<span><b>${esc(dateTxt)}</b><i>exchange date</i></span></div>
         <div>${ICO.tag}<span><b>${e.budget?esc(e.budget):'Any'}</b><i>budget</i></span></div>
-        <div>${ICO.clock}<span><b>${left}</b><i>${done?'gift day':'until gift day'}</i></span></div>
+        <div>${ICO.clock}<span><b>${left}</b><i>${done?'gift day':'to go'}</i></span></div>
       </div>
-      ${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}
-      <button class="btn alt" data-act="go" data-s="wish">Edit my wishlist</button>
-      <div class="links">${e.status==='open'?`<button class="lnk mute" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave'}</button>`:''}<button class="lnk mute" data-act="signout">Sign out</button></div>
-    </aside>
+      <div class="mhero">${hero}</div>
+      ${grid}
+    </section>
+    <div class="btnrow mact"><button class="btn alt" data-act="go" data-s="wish">${ICO.pen}My wishlist</button><button class="btn alt" data-act="signoutall">${ICO.out}Sign out</button></div>
   </div>`;
 }
 const statusWord=s=>({open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out',done:'All wrapped up'}[s]||'');
@@ -720,14 +847,15 @@ function partStatus(){
   const e=S.ev,m=S.me;
   if(m){
     if(isOut(e.status)){
-      if(ui.mine)return `<div class="status"><div class="match ${ui.swing?'swing':''}">${stocking(ui.mine,48)}<div><div class="lb">${esc(m.name)}, ${e.status==='done'?'you gave to':"you're buying for"}</div><div class="who">${esc(ui.mine)}</div></div></div><button class="btn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
+      if(ui.mine)return `<div class="status"><div class="match ${ui.swing?'swing':''}">${stocking(ui.mine,48)}<div><div class="lb">${esc(m.name)}, ${e.status==='done'?'you gave to':"you're buying for"}</div><div class="who">${esc(ui.mine)}</div></div></div><div class="btnrow"><button class="btn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button><button class="btn alt" data-act="go" data-s="wish">My wishlist</button></div></div>`;
       if(m.waiting)return `<div class="status"><div class="st">Your match is on its way</div><div class="sh">The referee will re-send it to your new passphrase soon.</div></div>`;
       return `<div class="status"><div class="st">Your match is ready, ${esc(m.name)}</div><div class="sh">Only you can see who it is.</div><button class="btn" data-act="reveal">Reveal my match</button></div>`;
     }
-    return `<div class="status"><div class="st">You're in, ${esc(m.name)}</div><div class="sh">Your match appears here once the referee releases the draw.</div><div class="btnrow"><button class="btn alt" data-act="go" data-s="wish">Edit my wishlist</button></div><div class="links" style="justify-content:flex-start">${e.status==='open'?`<button class="lnk mute" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave'}</button>`:''}<button class="lnk mute" data-act="signout">Sign out</button></div></div>`;
+    return `<div class="status"><div class="st">You're in, ${esc(m.name)}</div><div class="sh">Your match appears here once the referee releases the draw.</div><div class="btnrow"><button class="btn alt" data-act="go" data-s="wish">My wishlist</button></div></div>`;
   }
   const refNote=isRef()?`<div class="sh">As referee you'll also see who's buying for you.</div>`:'';
   const mine=saved[EID]?.me;
+  if(!mine&&(sess.k||OT())&&e.status!=='open')return `<div class="status"><div class="st">You're not taking part</div></div>`;
   const art=`<div class="ctaart">${stocking(mine||'you',46)}${stocking('a'+(mine||'x'),40)}${stocking('b'+(mine||'y'),46)}</div>`;
   if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div>`;
   if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
@@ -768,7 +896,7 @@ function wishSheet(joining){
   return sheet({pic:letterSVG,title:joining?'Write your wishlist':'Your wishlist',help:'Everything is optional. Your Santa sees this note.',
     body:`<div class="wl"><div class="grp"><span class="label" style="margin-bottom:0">Top 3 wishes</span>${[0,1,2].map(i=>`<div class="num"><b>${i+1}</b><input data-f="wl.top${i}" maxlength="120" value="${esc(w.top[i])}" placeholder="${['A good mystery novel','Cosy wool socks','Fancy hot cocoa'][i]}" aria-label="Wish ${i+1}"></div>`).join('')}</div>
     <div class="grp">${inp('sizes','Sizes','Sweater M, shoes 38')}${inp('colour','Favourite colour','Forest green')}${inp('loves','Loves','Coffee, candles, puzzles')}${inp('no','Please no','Mugs, scented lotion')}<label class="field"><span class="label">Notes</span><textarea data-f="wl.notes" maxlength="400" placeholder="Anything handmade makes my day">${esc(w.notes)}</textarea></label></div></div>`,
-    acts:joining?dots(1,4)+`<button class="btn" data-act="wishnext">Next</button><button class="lnk mute" data-act="wishskip">Skip for now</button>`:`<button class="btn" data-act="wishsave">Save wishlist</button>`});
+    acts:joining?dots(1,4)+`<button class="btn" data-act="wishnext">Next</button><button class="lnk mute" data-act="wishskip">Skip for now</button>`:`<button class="btn" data-act="wishsave">Save wishlist</button>${S.ev?.status==='open'?`<button class="lnk bad" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave this exchange'}</button>`:''}`});
 }
 
 /* join and sign-in steps */
@@ -786,10 +914,9 @@ function savedView(){const c=ui.savedCard,role={p:'Name',ref:'Role',org:'Role'}[
   return sheet({pic:keySVG,title:'Keep it safe',help,
   body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${role}</span><b>${who}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
   acts:(c.role==='p'&&!c.repass?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
-function signinView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Welcome back',help:'Use the passphrase you saved. It signs you in to every role you have here. Forgot it? Ask the organiser for a new one.',
-  body:`<label class="field"><span class="label">Your name</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>
-  <label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>`,
-  acts:`<button class="btn" data-act="signin">Sign in</button>`})}
+function signinView(){const known=saved[EID]?.me;return sheet({pic:tagSVG('HI','#1f5a3f'),title:known?`Welcome back, ${esc(known)}`:'Welcome back',help:'Your passphrase signs you in to everything you do here.',
+  body:`<label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>${ui.needName&&!known?`<label class="field"><span class="label">Your name · only for sign-ups before 28 Nov</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>`:''}`,
+  acts:`<button class="btn" data-act="signin">Sign in</button>${known?'<button class="lnk mute" data-act="forgetme">Not '+esc(known)+'?</button>':''}`})}
 
 /* organiser */
 function orgStatus(){
@@ -801,36 +928,49 @@ function orgStatus(){
     else if(saved[EID]?.code){t='Send your referee their invite';sub='Whoever opens it first becomes the referee, so send it to them alone.';act=`<button class="btn" data-act="copyinvite">Copy referee invite</button>`}
     else{t='Make a referee invite';act=`<button class="btn" data-act="newcode">Make invite</button>`}
   }else if(st==='open'&&ppl.length<3){t='Invite everyone';sub=`${ppl.length} joined. You need at least 3.`;act=`<button class="btn" data-act="copyjoin">Copy join link</button>`}
-  else if(st==='open'){t='Lock sign-ups when everyone’s in';sub=`${ppl.length} joined.`;act=`<div class="btnrow"><button class="btn" data-act="lock">Lock sign-ups</button><button class="btn alt" data-act="copyjoin">Copy join link</button></div>`}
-  else if(st==='locked'){k='Waiting';t='Your referee is running the draw';act=`<div class="links" style="justify-content:flex-start"><button class="lnk" data-act="unlock">Reopen sign-ups</button></div>`}
+  else if(st==='open'){t=`${ppl.length} joined`;act=`<div class="btnrow"><button class="btn" data-act="lock">Lock sign-ups</button><button class="btn alt" data-act="copyjoin">Copy join link</button></div>`}
+  else if(st==='locked'){k='Waiting';t='Your referee is running the draw';act=`<button class="btn alt" data-act="unlock">Reopen sign-ups</button>`}
   else if(st==='drawn'){k='Waiting';t='Your referee is checking the draw'}
-  else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='Everyone can still look back at their match and the wishlists.';act=`<div class="links" style="justify-content:flex-start"><button class="lnk" data-act="undone">Not done yet? Undo</button></div>`}
-  else{k='Matches are out';t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div><button class="btn alt" data-act="markdone">${ui.confirm==='done'?'Tap again to confirm':'Gift giving is done'}</button>`}
-  let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ The draw passed every check':'✗ A check failed. Your referee needs to re-draw.'}${d.round>1?` · round ${d.round}`:''}</div>`}
-  return `<div class="status"><p class="eyebrow" style="margin:0">${k}</p><div class="st" style="margin-top:-8px">${t}</div>${sub?`<div class="sh">${sub}</div>`:''}${act}${chk}<div class="links" style="justify-content:flex-start;margin-top:-6px"><button class="lnk" data-act="go" data-s="settings">Event settings</button></div></div>`;
+  else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='Everyone can still look back at their match and the wishlists.';act=`<button class="btn alt" data-act="undone">Not done yet? Undo</button>`}
+  else{k='Matches are out';t=`${rev} of ${ppl.length} opened`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div><button class="btn alt" data-act="markdone">${ui.confirm==='done'?'Tap again to confirm':'Gift giving is done'}</button>`}
+  let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ Draw checked':'✗ A check failed. Your referee needs to re-draw.'}${d.round>1?` · round ${d.round}`:''}</div>`}
+  return `<div class="status"><div class="sthead"><p class="eyebrow">${k}</p><div class="st">${t}</div></div>${sub?`<div class="sh">${sub}</div>`:''}${chk}${act}</div>`;
 }
 function orgTeam(){
   const o=S.org;if(!o)return `<h2>The stockings</h2>`;
   const st=o.event.status,ppl=o.people.filter(p=>p.status==='joined');
   return `<h2>The stockings</h2><p class="hint">As organiser you can open every wishlist, but never see who's buying for whom.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>{const p=ppl.find(x=>x.name===nm);return {can:true,you:sess.p?.name===nm,sub:st==='released'?(p.revealed?'✓ opened':'not yet'):(wishEmpty(parseWish(p.wish))?'no wishlist':'')}}):'<p class="help">No stockings yet. Share the join link.</p>'}`;
 }
+// Settings in three tabs: People (who's in, who's kept apart), Exchange (invite, details, referee), Access (your keys, delete).
 function settingsView(){
   const o=S.org;if(!o)return '';
-  const e=o.event,pre=e.status==='open'||e.status==='locked',ppl=o.people.filter(p=>p.status==='joined');
-  let h=`<div class="set"><h1 class="title s" style="text-align:center;margin-bottom:4px">Event settings</h1>`;
-  h+=`<div class="panel"><h3>Links</h3><div class="copyrow"><input readonly value="${esc(joinLink())}" aria-label="Join link"><button class="btn sm" data-act="copyjoin">Copy</button></div><p class="note2">Join link: share it with everyone.</p>
-    <div class="copyrow" style="margin-top:12px"><input readonly value="${esc(orgLink())}" aria-label="Your organiser link"><button class="btn sm alt" data-act="copyorg">Copy</button></div><p class="note2">Your organiser link: keep it private. It opens this exchange as organiser on another device.</p></div>`;
-  h+=`<div class="panel"><h3>Your passphrase</h3><p class="note2" style="margin:0 0 6px">${saved[EID]?.orgPass?'Set. Use “Organiser? Sign in” at the bottom of the exchange on any device.':'Set one so you can sign in as organiser on any device, without your link.'}</p><div class="links" style="justify-content:flex-start"><button class="lnk" data-act="orgpassstart">${saved[EID]?.orgPass?'Make a new one':'Set my organiser passphrase'}</button></div></div>`;
-  if(e.status==='open')h+=`<div class="panel"><h3>Details</h3>${ui.editDetails?`<div style="display:grid;gap:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
-    :`<div class="kv" style="background:var(--bg)"><span>${[e.date&&fmtDate(e.date),e.budget].filter(Boolean).join(' · ')||'No date or budget yet'}</span><button class="lnk" data-act="editdetails">Edit</button></div>`}</div>`;
-  h+=`<div class="panel"><h3>Referee</h3><p class="note2" style="margin:0 0 6px">${e.refMode==='self'?(e.refClaimed?'You are the referee.':'You chose to be the referee.'):(e.refClaimed?'Your referee has accepted.':'Waiting for your referee to accept.')}</p>${pre?`<div class="links" style="justify-content:flex-start">${!e.refClaimed&&e.refMode==='invite'&&saved[EID]?.code?'<button class="lnk" data-act="copyinvite">Copy invite</button>':''}<button class="lnk" data-act="newcode">${e.refClaimed?'Replace referee':'Make a new invite'}</button>${e.refMode==='invite'?'<button class="lnk" data-act="selfref">Be the referee myself</button>':''}</div>`:''}</div>`;
-  if(pre||o.excl.length){
-    h+=`<div class="panel"><h3>Pairs who shouldn't match</h3>${o.excl.length?o.excl.map((x,i)=>`<div class="kv" style="background:var(--bg);margin-bottom:8px"><span style="color:var(--ink)">${esc(x.a)} ↔ ${esc(x.b)}</span>${pre?`<button class="lnk" data-act="exdel" data-i="${i}">Remove</button>`:''}</div>`).join(''):'<p class="note2" style="margin:0 0 10px">Couples, housemates, anyone who’d rather not draw each other.</p>'}`;
-    if(pre&&ppl.length>=2){const opts=ppl.map(p=>`<option>${esc(p.name)}</option>`).join('');h+=`<div class="two"><select id="x-a" aria-label="First person"><option value="">Choose…</option>${opts}</select><select id="x-b" aria-label="Second person"><option value="">Choose…</option>${opts}</select></div><button class="btn alt" style="margin-top:10px" data-act="exadd">Keep these two apart</button>`}
-    h+='</div>';
+  const e=o.event,pre=e.status==='open'||e.status==='locked',ppl=o.people.filter(p=>p.status==='joined'),t=ui.setTab||'people';
+  const tab=(k,l)=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-act="settab" data-t="${k}">${l}</button>`;
+  const row=(k,v,act='')=>`<div class="srow"><span>${k}</span><b>${v}</b>${act}</div>`;
+  let h=`<div class="set"><div class="sethead"><p class="eyebrow">${esc(e.name)}</p><h1 class="title s">Settings</h1></div>
+    <div class="tabs settabs" role="tablist">${tab('people',`People <span class="tc">${ppl.length}</span>`)}${tab('exchange','Exchange')}${tab('access','Access')}</div>`;
+  if(t==='people'){
+    const rc=ui.resetCard;
+    h+=`<div class="panel"><h3>Who's in</h3>${ppl.length?`<div class="plist">${ppl.map(p=>{const open=ui.rowOpen===p.id;return `<div class="prow">${stocking(p.name,30)}<span class="pn">${esc(p.name)}${p.reset?' <i class="ptag">new passphrase sent</i>':''}</span><button class="more-btn" data-act="rowopen" data-id="${p.id}" aria-expanded="${open}" aria-label="Options for ${esc(p.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+      ${open?`<div class="pacts"><button class="btn sm alt" data-act="resetp" data-id="${p.id}">${ui.confirm==='rs:'+p.id?'Tap again':'New passphrase'}</button>${pre?`<button class="btn sm alt danger" data-act="remove" data-id="${p.id}">${ui.confirm==='rm:'+p.id?'Tap again':'Remove'}</button>`:''}</div>`:''}
+      ${rc&&rc.id===p.id?`<div class="resetcard"><div class="pass">${esc(rc.pass)}</div><p class="note2">Send this to ${esc(rc.name)} privately. They'll pick their own passphrase when they sign in.</p><button class="btn sm" data-act="copyreset">Copy for ${esc(rc.name)}</button></div>`:''}`}).join('')}</div>`:'<p class="help" style="margin:8px 0 0">Nobody yet. Share the join link from the Exchange tab.</p>'}</div>`;
+    if(pre||o.excl.length){
+      h+=`<div class="panel"><h3>Keep apart</h3><p class="help" style="margin:4px 0 14px">Couples, housemates, anyone who'd rather not draw each other.</p>${o.excl.map((x,i)=>`<div class="srow"><b style="text-align:left">${esc(x.a)} ↔ ${esc(x.b)}</b>${pre?`<button class="lnk" data-act="exdel" data-i="${i}">Remove</button>`:''}</div>`).join('')}`;
+      if(pre&&ppl.length>=2){const opts=ppl.map(p=>`<option>${esc(p.name)}</option>`).join('');h+=`<div class="two" style="margin-top:${o.excl.length?12:0}px"><select id="x-a" aria-label="First person"><option value="">Choose…</option>${opts}</select><select id="x-b" aria-label="Second person"><option value="">Choose…</option>${opts}</select></div><button class="btn alt" style="margin-top:10px" data-act="exadd">Keep these two apart</button>`}
+      h+='</div>';
+    }
   }
-  if(ppl.length){const rc=ui.resetCard;h+=`<div class="panel"><h3>People</h3><p class="note2" style="margin:0 0 8px">Someone forgot their passphrase? Give them a new one. Their wishlist${e.status==='drawn'||e.status==='released'?' and match':''} stay the same.</p>${ppl.map(p=>`<div class="prow">${stocking(p.name,28)}<span>${esc(p.name)}${p.reset?' <i class="ptag">new passphrase sent</i>':''}</span><button class="lnk" data-act="resetp" data-id="${p.id}">${ui.confirm==='rs:'+p.id?'Tap again':'New passphrase'}</button>${pre?`<button class="lnk mute" data-act="remove" data-id="${p.id}">${ui.confirm==='rm:'+p.id?'Tap again':'Remove'}</button>`:''}</div>${rc&&rc.id===p.id?`<div class="resetcard"><div class="pass">${esc(rc.pass)}</div><p class="note2">Send this to ${esc(rc.name)} privately. They'll pick their own passphrase when they sign in.${rc.resend?' Their match is re-sent automatically the next time the referee opens the site.':''}</p><button class="btn sm" data-act="copyreset">Copy for ${esc(rc.name)}</button></div>`:''}`).join('')}</div>`}
-  h+=`<div class="panel"><h3>Delete exchange</h3>${ui.confirm==='del'?'<p class="note2" style="margin:0 0 6px">This removes the exchange and everyone’s sign-ups.</p><div class="links" style="justify-content:flex-start"><button class="lnk bad" data-act="delyes">Delete for good</button><button class="lnk" data-act="nope">Keep it</button></div>':'<button class="lnk bad" data-act="del">Delete this exchange</button>'}</div>`;
+  if(t==='exchange'){
+    h+=`<div class="panel"><h3>Invite people</h3><div class="copyrow" style="margin-top:12px"><input readonly value="${esc(joinLink())}" aria-label="Join link"><button class="btn sm" data-act="copyjoin">Copy</button></div></div>`;
+    h+=`<div class="panel"><div class="phead"><h3>Details</h3>${e.status==='open'&&!ui.editDetails?'<button class="pill" data-act="editdetails">Edit</button>':''}</div>${ui.editDetails&&e.status==='open'?`<div style="display:grid;gap:12px;margin-top:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
+      :`<div class="slist">${row('Name',esc(e.name))}${row('Date',e.date?esc(fmtDate(e.date)):'Not set')}${row('Budget',e.budget?esc(e.budget):'Any')}${e.note?row('Message',`“${esc(e.note)}”`):''}</div>`}</div>`;
+    h+=`<div class="panel"><h3>Referee</h3><div class="slist">${row('Status',e.refMode==='self'?(e.refClaimed?'You':'You (not set up yet)'):(e.refClaimed?'Accepted':'Waiting to accept'))}</div>${pre?`<div class="btnrow" style="margin-top:12px">${!e.refClaimed&&e.refMode==='invite'&&saved[EID]?.code?'<button class="btn sm alt" data-act="copyinvite">Copy invite</button>':''}<button class="btn sm alt" data-act="newcode">${e.refClaimed?'Replace referee':'New invite'}</button>${e.refMode==='invite'?'<button class="btn sm alt" data-act="selfref">Referee it myself</button>':''}</div>`:''}</div>`;
+  }
+  if(t==='access'){
+    h+=`<div class="panel"><h3>Your passphrase</h3><p class="help" style="margin:4px 0 12px">${saved[EID]?.orgPass?'Signs you in as organiser on any device.':'Set one to sign in as organiser on any device.'}</p><button class="btn alt" data-act="orgpassstart">${saved[EID]?.orgPass?'Make a new one':'Set my passphrase'}</button></div>`;
+    h+=`<div class="panel"><h3>Organiser link</h3><p class="help" style="margin:4px 0 12px">Private. Opens this exchange as organiser.</p><div class="copyrow"><input readonly value="${esc(orgLink())}" aria-label="Your organiser link"><button class="btn sm alt" data-act="copyorg">Copy</button></div></div>`;
+    h+=`<div class="panel danger-zone"><h3>Delete exchange</h3><p class="help" style="margin:4px 0 12px">Removes the exchange and everyone's sign-ups.</p>${ui.confirm==='del'?'<div class="btnrow"><button class="btn danger-solid" data-act="delyes">Delete for good</button><button class="btn alt" data-act="nope">Keep it</button></div>':'<button class="btn alt danger" data-act="del">Delete this exchange</button>'}</div>`;
+  }
   return h+'</div>';
 }
 
@@ -840,19 +980,19 @@ function refStatus(){
   if(!S.ref){
     const code=refCode();
     if(code&&!e.refClaimed)return `<div class="status"><div class="st">You're the referee</div><div class="sh">You'll run the draw, check it and release the matches. You're the only one who sees every match.</div><button class="btn" data-act="refstart">Get my referee passphrase</button></div>`;
-    if(e.refClaimed)return `<div class="status"><div class="st">Referee sign in</div><label class="field"><span class="label">Your passphrase</span><input id="r-p" data-f="refSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.refSign)}" placeholder="Paste it here"></label><button class="btn" data-act="refsignin">Sign in</button></div>`;
+    if(e.refClaimed)return `<div class="status"><div class="st">Sign in to referee</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
     return `<div class="status"><div class="st">No referee yet</div><div class="sh">Open the private invite link the organiser sent you.</div></div>`;
   }
   const R=S.ref,st=R.event.status,d=R.draw,ppl=R.people;
   let k='Next step',t,sub='',act='';
   if(st==='open'){k='Waiting';t='The organiser will lock sign-ups';sub=`${ppl.length} joined so far.`}
   else if(st==='locked'){t='Run the draw';sub=`${ppl.length} people${R.excl.length?`, ${R.excl.length} pair${R.excl.length>1?'s':''} kept apart`:''}.`;act=`<button class="btn" data-act="draw">Run the draw</button>`}
-  else if(st==='drawn'){t='Check the draw, then release it';sub='Releasing lets everyone open their match. It can’t be redone after that.';act=`<button class="btn" data-act="release">Release matches</button>`}
+  else if(st==='drawn'){t='Check the draw, then release it';act=`<div class="btnrow"><button class="btn" data-act="release">${ui.confirm==='release'?'Tap again · no undo':'Release matches'}</button><button class="btn alt" data-act="redraw">${ui.confirm==='redraw'?'Tap again to re-draw':'Re-draw'}</button></div>`}
   else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='The pairs stay here for you to look back on.'}
-  else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} have opened their match`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
+  else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} opened`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
   const wt=(st==='drawn'||isOut(st))?ppl.filter(p=>p.reset).map(p=>p.name):[];if(wt.length)sub+=`${sub?' ':''}Waiting for ${esc(wt.join(', '))} to choose a new passphrase. Their match is re-sent automatically.`;
-  let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ Every check passed: one gift each way, nobody drew themselves, kept-apart pairs respected':'✗ A check failed. Re-draw before releasing.'}</div>`}
-  return `<div class="status"><p class="eyebrow" style="margin:0">${k}</p><div class="st" style="margin-top:-8px">${t}</div>${sub?`<div class="sh">${sub}</div>`:''}${act}${chk}<div class="links" style="justify-content:flex-start;margin-top:-6px">${st==='drawn'?`<button class="lnk" data-act="redraw">${ui.confirm==='redraw'?'Tap again to re-draw':'Re-draw'}</button>`:''}<button class="lnk mute" data-act="refsignout">Sign out as referee</button></div></div>`;
+  let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ All checks passed':'✗ A check failed. Re-draw before releasing.'}</div>`}
+  return `<div class="status"><div class="sthead"><p class="eyebrow">${k}</p><div class="st">${t}</div></div>${sub?`<div class="sh">${sub}</div>`:''}${chk}${act}</div>`;
 }
 function refTeam(){
   if(!S.ref)return partTeam();
@@ -935,6 +1075,7 @@ const acts={
   main(){ui.screen=null;ui.confirm=null;ui.editDetails=false;ui.noteFor=null},
   go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);if(s==='signin'&&!ui.signName&&saved[EID]?.me)ui.signName=saved[EID].me;ui.screen=s;ui.confirm=null},
   forgetme(){if(saved[EID]){delete saved[EID].me;keepSaved()}ui.signName=''},
+  async signoutall(){delete sess.p;delete sess.r;delete sess.k;keepSess();if(saved[EID]){delete saved[EID].ref;keepSaved()}S.me=null;S.ref=null;ui.mine=null;ui.pairs=null;ui.screen=null;toast('Signed out');await load()},
   tab({t}){ui.tab=t;ui.confirm=null},
   sound(){SFX.toggle()},
   lights(){const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
@@ -942,6 +1083,7 @@ const acts={
   help(){ui.help=!ui.help},
   helpclose(){ui.help=false},
   open({n}){ui.noteFor=n;ui.screen='note'},
+  homeall(){ui.homeAll=!ui.homeAll},
   start(){ui.screen='create1'},back1(){ui.screen='create1'},
   cnext(){if(!ui.c.n.trim())throw new Error('Give your exchange a name.');ui.screen='create2'},
   cref({v}){ui.c.ref=v},
@@ -992,11 +1134,11 @@ const acts={
   },
   copyreset(){const c=ui.resetCard;return copy(`Secret Santa: ${S.ev.name}\nName: ${c.name}\nNew passphrase: ${c.pass}\nLink: ${joinLink()}\nSign in with “I've already joined”, then pick your own passphrase.`,'Copied. Send it to '+c.name+' privately.')},
   async signin(){
-    const name=ui.signName.trim(),p=cleanPass(ui.signPass);if(!p)throw new Error('Enter your passphrase.');
-    await signInAll(p,name);ui.signPass='';
+    const p=cleanPass(ui.signPass);if(!p)throw new Error('Paste your passphrase.');
+    try{await signInAll(p,saved[EID]?.me||ui.signName.trim())}catch(e){if(!saved[EID]?.me)ui.needName=true;throw e}ui.signPass='';ui.needName=false;
   },
   async wishsave(){const s=wishString(ui.wl);await api('wish',{eid:EID,name:sess.p.name,auth:sess.p.auth,wish:s});S.me.wish=s;ui.screen=null;toast('Wishlist saved')},
-  async leave(){if(ui.confirm!=='leave'){ui.confirm='leave';return}await api('leave',{eid:EID,name:sess.p.name,auth:sess.p.auth});delete sess.p;keepSess();if(saved[EID])delete saved[EID].me;keepSaved();S.me=null;ui.confirm=null;toast('You left the exchange');await load()},
+  async leave(){if(ui.confirm!=='leave'){ui.confirm='leave';return}await api('leave',{eid:EID,name:sess.p.name,auth:sess.p.auth});delete sess.p;keepSess();if(saved[EID])delete saved[EID].me;keepSaved();S.me=null;ui.confirm=null;ui.screen=null;toast('You left the exchange');await load()},
   signout(){delete sess.p;keepSess();S.me=null;ui.mine=null},
   async reveal(){
     const m=await api('me',{eid:EID,name:sess.p.name,auth:sess.p.auth});S.me=m;
@@ -1010,6 +1152,8 @@ const acts={
   copyorg(){return copy(orgLink(),'Organiser link copied. Keep it private.')},
   copyinvite(){return copy(inviteLink(),'Referee invite copied. Send it to them privately.')},
   editdetails({off}){ui.editDetails=!off},
+  settab({t}){ui.setTab=t;ui.confirm=null;ui.rowOpen=null},
+  rowopen({id}){ui.rowOpen=ui.rowOpen===id?null:id;ui.confirm=null},
   async savedetails(){await api('orgSave',{eid:EID,ot:OT(),name:v('e-n'),budget:v('e-b'),date:v('e-d'),note:v('e-m')});ui.editDetails=false;toast('Details saved');await load()},
   async newcode(){const r=await api('orgNewCode',{eid:EID,ot:OT(),self:false});saved[EID]={...saved[EID],code:r.code};keepSaved();toast('New referee invite made. Older invites no longer work.');await load()},
   async selfref(){const r=await api('orgNewCode',{eid:EID,ot:OT(),self:true});saved[EID]={...saved[EID],code:r.code};keepSaved();await load();ui.screen=null;ui.tab='ref'},
@@ -1048,7 +1192,7 @@ const acts={
     await api('refDraw',{eid:EID,auth:sess.r.auth,round,seals,refList:await seal(pubOf(sess.r.priv),{eid:EID,round,pairs}),checks});
     toast(round>1?'Re-drawn. Check it, then release.':'Drawn. Check it, then release.');await load();
   },
-  async release(){await api('refRelease',{eid:EID,auth:sess.r.auth});toast('Released. Everyone can open their match now.');await load()}
+  async release(){if(ui.confirm!=='release'){ui.confirm='release';return}ui.confirm=null;await api('refRelease',{eid:EID,auth:sess.r.auth});toast('Released. Everyone can open their match now.');await load()}
 };
 
 let lastScreen=null;
@@ -1059,8 +1203,8 @@ app.addEventListener('click',async ev=>{
   try{const act=b.dataset.act,before=S.ev?.status;if(act==='lights')SFX.play('click');
   let ok=true;try{await fn({...b.dataset})}catch(err){ok=false;toast(err?.message||String(err),true)}
   if(ok){const after=(S.org||S.ref)?.event?.status||S.ev?.status,snd={reveal:'jingle',open:'rustle',join:'chime',claim:'chime',refstart:'chime',orgpassuse:'chime',repassuse:'chime',create:'chime',wishsave:'chime',
-    draw:'shuffle',redraw:'shuffle',release:'jingle',copyjoin:'pop',copyinvite:'pop',copyorg:'pop',copysaved:'pop',copyreset:'pop',help:'pop',tab:'pop',signin:'chime',refsignin:'chime',orgsignin:'chime'}[act];
-    if(act==='markdone'){if(after==='done'&&before!=='done')SFX.play('fanfare')}else if(act==='lock'){SFX.play('pop')}else if(snd)SFX.play(snd)}}
+    draw:'shuffle',redraw:'shuffle',copyjoin:'pop',copyinvite:'pop',copyorg:'pop',copysaved:'pop',copyreset:'pop',help:'pop',tab:'pop',signin:'chime',refsignin:'chime',orgsignin:'chime'}[act];
+    if(act==='markdone'){if(after==='done'&&before!=='done')SFX.play('fanfare')}else if(act==='release'){if(isOut(after)&&!isOut(before))SFX.play('jingle')}else if(act==='lock'){SFX.play('pop')}else if(snd)SFX.play(snd)}}
   finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render()}
 });
 app.addEventListener('toggle',ev=>{const h=ev.target.dataset?.h;if(h)ui.hopen[h]=ev.target.open},true);
@@ -1095,6 +1239,7 @@ function render(){
 if(EID&&saved[EID]?.needOrgPass&&saved[EID]?.ot){ui.screen='orgpass';ui.orgPass=newPass()}
 render();
 if(EID)load();else loadHome();
+{let t;addEventListener('scroll',()=>{document.body.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('scrolling'),700)},{passive:true})}
 setInterval(()=>{if(!EID||ui.help||document.visibilityState!=='visible'||app.contains(document.activeElement)||ui.confirm||ui.savedCard||ui.screen)return;if(S.org||S.ref)load();else render()},60000);
 }
 </script>
