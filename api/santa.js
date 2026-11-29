@@ -13,7 +13,7 @@ const T = () => ({ rich_text: {} });
 const SCHEMA = {
   events: {
     Name: { title: {} }, 'Event ID': T(),
-    Status: { select: { options: [{ name: 'open' }, { name: 'locked' }, { name: 'drawn' }, { name: 'released' }] } },
+    Status: { select: { options: [{ name: 'open' }, { name: 'locked' }, { name: 'drawn' }, { name: 'released' }, { name: 'done' }] } },
     Budget: T(), Date: { date: {} }, Message: T(),
     'Referee mode': { select: { options: [{ name: 'invite' }, { name: 'self' }] } },
     'Referee claimed': { checkbox: {} },
@@ -157,7 +157,9 @@ async function personAuth(b) {
 }
 // A passphrase the organiser issued is stored with this prefix on its salt until the person picks their own.
 const RESET = 'reset.';
-const drawnOrLater = e => e.status === 'drawn' || e.status === 'released';
+const drawnOrLater = e => ['drawn', 'released', 'done'].includes(e.status);
+// Matches stay viewable after the organiser marks the gift-giving as done.
+const isOut = e => e.status === 'released' || e.status === 'done';
 const pre = e => { if (!['open', 'locked'].includes(e.status)) throw err(409, 'The draw has already happened.'); };
 
 /* ---------- actions ---------- */
@@ -226,7 +228,7 @@ const A = {
   },
 
   async me(b) {
-    const { e, p, ps } = await personAuth(b), rel = e.status === 'released';
+    const { e, p, ps } = await personAuth(b), rel = isOut(e);
     return { event: publicEvent(e), name: p.name, wish: p.wish, key: p.key, revealed: p.revealed, match: rel ? p.match : null, waiting: rel && !p.match, reset: p.salt.startsWith(RESET),
       wishes: rel ? Object.fromEntries(joined(ps).map(q => [q.name, q.wish])) : null };
   },
@@ -238,14 +240,14 @@ const A = {
     await updateRow(p.pid, { 'Auth hash': rt(sha(blob(b.newAuth, 200))), Salt: rt(blob(b.salt, 100)), Key: rt(blob(b.key, 2000)) });
     return { ok: true };
   },
-  async revealed(b) { const { e, p } = await personAuth(b); if (e.status === 'released' && !p.revealed) await updateRow(p.pid, { Revealed: cb(true) }); return { ok: true }; },
+  async revealed(b) { const { e, p } = await personAuth(b); if (isOut(e) && !p.revealed) await updateRow(p.pid, { Revealed: cb(true) }); return { ok: true }; },
 
   async org(b) {
     const e = await orgAuth(b), ps = await getPeople(e.eid);
     return { event: publicEvent(e), excl: e.excl, draw: e.draw, people: ps.map(p => ({ id: p.pid, name: p.name, status: p.status, wish: p.wish, revealed: p.revealed, reset: p.salt.startsWith(RESET) })) };
   },
   async orgSave(b) {
-    const e = await orgAuth(b); if (e.status !== 'open') throw err(409, 'Details can only change while sign-ups are open.');
+    const e = await orgAuth(b);
     const name = clean(b.name, 80); if (!name) throw err(400, 'The event needs a name.');
     await updateRow(e.pid, { Name: title(name), Budget: rt(clean(b.budget, 30)), Date: date(validDate(b.date)), Message: rt(clean(b.note, 400)) });
     return { ok: true };
@@ -287,6 +289,8 @@ const A = {
       if (joined(await getPeople(e.eid)).length < 3) throw err(409, 'You need at least 3 people.');
       if (!e.refClaimed) throw err(409, 'Your referee needs to accept their invite first.');
     } else if (b.to === 'open') { if (e.status !== 'locked') throw err(409, 'Sign-ups can only reopen before the draw.'); }
+    else if (b.to === 'done') { if (e.status !== 'released') throw err(409, 'You can mark it done once the matches are out.'); }
+    else if (b.to === 'released') { if (e.status !== 'done') throw err(409, 'This exchange is not marked as done.'); }
     else throw err(400, 'Unknown change.');
     await updateRow(e.pid, { Status: sel(b.to) });
     return { ok: true };
@@ -319,7 +323,7 @@ const A = {
   },
   async refDraw(b) {
     const e = await refAuth(b);
-    if (!['locked', 'drawn'].includes(e.status)) throw err(409, e.status === 'released' ? 'The matches are already released.' : 'Sign-ups need to be locked first.');
+    if (!['locked', 'drawn'].includes(e.status)) throw err(409, isOut(e) ? 'The matches are already released.' : 'Sign-ups need to be locked first.');
     const ps = joined(await getPeople(e.eid)), round = (e.draw?.round || 0) + 1;
     if (+b.round !== round) throw err(409, 'The draw changed while you were working. Reload and try again.');
     const seals = b.seals && typeof b.seals === 'object' ? b.seals : {};
