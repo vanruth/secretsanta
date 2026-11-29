@@ -799,6 +799,11 @@ html[data-theme=dark] .xsheet .hx{background:var(--bg)}
 .iwave .ctas{padding-top:calc(48px - 28px * var(--sq,0))!important}
 .inv2 .ipic svg{width:auto!important;height:var(--pich,168px)!important;max-width:100%}
 }
+
+/* ===== pass 15: the stockings hang inside the red panel ===== */
+@media(min-width:601px){.iwave .status.cta .st{max-width:calc(100% - 170px)!important}}
+.iwave .ctaart{top:20px!important}
+.iwave .status.cta{background:radial-gradient(circle 92px at calc(100% - max(24px,calc(50vw - 260px)) - 52px) 44px,rgba(255,255,255,.13) 91px,transparent 92px),var(--berry)!important}
 </style>
 </head>
 <body>
@@ -961,8 +966,12 @@ const tagSVG=(t,fill)=>`<svg width="300" height="200" viewBox="0 0 300 210" aria
 const miniGifts=(s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="20" fill="#f8f1e6"/><rect x="12" y="30" width="24" height="22" rx="4" fill="#2d6a45"/><rect x="22" y="30" width="5" height="22" fill="#f0b94a"/><rect x="34" y="36" width="19" height="16" rx="4" fill="#c9353a"/><rect x="34" y="42" width="19" height="4" fill="#fff"/><rect x="19" y="18" width="18" height="13" rx="3" fill="#f4d3a1"/><rect x="26" y="18" width="4" height="13" fill="#1f5a3f"/><path d="M28 18c-4-6-10-4-8 0 2 2 8 0 8 0zM28 18c4-6 10-4 8 0-2 2-8 0-8 0z" fill="#1f5a3f"/></svg>`;
 const SOCK=[['#c9353a','#fff'],['#2d6a45','#93c4a0'],['#1f5a3f','#ec9a8f'],['#f4d3a1','#2d6a45'],['#f0b94a','#c9353a'],['#1f5a3f','#fff'],['#93c4a0','#1f5a3f']];
 let sid=0;
-function stocking(name,w=64){
-  const k=String(name).toLowerCase(),[body,acc]=SOCK[hash('c'+k)%SOCK.length],pat=hash('p'+k)%5,tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tc===body?'#f0b94a':tc,id='sk'+(++sid);
+// how far apart two colours are, so a stocking never takes the colour of whatever it hangs on
+const cdist=(a,b)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+const ON={green:()=>isDark()?'#2a5a47':'#1f5a3f',red:()=>'#c9353a',card:()=>isDark()?'#1a382f':'#ffffff'};
+function stocking(name,w=64,on){
+  const k=String(name).toLowerCase(),bg=on||ON.card();let pal=SOCK[hash('c'+k)%SOCK.length];if(cdist(pal[0],bg)<80){const ok=SOCK.filter(c=>cdist(c[0],bg)>=80);pal=ok[hash('c2'+k)%ok.length]}
+  const [body,acc]=pal,pat=hash('p'+k)%5,tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tc===body?'#f0b94a':tc,id='sk'+(++sid);
   const shape='M16 18 H44 V48 Q44 55 51 58 Q60 62 57 70 Q54 78 43 77 L27 76 Q13 75 14 63 Z';
   const pats=[
     [0,1,2,3,4,5].map(i=>`<rect x="0" y="${22+i*10}" width="70" height="4" fill="${acc}"/>`).join(''),
@@ -1144,7 +1153,8 @@ function eventView(){
 }
 /* one page for every role: the stockings hang across a deep green top, the view's message and controls sit below */
 const chip=(ico,t)=>`<span class="chip">${ico}<span>${t}</span></span>`;
-const ava=(n,s=44,cls='')=>`<span class="ava ${cls}" style="width:${s}px;height:${s}px">${stocking(n,Math.round(s*.6))}</span>`;
+const AVA={'':['#fdefd0','#3b3520'],pink:['#fbe2da','#4b2427'],mint:['#e5efe2','#21443a'],cream:['#f8f1e6','#f8f1e6']};
+const ava=(n,s=44,cls='')=>`<span class="ava ${cls}" style="width:${s}px;height:${s}px">${stocking(n,Math.round(s*.6),(AVA[cls]||AVA[''])[isDark()?1:0])}</span>`;
 const flake=c=>`<svg class="flk ${c}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>`;
 function refPairs(){
   const R=S.ref;if(!R||!ui.pairs)return '';const st=R.event.status;if(!(st==='drawn'||isOut(st)))return '';
@@ -1162,7 +1172,7 @@ function memberView(e,roles){
   else if(v==='ref')hero=refStatus()+refPairs();
   else if(!m)hero=partStatus();
   else{
-    if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><div class="mrow"><span class="msock">${stocking(ui.mine,52)}</span><span class="mtx"><span>${esc(m.name)}, ${done?'you gave to':"you're giving a gift to"}</span><b class="${ui.mine.length>18?'xl':ui.mine.length>11?'lg':''}">${esc(ui.mine)}</b></span></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn wbtn" data-act="open" data-n="${esc(ui.mine)}">Open their wishlist</button>`}</div>`;
+    if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><div class="mrow"><span class="msock">${stocking(ui.mine,52,ON.red())}</span><span class="mtx"><span>${esc(m.name)}, ${done?'you gave to':"you're giving a gift to"}</span><b class="${ui.mine.length>18?'xl':ui.mine.length>11?'lg':''}">${esc(ui.mine)}</b></span></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn wbtn" data-act="open" data-n="${esc(ui.mine)}">Open their wishlist</button>`}</div>`;
     else if(rel&&m.waiting)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>Your match is on its way</b><span>The referee will re-send it to your new passphrase soon</span></span></div>`;
     else if(rel)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>${done?'Look back at your match':'Your match is ready'}</b><span>Only you can see who it is, ${esc(m.name)}</span></span><button class="btn sbtn" data-act="reveal">Reveal my match</button></div>`;
     else hero=`<div class="mcard">${ava(m.name,52,'mint')}<span class="mtx"><b>You're in, ${esc(m.name)}</b><span>When the matches are out, your person's stocking lights up</span></span></div>`;
@@ -1182,7 +1192,7 @@ function memberView(e,roles){
 const statusWord=s=>({open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out',done:'All wrapped up'}[s]||'');
 const isOut=s=>s==='released'||s==='done';
 function sockGrid(names,opt,size=58){
-  return lights()+`<div class="socks">${names.map(nm=>{const o=opt(nm);return `<button class="sock ${o.can?'can':''} ${o.cls||''}" ${o.can?`data-act="open" data-n="${esc(nm)}"`:'tabindex="-1" aria-disabled="true"'} aria-label="${esc(nm)}${o.can?': open wishlist':''}">${o.badge?`<span class="badge">${o.badge}</span>`:o.you?`<span class="you">you</span>`:''}${stocking(nm,size)}<span class="nm">${esc(nm)}</span><span class="st2">${o.sub||''}</span></button>`}).join('')}</div>`;
+  return lights()+`<div class="socks">${names.map(nm=>{const o=opt(nm);return `<button class="sock ${o.can?'can':''} ${o.cls||''}" ${o.can?`data-act="open" data-n="${esc(nm)}"`:'tabindex="-1" aria-disabled="true"'} aria-label="${esc(nm)}${o.can?': open wishlist':''}">${o.badge?`<span class="badge">${o.badge}</span>`:o.you?`<span class="you">you</span>`:''}${stocking(nm,size,ON.green())}<span class="nm">${esc(nm)}</span><span class="st2">${o.sub||''}</span></button>`}).join('')}</div>`;
 }
 function partTeam(){
   const ppl=S.people,me=S.me?.name,rel=isOut(S.ev.status);
@@ -1210,7 +1220,7 @@ function partStatus(){
   const refNote=isRef()?`<div class="sh">As referee you'll also see who's buying for you.</div>`:'';
   const mine=saved[EID]?.me;
   if(!mine&&(sess.k||OT())&&e.status!=='open')return `<div class="status"><div class="st">You're not taking part</div></div>`;
-  const art=`<div class="ctaart">${stocking(mine||'you',46)}${stocking('a'+(mine||'x'),40)}${stocking('b'+(mine||'y'),46)}</div>`;
+  const art=`<div class="ctaart">${stocking(mine||'you',46,ON.red())}${stocking('a'+(mine||'x'),40,ON.red())}${stocking('b'+(mine||'y'),46,ON.red())}</div>`;
   if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div></div>`;
   if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
   if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
