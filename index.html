@@ -777,7 +777,20 @@ html[data-theme=dark] .mbuy .wbtn:hover{background:#fbe2da!important}
 @media(max-height:700px){.inv2 .ipic{margin-bottom:10px!important}}
 
 /* ===== pass 6 ===== */
-@media(min-width:601px){.home2{min-height:calc(100svh - var(--barh) - 176px)}.hmid{gap:56px;padding:0 0 16px}.hart svg{width:min(88%,330px)}}
+@media(min-width:601px){.home2{min-height:calc(100svh - var(--barh) - 176px)}.hmid{gap:56px;padding:0 0 56px}.hart svg{width:min(88%,330px)}}
+
+/* ===== pass 9: exchanges popup stands apart from the page ===== */
+html[data-theme=dark] .xwrap{background:rgba(0,0,0,.55)!important}
+html[data-theme=dark] .xsheet,html[data-theme=dark] .xhead{background:var(--card)!important}
+html[data-theme=dark] .xsheet .ev{background:var(--bg);border-color:transparent}
+html[data-theme=dark] .xsheet .ev:hover{border-color:var(--line)}
+html[data-theme=dark] .xsheet .hx{background:var(--bg)}
+
+/* ===== pass 11: invite red runs to the very bottom, even under the browser bar ===== */
+html:has(.inv2){background:var(--berry)}
+body:has(.inv2){background:transparent}
+#app:has(.inv2){background:var(--bg)}
+.invite.inv2{min-height:calc(100svh - var(--barh) - 8px);min-height:calc(100dvh - var(--barh) - 8px)}
 </style>
 </head>
 <body>
@@ -999,7 +1012,7 @@ function homeView(){
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
       ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).filter(Boolean);
-  const pop=ui.homeAll&&cards.length?`<div class="xwrap" data-act="homeall"><div class="xsheet" data-act="noop" role="dialog" aria-modal="true" aria-label="Your exchanges"><div class="xhead"><h2 class="title s">Your exchanges</h2><button class="hx" data-act="homeall" aria-label="Close">×</button></div><div class="evlist">${cards.join('')}</div></div></div>`:'';
+  const pop=ui.homeAll&&cards.length?`<div class="xwrap" data-act="homeall"><div class="xsheet" data-stop="1" role="dialog" aria-modal="true" aria-label="Your exchanges"><div class="xhead"><h2 class="title s">Your exchanges</h2><button class="hx" data-act="homeall" aria-label="Close">×</button></div><div class="evlist">${cards.join('')}</div></div></div>`:'';
   return `<div class="home2"><div class="hmid"><div class="hwel"><h1 class="title">Welcome to Secret Santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p></div>
     <div class="hart">${giftsSVG(340)}</div></div>
     <div class="hbtns ${cards.length?'two':''}"><button class="btn" data-act="start">${cards.length?'Start exchange':'Start an exchange'}</button>${cards.length?`<button class="btn green" data-act="homeall">View exchanges</button>`:''}</div></div>${pop}`;
