@@ -487,6 +487,297 @@ html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:back
 .pill,.tabs button{min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* sign-in: a little wider than phone on bigger screens */
 @media(min-width:601px){.sheet.wide{max-width:600px}.sheet.wide .help{max-width:420px}}
+
+/* ===== one event page for every role: deep green top, a view menu, controls below ===== */
+:root{--barh:82px;--forest:#1f5a3f}
+html[data-theme=dark]{--forest:#2a5a47}
+@media(max-width:600px){:root{--barh:70px}}
+.bar{position:relative;z-index:3}
+.stage.mpage{max-width:none!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;text-align:left!important;display:block!important}
+.mtop{position:relative;overflow:hidden;margin:calc(-8px - var(--barh)) calc(50% - 50vw) 0;padding:calc(var(--barh) + 24px) 16px 40px;background:var(--forest);border-radius:0 0 40px 40px}
+.mscene{position:relative;max-width:640px;margin:0 auto}
+.mtop .lights{margin-top:0!important}
+.mtop .lights path{stroke:#f8f1e6;opacity:.5}
+.mtop .sock .nm{color:#f8f1e6!important}
+.mtop .sock .st2{color:rgba(248,241,230,.72)!important}
+.mtop .sock.dim{opacity:.4}
+.mtop .socks{margin-top:0}
+.mhint,.mnone{margin:8px 0 0;text-align:center;font-size:13.5px;color:rgba(248,241,230,.75)}
+.mtitle{position:relative;max-width:560px;margin:28px auto 0;padding:0 4px}
+.evst{margin:0 0 6px;font-size:16px;font-weight:300;color:var(--gold)}
+.mtitle .title{margin:0;color:#f8f1e6;font-size:clamp(22px,5vw,30px);line-height:1.2;text-align:left;text-wrap:balance}
+.flk{position:absolute;color:#f8f1e6;opacity:.3;pointer-events:none}
+.flk.f1{left:22px;top:calc(var(--barh) + 8px);width:18px;height:18px}.flk.f2{right:12%;top:62%;width:24px;height:24px}.flk.f3{left:10%;top:58%;width:14px;height:14px}
+#app:has(.mtop) .bar .logo,#app:has(.mtop) .bar .back{color:#f8f1e6}
+.msheet{max-width:560px;margin:0 auto;padding:24px 4px 8px}
+/* the view menu, with settings and sign out as quiet text */
+.vrow{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 20px}
+.viewdd{position:relative}
+.ddbtn{height:48px;padding:0 16px 0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:10px;font:500 15px 'Lexend',sans-serif;color:var(--pine);cursor:pointer;white-space:nowrap}
+.ddmenu{position:absolute;left:0;top:56px;width:220px;background:var(--card);border-radius:20px;padding:6px;box-shadow:0 1px 2px rgba(43,33,28,.08),0 12px 32px rgba(43,33,28,.14);display:grid;gap:2px}
+.ddmenu button{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border:0;border-radius:14px;background:none;font:400 14.5px 'Lexend',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.ddmenu button.on{background:var(--bg);color:var(--pine);font-weight:500}
+.ddmenu button:hover{background:var(--bg)}
+.vq{display:flex;gap:16px}
+.qbtn{height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:6px;font:400 15px 'Lexend',sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.qbtn:hover{color:var(--ink)}
+@media(max-width:380px){.ddbtn{padding:0 12px 0 14px;font-size:14px}.vq{gap:12px}.qbtn{font-size:14px}}
+/* date and budget */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:var(--goldT);color:var(--ink);font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip svg{width:14px;height:14px;color:var(--mute);flex:none}
+.ava{flex:none;border-radius:50%;background:var(--goldT);display:inline-flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ava svg{margin-bottom:-5%}
+.ava.pink{background:var(--pinkT)}.ava.mint{background:var(--blueT)}.ava.cream{background:#f8f1e6}
+/* the view's message and its controls */
+.mpage .mhero{display:block!important;max-width:none!important;margin:20px 0 0!important;text-align:left}
+.mpage .mhero>.status{margin:0}
+.mcard{background:var(--card);border-radius:24px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mcard .mtx b{font-family:'Krona One',sans-serif;font-weight:400;font-size:16px;color:var(--ink);line-height:1.3}
+.mcard .mtx span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.mcard .btn{flex:1 1 100%;margin:4px 0 0!important;max-width:none!important}
+.mpage .mbuy{display:flex!important;align-items:center;gap:16px;width:100%;box-sizing:border-box;margin:0;background:var(--forest)!important;color:#fff;border-radius:24px;padding:20px!important;text-align:left}
+.mpage .mbuy .mtx span{font-size:14px;opacity:.85;color:#fff}
+.mpage .mbuy b{font-family:'Krona One',sans-serif;font-weight:400;font-size:30px!important;line-height:1.1;color:var(--gold);overflow-wrap:anywhere}
+.mpage .sbtn{margin-top:14px!important;max-width:none!important;width:100%}
+.mpage .smsg{margin:14px 0 0;text-align:center;color:var(--mute)}
+.mpage .mact{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.mpage .mact.one{grid-template-columns:minmax(0,1fr)}
+.mpage .mact .btn{margin:0;max-width:none}
+/* referee: who gives to whom */
+.pairs{margin-top:16px;background:var(--card);border-radius:24px;padding:20px 20px 10px}
+.thead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.thead h2{margin:0!important;font-family:'Krona One',sans-serif;font-weight:400;font-size:16px;color:var(--ink);text-align:left!important;display:block!important}
+.thead span{font-size:13px;color:var(--mute);white-space:nowrap}
+.pairs .pair{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:0}
+.pairs .pair .arrow{color:var(--berry)}
+.pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pt b{font-size:15px;font-weight:500;overflow-wrap:anywhere;line-height:1.3}
+.pt span{font-size:13px;color:var(--mute)}
+
+.mtop .socks{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 2px;grid-template-columns:none!important}
+.mtop .sock{flex:0 0 74px;width:74px;min-width:0;padding:22px 0 0!important}
+.mtop .sock svg{width:46px;height:auto}
+.mtop .sock .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;text-overflow:clip!important;text-align:center;font-size:12px;line-height:1.25;overflow-wrap:break-word;word-break:normal;max-width:100%}
+@media(min-width:700px){.mtop .sock{flex-basis:96px;width:96px}.mtop .sock svg{width:60px}.mtop .sock .nm{font-size:14px}}
+@media(max-width:420px){.ddbtn{height:44px;padding:0 12px 0 14px;font-size:14px;gap:6px}.vq{gap:12px}.qbtn{font-size:14px;gap:5px}}
+
+.mpage .mhero{justify-items:normal!important}
+.mpage .mhero>*{width:100%;box-sizing:border-box}
+.thead{flex-wrap:wrap}
+
+/* ===== hero facts, invite, home, drawer ===== */
+/* date, budget and countdown sit under the title as outline pills that span the column */
+.ofacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.ofacts .chip{justify-content:center;height:36px;padding:0 8px;background:none;border:1.5px solid rgba(248,241,230,.32);color:#f8f1e6;font-size:13px;min-width:0}
+.ofacts .chip span{overflow:hidden;text-overflow:ellipsis}
+.ofacts .chip svg{color:var(--gold)}
+.mhint{font-size:12px!important;color:rgba(248,241,230,.55)!important;margin-top:4px!important}
+.mtitle .evst{font-size:14px}
+@media(max-width:380px){.ofacts{gap:6px}.ofacts .chip{font-size:12px;padding:0 6px;gap:4px}}
+/* invite: beige top, red panel rising with rounded corners and running to the bottom */
+main:has(.inv2){padding-bottom:0!important}
+.invite.inv2{max-width:none!important;margin:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;display:flex;flex-direction:column;min-height:calc(100svh - var(--barh) - 8px)}
+.inv2 .itop{background:none!important;padding:0 4px!important;max-width:560px;margin:0 auto;width:100%;text-align:center}
+.inv2 .ipic{margin:0 auto}
+.inv2 .ofacts{margin-top:20px}
+.inv2 .ofacts .chip{border-color:var(--line);color:var(--ink);background:none}
+.inv2 .ofacts .chip svg{color:var(--berry)}
+.iwave{flex:1;display:flex;flex-direction:column;margin:28px calc(50% - 50vw) 0}
+.iwave .status.cta{flex:1;display:flex!important;flex-direction:column;align-items:stretch;margin:0!important;border-radius:40px 40px 0 0!important;padding:36px max(24px,calc(50vw - 260px)) 0!important;box-shadow:none!important;overflow:visible;text-align:left}
+.iwave .status.cta::before{display:none}
+.iwave .ctaart{right:max(20px,calc(50vw - 260px));top:-30px}
+.iwave .status.cta .btn{max-width:none;width:100%}
+.iwave .status.cta .links{position:sticky;bottom:0;margin-top:auto;padding:20px 0 calc(20px + env(safe-area-inset-bottom));background:var(--berry);display:flex;justify-content:center}
+/* home: welcome line, a big picture, two buttons */
+.home2{display:flex;flex-direction:column;min-height:calc(100svh - var(--barh) - 32px);max-width:560px;margin:0 auto;text-align:center}
+.hwel{padding-top:12px}
+.hwel .title{font-size:clamp(28px,7.5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+.hwel .help{max-width:340px;margin:12px auto 0;font-size:15px;line-height:1.4;text-wrap:balance}
+.hart{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 0}
+.hart svg{width:min(100%,420px);height:auto}
+.hbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:8px}
+.hbtns.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hbtns .btn{max-width:none;width:100%;margin:0;padding-left:12px;padding-right:12px}
+.btn.green{background:var(--green);color:#fff}
+.btn.green:hover{filter:brightness(1.08)}
+html[data-theme=dark] .btn.green{background:#2a5a47;color:#f8f1e6}
+@media(max-width:400px){.hbtns.two .btn{font-size:13px}}
+.xwrap{position:fixed;inset:0;z-index:60;background:rgba(43,33,28,.32);display:flex;align-items:center;justify-content:center;padding:24px}
+.xsheet{width:min(100%,520px);max-height:80vh;overflow:auto;background:var(--bg);border-radius:28px;padding:0 20px 20px}
+.xhead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;background:var(--bg);z-index:1}
+.xhead .title{margin:0;font-size:18px}
+.hx{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.xsheet .evlist{display:grid;gap:10px}
+@media(max-width:600px){.xwrap{align-items:flex-end;padding:0}.xsheet{width:100%;border-radius:28px 28px 0 0;max-height:85svh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+/* drawer: help, sounds and lights tucked behind one button */
+.fab{position:fixed;right:var(--edge);bottom:22px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabbtn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--pine);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 2px rgba(43,33,28,.08),0 8px 24px rgba(43,33,28,.12)}
+.fab.open .fabbtn{background:var(--pine);color:var(--bg);border-color:transparent}
+.fabitems{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fabrow{display:flex;align-items:center;gap:10px}
+.fabl{background:var(--card);color:var(--ink);font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:999px;box-shadow:0 1px 2px rgba(43,33,28,.08),0 6px 16px rgba(43,33,28,.1);white-space:nowrap}
+.fabi,.fab .soundbtn,.fab .lightsw{width:52px!important;height:52px!important;border-radius:50%!important;border:1.5px solid var(--line)!important;background:var(--card)!important;display:grid!important;place-items:center;padding:0!important;margin:0!important;color:var(--pine);cursor:pointer;box-shadow:0 1px 2px rgba(43,33,28,.08),0 6px 16px rgba(43,33,28,.1)}
+.fab .soundbtn svg,.fab .lightsw svg{width:34px;height:auto;margin:0!important}
+.helpbtn{display:none!important}
+body.scrolling .fab:not(.open){opacity:0;transform:translateY(12px);pointer-events:none}
+.fab{transition:opacity .25s,transform .25s}
+@media(max-width:600px){.fab{bottom:16px}#app:has(.sheet .acts .btn) .fab{bottom:auto;top:calc(var(--barh) + 4px);flex-direction:column-reverse}#app:has(.home2) .fab{bottom:112px}}
+
+.ofacts{display:flex!important;flex-wrap:nowrap;gap:8px}
+.ofacts .chip{flex:1 1 auto;padding:0 10px}
+.hbtns.two .btn{font-size:12.5px;padding-left:8px;padding-right:8px;letter-spacing:0}
+main:has(.home2){padding-bottom:16px!important}
+#app:has(.inv2){padding-bottom:0!important}
+
+/* ===== spacing pass: groups read as groups, actions sit together ===== */
+main,.bar{padding-left:max(4vw,20px)!important;padding-right:max(4vw,20px)!important}
+.msheet{padding:24px 0 8px}
+/* member hero: stockings are one group, status, title and facts another */
+.mhint{margin-top:8px!important}
+.mtitle{margin-top:32px}
+.mtitle .evst{margin:0 0 4px}
+.ofacts{margin-top:20px}
+.vrow{margin-bottom:24px}
+.mpage .mact{margin-top:12px}
+.mcard{gap:16px}
+.mcard .btn{margin-top:4px!important}
+/* invite: no circle behind the gifts, words grouped, actions grouped at the bottom */
+.inv2 .ipic{background:none!important;width:auto!important;aspect-ratio:auto!important;margin:0 auto 8px!important}
+.inv2 .ipic svg{width:240px!important;height:auto;margin:0!important}
+.inv2 .eyebrow{margin:0 0 4px}
+.inv2 .title{margin:0}
+.inv2 .quote{margin-top:8px}
+.inv2 .ofacts{margin-top:20px}
+.iwave{margin-top:32px}
+.iwave .status.cta{padding-top:48px!important;gap:0!important}
+.iwave .status.cta .st{margin:0}
+.iwave .status.cta .sh{margin:8px 0 0}
+.ctas{display:grid;gap:4px;margin-top:20px}
+.ctas .btn{margin:0!important}
+.ctas .links{margin:0}
+.iwave .ctas{position:sticky;bottom:0;margin-top:auto;padding:32px 0 calc(16px + env(safe-area-inset-bottom));background:var(--berry)}
+.iwave .status.cta .links{position:static!important;padding:8px 0 0!important;margin:0!important;background:none!important}
+/* home: words, picture, actions */
+.hwel .help{margin-top:12px}
+.hbtns{gap:12px}
+/* drawer: no circles, just the wand, bell, switch and info */
+.fabbtn{width:56px;height:56px;background:none!important;border:0!important;box-shadow:none!important;padding:0}
+.fabbtn .wand{filter:drop-shadow(0 2px 3px rgba(43,33,28,.18));transition:transform .2s}
+.fab.open .fabbtn{background:none!important;color:var(--pine)}
+.fab.open .fabbtn .wand{transform:rotate(-20deg)}
+.wstick{fill:#2b211c}
+html[data-theme=dark] .wstick{fill:#e7d3a6}
+.fabi,.fab .soundbtn,.fab .lightsw{background:none!important;border:0!important;box-shadow:none!important;width:48px!important;height:48px!important}
+.fabi svg{width:24px;height:24px}
+.fabitems{gap:4px}
+.fabrow{gap:8px}
+
+/* ===== pass 2: centred heroes, red match card, button ledges, caps eyebrows ===== */
+/* eyebrows: red caps, widely tracked */
+.eyebrow{text-transform:uppercase!important;letter-spacing:.16em!important;font-size:12px!important;font-weight:600!important;color:var(--berry)!important}
+html[data-theme=dark] .eyebrow{color:var(--redText)!important}
+.mtitle .evst{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600}
+/* buttons: a solid ledge underneath so they pop, pressed in when tapped */
+.btn{box-shadow:0 5px 0 #8e1f24;transition:background .15s,transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #8e1f24}
+.btn.green{box-shadow:0 5px 0 #17402b}
+.btn.green:active{box-shadow:0 2px 0 #17402b}
+.btn.alt{box-shadow:0 4px 0 var(--line)}
+.btn.alt:active{box-shadow:0 1px 0 var(--line)}
+.status.cta .btn,.mbuy .wbtn{box-shadow:0 6px 0 #8e1f24!important}
+.status.cta .btn:active,.mbuy .wbtn:active{box-shadow:0 2px 0 #8e1f24!important}
+html[data-theme=dark] .btn{box-shadow:0 5px 0 #6e171b}
+html[data-theme=dark] .btn.green{box-shadow:0 5px 0 #173a2c}
+html[data-theme=dark] .btn.alt{box-shadow:0 4px 0 #0b1c17}
+.btn:disabled{box-shadow:none}
+/* home: words and picture are one group, centred in the space above the buttons */
+.home2{justify-content:space-between}
+.hmid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:16px 0 24px}
+.hwel{padding-top:0}
+.hart{flex:none;padding:0}
+.hart svg{width:min(88%,380px)}
+/* invite: the hero takes the spare room and sits centred in it; the red panel only as tall as it needs */
+.invite.inv2 .itop{flex:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:24px 4px 0!important}
+.iwave{flex:none;margin-top:40px}
+.iwave .status.cta{flex:none;padding-top:44px!important;background:radial-gradient(circle 92px at calc(100% - max(24px,calc(50vw - 260px)) - 52px) 20px,rgba(255,255,255,.13) 91px,transparent 92px),var(--berry)!important}
+.iwave .ctaart{right:calc(max(24px,calc(50vw - 260px)) + 8px);top:-22px;z-index:2}
+.iwave .ctaart svg{width:40px!important;height:auto}
+.iwave .ctaart svg:nth-child(2){width:36px!important;margin-top:12px}
+.iwave .status.cta .st{max-width:calc(100% - 112px)}
+/* match card: red, with the wishlist button inside it */
+.mpage .mbuy{display:grid!important;gap:20px;background:var(--berry)!important;padding:20px 20px 24px!important}
+html[data-theme=dark] .mpage .mbuy{background:var(--berry)!important}
+.mbuy .mrow{display:flex;align-items:center;gap:16px;min-width:0}
+.mpage .mbuy b{color:#fff!important}
+.mpage .mbuy .mtx span{color:#fff;opacity:.9}
+.mbuy .wbtn{background:#fff!important;color:var(--berry)!important;margin:0!important;max-width:none!important;width:100%;min-height:56px}
+.mbuy .wbtn:hover{background:var(--pinkT)!important}
+.mpage .mbuy .smsg{margin:0;color:#fff;opacity:.9;text-align:left}
+.iwave .ctas{padding-top:20px}
+@media(min-width:601px){.invite.inv2 .itop{padding-top:8px!important}.iwave{margin-top:32px}}
+@media(max-height:760px){.inv2 .ipic svg{width:180px!important}.iwave{margin-top:28px}.iwave .status.cta{padding-top:36px!important}}
+@media(max-height:700px){.inv2 .ipic svg{width:128px!important}.inv2 .ofacts{margin-top:14px}.iwave .status.cta{padding-top:32px!important}}
+html[data-theme=dark] .mbuy .wbtn:hover{background:#fbe2da!important}
+/* my wishlist and sign out: plain text links */
+.mlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px;margin-top:16px}
+.mlinks .lnk{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--pine)}
+.mlinks .lnk svg{width:18px;height:18px}
+.mlinks .lnk:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ===== pass 3 ===== */
+/* invite: picture, then the label, title and quote as one group, then the facts */
+.inv2 .ipic{margin:0 auto 32px!important}
+.inv2 .eyebrow{margin:0 0 8px!important}
+.inv2 .quote{margin-top:12px!important}
+.inv2 .ofacts{margin-top:24px!important}
+.iwave .ctas{padding-top:40px}
+/* home: a bigger step from the tagline to the picture than from the title to the tagline */
+.hmid{gap:48px}
+/* wand: a gentle bob so it reads as something to tap */
+@keyframes wandbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-4deg)}}
+.fabbtn .wand{animation:wandbob 2.6s ease-in-out infinite;transform-origin:30% 80%}
+.fab.open .fabbtn .wand{animation:none}
+@media (prefers-reduced-motion:reduce){.fabbtn .wand{animation:none}}
+
+/* wand lives in the top bar, top right, so it never sits over the page */
+.fab,#app .fab{position:absolute!important;top:calc(var(--barh) / 2 - 28px)!important;bottom:auto!important;right:calc(max((100vw - 1120px) / 2, 0px) + max(4vw,20px) - 6px)!important;flex-direction:column!important;align-items:flex-end;gap:8px;opacity:1!important;transform:none!important;pointer-events:auto!important}
+.barR{padding-right:56px}
+.fabitems{order:2;background:var(--card);border-radius:20px;padding:6px 6px 6px 16px;box-shadow:0 1px 2px rgba(43,33,28,.08),0 12px 32px rgba(43,33,28,.16);gap:0!important}
+.fabrow{justify-content:space-between;gap:16px;min-width:200px}
+.fabl{background:none!important;box-shadow:none!important;padding:0!important;font-size:14px}
+.fabi{color:var(--pine)!important}
+#app:has(.mtop) .fab:not(.open) .wstick{fill:#f8f1e6}
+
+#app .fab.inbar{position:relative!important;top:auto!important;right:auto!important;margin-right:-6px}
+.fab.inbar .fabitems{position:absolute;top:calc(100% + 4px);right:0;z-index:50}
+.barR{padding-right:0!important}
+@media(min-width:601px){.inv2 .ipic svg{width:200px!important}.inv2 .ipic{margin-bottom:24px!important}}
+@media(min-width:601px){.invite.inv2 .itop{padding-top:0!important}}
+@media(max-height:760px){.iwave .ctas{padding-top:28px}.inv2 .ipic{margin-bottom:20px!important}}
+@media(max-height:700px){.inv2 .ipic{margin-bottom:16px!important}.inv2 .ofacts{margin-top:16px!important}.iwave{margin-top:20px!important}.iwave .status.cta{padding-top:28px!important}.iwave .ctas{padding-top:20px}.invite.inv2 .itop{padding-top:8px!important}}
+#app .fab.inbar .fabbtn{width:48px!important;height:44px!important}
+#app .fab.inbar .wand{width:42px;height:42px}
+
+/* ===== pass 4 ===== */
+.msock{flex:none;display:grid;place-items:center;width:56px}
+.msock svg{width:52px;height:auto}
+.mpage .mbuy b.lg{font-size:24px!important}
+.mpage .mbuy b.xl{font-size:20px!important}
+.iwave .ctaart{top:-10px}
+.hwel .title{font-size:clamp(34px,9.4vw,52px)!important}
+
+/* ===== pass 5 ===== */
+.hmid{gap:72px;padding-bottom:48px}
+.inv2 .eyebrow{margin:0 0 14px!important;font-weight:500!important}
+.inv2 .ipic{margin-bottom:26px!important}
+@media(min-width:601px){.inv2 .ipic{margin-bottom:18px!important}}
+@media(max-height:760px){.inv2 .ipic{margin-bottom:14px!important}}
+@media(max-height:700px){.inv2 .ipic{margin-bottom:10px!important}}
+
+/* ===== pass 6 ===== */
+@media(min-width:601px){.home2{min-height:calc(100svh - var(--barh) - 176px)}.hmid{gap:56px;padding:0 0 16px}.hart svg{width:min(88%,330px)}}
 </style>
 </head>
 <body>
@@ -667,10 +958,11 @@ const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none"
 /* ---------- layout pieces ---------- */
 const ICO={pen:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,gear:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,out:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
+Object.assign(ICO,{users:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>`,down:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,check:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`});
 const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
 // Phones get a shorter back label so the bar stays on one line.
 const SHORT={'All exchanges':'Exchanges','Back to exchange':'Back','Back to stockings':'Back'};
-function topbar(backAct,backLabel){const sh=SHORT[backLabel];return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←${sh?`<span class="lg"> ${backLabel}</span><span class="sm"> ${sh}</span>`:`<span> ${backLabel}</span>`}</button>`:''}<div class="toggles">${soundUI()}${switchUI()}</div></div></div>`}
+function topbar(backAct,backLabel){const sh=SHORT[backLabel];return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←${sh?`<span class="lg"> ${backLabel}</span><span class="sm"> ${sh}</span>`:`<span> ${backLabel}</span>`}</button>`:''}</div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
 function sheet({pic,title,help,body='',acts='',cls=''}){return `<div class="sheet ${cls}"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
@@ -706,11 +998,11 @@ function homeView(){
     const ppl=info?.people||[],st=e?.status,state=!e?'Loading…':statusWord(st);
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
-      ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`})
-  ;return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Secret Santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
-    <div>${(()=>{const all=cards.filter(Boolean),many=all.length>2,open=ui.homeAll||!many;
-      return `<div class="listhead"><h2 class="title s">Your exchanges</h2>${many?`<button class="chev ${open?'up':''}" data-act="homeall" aria-expanded="${open}" aria-label="${open?'Show fewer':'Show all'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</div>
-      ${all.length?`<div class="evlist">${(open?all:all.slice(0,2)).join('')}</div>${many&&!open?`<button class="more" data-act="homeall">Show ${all.length-2} more</button>`:''}`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}`})()}</div></div>`;
+      ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`}).filter(Boolean);
+  const pop=ui.homeAll&&cards.length?`<div class="xwrap" data-act="homeall"><div class="xsheet" data-act="noop" role="dialog" aria-modal="true" aria-label="Your exchanges"><div class="xhead"><h2 class="title s">Your exchanges</h2><button class="hx" data-act="homeall" aria-label="Close">×</button></div><div class="evlist">${cards.join('')}</div></div></div>`:'';
+  return `<div class="home2"><div class="hmid"><div class="hwel"><h1 class="title">Welcome to Secret Santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p></div>
+    <div class="hart">${giftsSVG(340)}</div></div>
+    <div class="hbtns ${cards.length?'two':''}"><button class="btn" data-act="start">${cards.length?'Start exchange':'Start an exchange'}</button>${cards.length?`<button class="btn green" data-act="homeall">View exchanges</button>`:''}</div></div>${pop}`;
 }
 function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later',
   body:`<label class="field"><span class="label">Exchange name</span><input id="c-n" data-f="c.n" maxlength="80" value="${esc(c.n)}" placeholder="Team Christmas"></label>
@@ -739,6 +1031,13 @@ const SFX=(()=>{let ctx=null,on=(()=>{try{return localStorage.getItem('santa.sou
     rustle(c,o,t){for(let i=0;i<4;i++)shake(c,o,t+i*.045,.06,3200+i*500,.8,.35);bell(c,o,N(88),t+.16,.8,.08)},
     shuffle(c,o,t){for(let i=0;i<9;i++)shake(c,o,t+i*.055,.04,2200+(i%3)*700,1,.45)},
     jingle(c,o,t){for(let i=0;i<10;i++)shake(c,o,t+i*.07+(i%2)*.02,.09,7600+(i%3)*900,6,.55);[72,76,79,84].forEach((n,i)=>bell(c,o,N(n),t+.25+i*.11,1.4,.15))},
+    // a soft tap for any button: a little marimba note, picked from a happy five-note scale so repeated taps sound like a tune
+    tap(c,o,t){const f=N([76,79,81,84,86][Math.floor(Math.random()*5)]),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.connect(o);
+      [[1,.15,.22],[3.9,.035,.06],[9.2,.008,.025]].forEach(([m,v,len])=>{const s=c.createOscillator(),g=c.createGain();s.type='sine';s.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(lp);s.start(t);s.stop(t+len+.02)})},
+    // the wand: a quick rising run of tiny bells with a shimmer on top
+    sparkle(c,o,t){[84,88,91,96,100].forEach((n,i)=>bell(c,o,N(n),t+i*.045,.7,.09));for(let i=0;i<6;i++)shake(c,o,t+.05+i*.04,.05,8800+(i%2)*1200,7,.28)},
+    // closing the wand: two soft notes going down
+    unsparkle(c,o,t){[91,84].forEach((n,i)=>bell(c,o,N(n),t+i*.07,.5,.07))},
     fanfare(c,o,t){[[72,0],[76,.12],[79,.24],[84,.36],[79,.52],[84,.62]].forEach(([n,d])=>bell(c,o,N(n),t+d,1.3,.15));for(let i=0;i<8;i++)shake(c,o,t+.6+i*.07,.08,8000,6,.4)}
   };
   return {get on(){return on},toggle(){on=!on;try{localStorage.setItem('santa.sound',on?'on':'off')}catch{}if(on)this.play('chime')},
@@ -766,7 +1065,9 @@ function switchUI(){const on=!isDark();
 }
 /* help: a floating info button on every screen */
 function helpUI(){
-  const btn=`<button class="helpbtn" data-act="help" aria-label="How it works" aria-expanded="${ui.help}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>`;
+  const info=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>`;
+  const btn=`<div class="fab ${ui.fab?'open':''}">${ui.fab?`<div class="fabitems"><div class="fabrow"><span class="fabl">How it works</span><button class="fabi" data-act="help" aria-label="How it works">${info}</button></div><div class="fabrow"><span class="fabl">${SFX.on?'Sounds on':'Sounds off'}</span>${soundUI()}</div><div class="fabrow"><span class="fabl">${isDark()?'Lights off':'Lights on'}</span>${switchUI()}</div></div>`:''}<button class="fabbtn" data-act="fab" aria-expanded="${!!ui.fab}" aria-label="${ui.fab?'Close':'Help, sounds and lights'}">${'<svg class="wand" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)"><rect class="wstick" x="21" y="17" width="6" height="28" rx="3"/><rect x="21" y="17" width="6" height="6" rx="2" fill="#fff7ea"/><rect x="21" y="38" width="6" height="4" fill="#c9353a"/></g><polygon points="33.0,7.0 34.8,11.6 39.7,11.8 35.9,14.9 37.1,19.7 33.0,17.0 28.9,19.7 30.1,14.9 26.3,11.8 31.2,11.6" fill="#f0b94a"/><path d="M42 24l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#f0b94a"/><path d="M22 6l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f4d3a1"/><circle cx="44" cy="10" r="1.6" fill="#c9353a"/></svg>'}</button></div>`;
+  const _old=`<button class="helpbtn" data-act="help" aria-label="How it works" aria-expanded="${ui.help}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>`;
   if(!ui.help)return btn;
   const org=EID&&OT(),ref=EID&&isRef(),part=!org&&!ref;
   const sec=(open,title,items)=>`<details class="hsec" data-h="${title}" ${(ui.hopen[title]??open)?'open':''}><summary>${title}</summary><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
@@ -815,51 +1116,46 @@ function helpUI(){
 function eventView(){
   const e=S.ev,roles=[OT()&&'org',isRef()&&'ref','part'].filter(Boolean);
   if(!roles.includes(ui.tab))ui.tab=roles[0];
-  const names={org:'Organise',ref:'Referee',part:'Take part'};
-  const tabsEl=roles.length>1?`<div class="tabs" role="tablist">${roles.map(r=>`<button role="tab" aria-selected="${ui.tab===r}" class="${ui.tab===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}</button>`).join('')}</div>`:'';
-  const tools=[OT()?`<button class="pill" data-act="go" data-s="settings">${ICO.gear}Settings</button>`:'',(sess.p||sess.r)?`<button class="pill" data-act="signoutall">${ICO.out}Sign out</button>`:''].join('');
-  const tabs=tabsEl||tools?`<div class="toolbar">${tabsEl}<div class="pills">${tools}</div></div>`:'';
   const cd=countdown(e.date),cta=roles.length===1&&!S.me;
   const dateTxt=e.date?new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Not set';
-  const count=e.status==='done'?`<div class="count"><span class="ck">Gift day</span><span class="cbig">All wrapped up</span></div>`:!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today</span></div>`
-    :`<div class="count"><span class="ck">Gift day in</span><div class="cd"><div><b>${cd.days}</b><span>${cd.days===1?'day':'days'}</span></div><div><b>${String(cd.hours).padStart(2,'0')}</b><span>hours</span></div><div><b>${String(cd.mins).padStart(2,'0')}</b><span>mins</span></div></div></div>`;
-  const left=`<div class="evhead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
-    ${cta?partStatus():''}
-    <div class="tiles"><div class="tile"><b>${esc(dateTxt)}</b><span>exchange date</span></div><div class="tile"><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div></div>
-    ${count}
-    ${cta?'':ui.tab==='org'?orgStatus():ui.tab==='ref'?refStatus():partStatus()}`;
-  if(cta)return tabs+inviteView(e,cd,dateTxt);
-  if(roles.length===1)return memberView(e,cd,dateTxt);
-  const right=ui.tab==='org'?orgTeam():ui.tab==='ref'?refTeam():partTeam();
-  return `${tabs}<div class="evgrid"><section>${left}</section><section class="panel team">${right}</section></div>`;
+  if(cta)return inviteView(e,cd,dateTxt);
+  return memberView(e,roles);
 }
-/* member home: the stockings take centre stage, details sit to the side */
-function memberView(e,cd,dateTxt){
-  const m=S.me,rel=isOut(e.status),done=e.status==='done',ppl=S.people;
-  // the hero: one clear message and at most one main action
-  let hero;
-  if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn sbtn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button>`}`;
-  else if(rel&&m.waiting)hero=`<p class="smsg">Your match is on its way, ${esc(m.name)}.</p>`;
-  else if(rel)hero=`<p class="smsg">${done?`You can still look back at who you had, ${esc(m.name)}.`:`Your match is ready, ${esc(m.name)}.`}</p><button class="btn sbtn" data-act="reveal">Reveal my match</button>`;
-  else hero=`<p class="smsg">You're in, ${esc(m.name)}. When the matches are out, your person's stocking lights up</p>`;
-  const grid=ppl.length?sockGrid(ppl,nm=>{
-    if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===m.name)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
-    if(nm===m.name)return {can:true,you:true};
-    return {};
-  },72):'';
-  const left=done?'All done':!cd?'Not set':cd.past?"It's today":`${cd.days} ${cd.days===1?'day':'days'}`;
-  return `<div class="mwrap">
-    <section class="stage">
-      <div class="evhead shead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
-      <div class="mfacts">
-        <div>${ICO.cal}<span><b>${esc(dateTxt)}</b><i>exchange date</i></span></div>
-        <div>${ICO.tag}<span><b>${e.budget?esc(e.budget):'Any'}</b><i>budget</i></span></div>
-        <div>${ICO.clock}<span><b>${left}</b><i>${done?'gift day':'to go'}</i></span></div>
-      </div>
-      <div class="mhero">${hero}</div>
-      ${grid}
-    </section>
-    <div class="btnrow mact"><button class="btn alt" data-act="go" data-s="wish">${ICO.pen}My wishlist</button><button class="btn alt" data-act="signoutall">${ICO.out}Sign out</button></div>
+/* one page for every role: the stockings hang across a deep green top, the view's message and controls sit below */
+const chip=(ico,t)=>`<span class="chip">${ico}<span>${t}</span></span>`;
+const ava=(n,s=44,cls='')=>`<span class="ava ${cls}" style="width:${s}px;height:${s}px">${stocking(n,Math.round(s*.6))}</span>`;
+const flake=c=>`<svg class="flk ${c}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>`;
+function refPairs(){
+  const R=S.ref;if(!R||!ui.pairs)return '';const st=R.event.status;if(!(st==='drawn'||isOut(st)))return '';
+  return `<div class="pairs"><div class="thead"><h2>Who gives to whom</h2><span>Only you see this</span></div>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${ava(g,40)}<span class="arrow">→</span>${ava(r,40,'pink')}<span class="pt"><b>${esc(g)} → ${esc(r)}</b>${st==='released'?`<span>${R.people.find(p=>p.name===g)?.revealed?'Opened':'Not opened yet'}</span>`:''}</span></button>`).join('')}</div>`;
+}
+function memberView(e,roles){
+  const m=S.me,rel=isOut(e.status),done=e.status==='done',v=ui.tab,multi=roles.length>1;
+  const names={org:'Organiser view',ref:'Referee view',part:'Participant view'};
+  let ppl=S.people,opt,hint='';
+  if(v==='org'&&S.org){const P=S.org.people.filter(p=>p.status==='joined'),st=S.org.event.status;ppl=P.map(p=>p.name);opt=nm=>({can:true,sub:st==='released'?(P.find(x=>x.name===nm)?.revealed?'✓ opened':'not yet'):''});hint='Tap any stocking to open their wishlist'}
+  else if(v==='ref'&&S.ref){ppl=S.ref.people.map(p=>p.name);opt=()=>({can:true});hint='Tap any stocking to open their wishlist'}
+  else opt=nm=>{if(!m)return {};if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===m.name)return {can:true,cls:'dim'};return {cls:'dim'}}if(nm===m.name)return {can:true};return {}};
+  let hero='',bottom='';
+  if(v==='org')hero=orgStatus();
+  else if(v==='ref')hero=refStatus()+refPairs();
+  else if(!m)hero=partStatus();
+  else{
+    if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><div class="mrow"><span class="msock">${stocking(ui.mine,52)}</span><span class="mtx"><span>${esc(m.name)}, ${done?'you gave to':"you're giving a gift to"}</span><b class="${ui.mine.length>18?'xl':ui.mine.length>11?'lg':''}">${esc(ui.mine)}</b></span></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn wbtn" data-act="open" data-n="${esc(ui.mine)}">Open their wishlist</button>`}</div>`;
+    else if(rel&&m.waiting)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>Your match is on its way</b><span>The referee will re-send it to your new passphrase soon</span></span></div>`;
+    else if(rel)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>${done?'Look back at your match':'Your match is ready'}</b><span>Only you can see who it is, ${esc(m.name)}</span></span><button class="btn sbtn" data-act="reveal">Reveal my match</button></div>`;
+    else hero=`<div class="mcard">${ava(m.name,52,'mint')}<span class="mtx"><b>You're in, ${esc(m.name)}</b><span>When the matches are out, your person's stocking lights up</span></span></div>`;
+    bottom=`<button class="lnk" data-act="go" data-s="wish">${ICO.pen}My wishlist</button>`;
+  }
+  if(multi?(sess.p||sess.r):m)bottom+=`<button class="lnk" data-act="signoutall">${ICO.out}Sign out</button>`;
+  if(bottom)bottom=`<div class="mlinks">${bottom}</div>`;
+  const vrow=multi?`<div class="vrow"><div class="viewdd"><button class="ddbtn" data-act="viewmenu" aria-haspopup="menu" aria-expanded="${!!ui.viewOpen}">${names[v]}${ICO.down}</button>${ui.viewOpen?`<div class="ddmenu" role="menu">${roles.map(r=>`<button role="menuitemradio" aria-checked="${v===r}" class="${v===r?'on':''}" data-act="tab" data-t="${r}">${names[r]}${v===r?ICO.check:''}</button>`).join('')}</div>`:''}</div><div class="vq">${OT()?`<button class="qbtn" data-act="go" data-s="settings">${ICO.gear}Event settings</button>`:''}</div></div>`:'';
+  const cd=countdown(e.date),left=done?'All wrapped up':!cd?'':cd.past?"It's today":`${cd.days} ${cd.days===1?'day':'days'} to go`;
+  const facts=`<div class="ofacts">${chip(ICO.cal,e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})):'Date TBC')}${chip(ICO.tag,e.budget?esc(e.budget):'Any budget')}${left?chip(ICO.clock,left):''}</div>`;
+  return `<div class="stage mpage">
+    <div class="mtop">${flake('f1')+flake('f2')+flake('f3')}<div class="mscene">${ppl.length?sockGrid(ppl,opt,56):'<p class="mnone">No stockings yet</p>'}${hint&&ppl.length?`<p class="mhint">${hint}</p>`:''}</div>
+      <div class="mtitle"><p class="evst">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${facts}</div></div>
+    <div class="msheet">${vrow}<div class="mhero">${hero}</div>${bottom}</div>
   </div>`;
 }
 const statusWord=s=>({open:'Sign-ups open',locked:'Sign-ups closed',drawn:'Draw done',released:'Matches are out',done:'All wrapped up'}[s]||'');
@@ -894,25 +1190,24 @@ function partStatus(){
   const mine=saved[EID]?.me;
   if(!mine&&(sess.k||OT())&&e.status!=='open')return `<div class="status"><div class="st">You're not taking part</div></div>`;
   const art=`<div class="ctaart">${stocking(mine||'you',46)}${stocking('a'+(mine||'x'),40)}${stocking('b'+(mine||'y'),46)}</div>`;
-  if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div>`;
-  if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
-  if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><button class="btn" data-act="go" data-s="signin">Sign in</button></div>`;
-  return `<div class="status cta">${art}<div class="st">’Tis the season to be giving!</div><div class="sh">Add your wishlist in under a minute.</div>${refNote}<button class="btn" data-act="go" data-s="join1">Join the exchange</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div>`;
+  if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div></div>`;
+  if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
+  if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
+  return `<div class="status cta">${art}<div class="st">’Tis the season to be giving!</div><div class="sh">Add your wishlist in under a minute.</div>${refNote}<div class="ctas"><button class="btn" data-act="go" data-s="join1">Join the exchange</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div></div>`;
 }
 
 /* invitation page: what you see from the join link before you're in */
 function inviteView(e,cd,dateTxt){
-  const n=S.people.length;
-  return `<div class="invite"><div class="itop">
+  const n=S.people.length,left=e.status==='done'?'All wrapped up':!cd?'':cd.past?"It's today":`${cd.days} ${cd.days===1?'day':'days'} to go`;
+  return `<div class="invite inv2"><div class="itop">
     <div class="ipic">${giftsSVG(300)}</div>
     <p class="eyebrow">You're invited to</p>
     <h1 class="title">${esc(e.name)}</h1>
-    ${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}
-    <div class="ifacts"><div><b>${e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):'TBC'}</b><span>${e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'long'})):'exchange date'}</span></div><div><b>${e.budget?esc(e.budget):'Any'}</b><span>budget</span></div><div><b>${n}</b><span>${n===1?'person':'people'} in</span></div></div>
-    </div>${partStatus()}
+    ${e.note?`<p class="quote">${esc(e.note)}</p>`:''}
+    <div class="ofacts">${chip(ICO.cal,e.date?esc(new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})):'Date TBC')}${chip(ICO.tag,e.budget?esc(e.budget):'Any budget')}${chip(ICO.users,`${n} ${n===1?'person':'people'} in`)}</div>
+    </div><div class="iwave">${partStatus()}</div>
   </div>`;
 }
-
 /* wishlist note */
 function noteView(){
   const who=ui.noteFor,isMe=S.me&&who===S.me.name,isTarget=who===ui.mine;
@@ -984,7 +1279,7 @@ function settingsView(){
   const e=o.event,pre=e.status==='open'||e.status==='locked',ppl=o.people.filter(p=>p.status==='joined'),t=ui.setTab||'people';
   const tab=(k,l)=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'on':''}" data-act="settab" data-t="${k}">${l}</button>`;
   const row=(k,v,act='')=>`<div class="srow"><span>${k}</span><b>${v}</b>${act}</div>`;
-  let h=`<div class="set"><div class="sethead"><p class="eyebrow">${esc(e.name)}</p><h1 class="title s">Settings</h1></div>
+  let h=`<div class="set"><div class="sethead"><p class="eyebrow">${esc(e.name)}</p><h1 class="title s">Event settings</h1></div>
     <div class="tabs settabs" role="tablist">${tab('people',`People <span class="tc">${ppl.length}</span>`)}${tab('exchange','Exchange')}${tab('access','Access')}</div>`;
   if(t==='people'){
     const rc=ui.resetCard;
@@ -1000,7 +1295,7 @@ function settingsView(){
   if(t==='exchange'){
     h+=`<div class="panel"><h3>Invite people</h3><div class="copyrow" style="margin-top:12px"><input readonly value="${esc(joinLink())}" aria-label="Join link"><button class="btn sm" data-act="copyjoin">Copy</button></div></div>`;
     h+=`<div class="panel"><div class="phead"><h3>Details</h3>${!ui.editDetails?'<button class="pill" data-act="editdetails">Edit</button>':''}</div>${ui.editDetails?`<div style="display:grid;gap:12px;margin-top:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
-      :`<div class="slist">${row('Name',esc(e.name))}${row('Date',e.date?esc(fmtDate(e.date)):'Not set')}${row('Budget',e.budget?esc(e.budget):'Any')}${e.note?row('Message',`“${esc(e.note)}”`):''}</div>`}</div>`;
+      :`<div class="slist">${row('Name',esc(e.name))}${row('Date',e.date?esc(fmtDate(e.date)):'Not set')}${row('Budget',e.budget?esc(e.budget):'Any')}${e.note?row('Message',esc(e.note)):''}</div>`}</div>`;
     h+=`<div class="panel"><h3>Referee</h3><div class="slist">${row('Status',e.refMode==='self'?(e.refClaimed?'You':'You (not set up yet)'):(e.refClaimed?'Accepted':'Waiting to accept'))}</div>${pre?`<div class="btnrow" style="margin-top:12px">${!e.refClaimed&&e.refMode==='invite'&&saved[EID]?.code?'<button class="btn sm alt" data-act="copyinvite">Copy invite</button>':''}<button class="btn sm alt" data-act="newcode">${e.refClaimed?'Replace referee':'New invite'}</button>${e.refMode==='invite'?'<button class="btn sm alt" data-act="selfref">Referee it myself</button>':''}</div>`:''}</div>`;
   }
   if(t==='access'){
@@ -1113,11 +1408,14 @@ const acts={
   go({s}){if(s==='wish')ui.wl=parseWish(S.me?.wish);if(s==='signin'&&!ui.signName&&saved[EID]?.me)ui.signName=saved[EID].me;ui.screen=s;ui.confirm=null},
   forgetme(){if(saved[EID]){delete saved[EID].me;keepSaved()}ui.signName=''},
   async signoutall(){delete sess.p;delete sess.r;delete sess.k;keepSess();if(saved[EID]){delete saved[EID].ref;keepSaved()}S.me=null;S.ref=null;ui.mine=null;ui.pairs=null;ui.screen=null;toast('Signed out');await load()},
-  tab({t}){ui.tab=t;ui.confirm=null},
+  tab({t}){ui.tab=t;ui.confirm=null;ui.viewOpen=false},
+  viewmenu(){ui.viewOpen=!ui.viewOpen},
   sound(){SFX.toggle()},
   lights(){const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
     try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
-  help(){ui.help=!ui.help},
+  help(){ui.help=!ui.help;ui.fab=false},
+  fab(){ui.fab=!ui.fab},
+  noop(){},
   helpclose(){ui.help=false},
   open({n}){ui.noteFor=n;ui.screen='note'},
   homeall(){ui.homeAll=!ui.homeAll},
@@ -1234,10 +1532,11 @@ const acts={
 
 let lastScreen=null;
 app.addEventListener('click',async ev=>{
+  if(ui.viewOpen&&!ev.target.closest('.viewdd')){ui.viewOpen=false;if(!ev.target.closest('[data-act]')){render();return}}
   const b=ev.target.closest('[data-act],[data-stop]');if(!b||!b.dataset.act)return;const fn=acts[b.dataset.act];if(!fn)return;
   ev.preventDefault();const label=b.innerHTML;const slow=['join','claim','refstart','signin','refsignin','orgsignin','orgpassuse','repassuse','draw','redraw','namenext','create','reveal','release','lock','savedetails','wishsave'].includes(b.dataset.act);
   b.disabled=true;if(slow)b.textContent='One moment…';
-  try{const act=b.dataset.act,before=S.ev?.status;if(act==='lights')SFX.play('click');
+  try{const act=b.dataset.act,before=S.ev?.status;if(act==='lights')SFX.play('click');else if(act==='fab')SFX.play(ui.fab?'unsparkle':'sparkle');else if(act!=='sound'&&act!=='noop')SFX.play('tap');
   let ok=true;try{await fn({...b.dataset})}catch(err){ok=false;toast(err?.message||String(err),true)}
   if(ok){const after=(S.org||S.ref)?.event?.status||S.ev?.status,snd={reveal:'jingle',open:'rustle',join:'chime',claim:'chime',refstart:'chime',orgpassuse:'chime',repassuse:'chime',create:'chime',wishsave:'chime',
     draw:'shuffle',redraw:'shuffle',copyjoin:'pop',copyinvite:'pop',copyorg:'pop',copysaved:'pop',copyreset:'pop',help:'pop',tab:'pop',signin:'chime',refsignin:'chime',orgsignin:'chime'}[act];
@@ -1245,7 +1544,7 @@ app.addEventListener('click',async ev=>{
   finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render()}
 });
 app.addEventListener('toggle',ev=>{const h=ev.target.dataset?.h;if(h)ui.hopen[h]=ev.target.open},true);
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.help){ui.help=false;render();app.querySelector('.helpbtn')?.focus()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(ui.homeAll||ui.fab)&&!ui.help){ui.homeAll=false;ui.fab=false;render();return}if(ev.key==='Escape'&&ui.help){ui.help=false;render();app.querySelector('.fabbtn')?.focus()}});
 app.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const val=ev.target.value;
   if(f.startsWith('c.'))ui.c[f.slice(2)]=val;
   else if(f.startsWith('wl.top'))ui.wl.top[+f.slice(6)]=val;
@@ -1256,6 +1555,7 @@ app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='IN
 function render(){
   const a=document.activeElement,fid=a&&app.contains(a)?(a.id||a.dataset.f):null;
   app.innerHTML=view()+helpUI();
+  {const f=app.querySelector('.fab'),b=app.querySelector('.bar .barR');if(f&&b){b.appendChild(f);f.classList.add('inbar')}}
   const key=(ui.screen||'main')+(ui.savedCard?'saved':'')+(ui.noteFor||'');if(key!==lastScreen){lastScreen=key;window.scrollTo(0,0)}
   if(fid)(document.getElementById(fid)||app.querySelector(`[data-f="${fid}"]`))?.focus({preventScroll:true});
 }
@@ -1268,7 +1568,7 @@ function render(){
   const tick=t=>{if(!on)return;const dt=Math.min(3,(t-(last||t))/16.7);last=t;x.clearRect(0,0,W,H);
     for(const f of F){f.y+=f.v*dt*(0.6+f.r/3);f.s+=0.012*dt;f.x+=Math.sin(f.s)*f.w*.35*dt;
       if(f.y>H+6){Object.assign(f,flake(false))}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
-      x.beginPath();x.arc(f.x+.3,f.y+.6,f.r*1.08,0,6.283);x.fillStyle=`rgba(170,110,60,${f.o*.38})`;x.fill();
+      x.beginPath();x.arc(f.x+.3,f.y+.6,f.r*1.08,0,6.283);x.fillStyle=`rgba(170,110,60,${f.o*.5})`;x.fill();
       x.beginPath();x.arc(f.x,f.y-.4,f.r*.92,0,6.283);x.fillStyle=`rgba(255,255,255,${f.o})`;x.fill()}
     requestAnimationFrame(tick)};
   addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{on=document.visibilityState==='visible';if(on){last=0;requestAnimationFrame(tick)}});
