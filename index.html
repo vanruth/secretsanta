@@ -131,7 +131,7 @@ textarea{resize:vertical;min-height:90px}
 .sock .st2{font-size:11px;color:var(--mute);min-height:16px}
 .sock.dim svg{opacity:.45;filter:grayscale(.5)}.sock.dim .nm{color:var(--mute)}
 .sock.target svg{filter:drop-shadow(0 0 9px rgba(244,182,63,.95))}
-.sock.target{animation:bob 2.4s ease-in-out infinite;background:var(--goldT)}
+.sock.target{background:var(--goldT)}
 .sock .badge{position:absolute;top:-2px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:11px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap;z-index:1}
 .sock .you{position:absolute;top:-2px;left:50%;transform:translateX(-50%);background:var(--blueT);color:var(--pine);font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -195,7 +195,7 @@ textarea{resize:vertical;min-height:90px}
 .status.cta::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .status.cta .st{color:#fff;font-size:clamp(22px,2.6vw,28px);position:relative;max-width:calc(100% - 150px)}
 .status.cta .sh{color:rgba(255,255,255,.92);font-size:16px;position:relative;margin-top:-6px}
-.status.cta .btn{background:#fff;color:var(--berry);min-height:64px;font-size:15px;position:relative;box-shadow:0 6px 0 var(--berryD);animation:nudge 2.8s ease-in-out infinite}
+.status.cta .btn{background:#fff;color:var(--berry);min-height:64px;font-size:15px;position:relative;box-shadow:0 6px 0 var(--berryD)}
 .status.cta .btn:hover{background:var(--pinkT)}
 .status.cta .lnk{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .ctaart{position:absolute;right:18px;top:14px;display:flex;align-items:flex-start;gap:2px}
@@ -353,6 +353,31 @@ html[data-theme=dark] .ev,html[data-theme=dark] .panel,html[data-theme=dark] .st
 html[data-theme=dark] .status.cta{box-shadow:none}
 html[data-theme=dark] .mwrap .mfacts,html[data-theme=dark] .ifacts{background:#21443a}
 html[data-theme=dark] .chev:hover{background:#21443a}
+
+/* ================= unslop polish pass (unslop by @heydamir, CC BY 4.0) =================
+   Direction: warm, hushed, a little mischievous. A living room on a December evening.
+   The stockings and the gift-and-window illustration are the bright moments; the chrome stays quiet. */
+/* type: sentence case everywhere, no wide tracking */
+.eyebrow{text-transform:none;letter-spacing:.01em;font-size:13px;font-weight:500;color:var(--mute)}
+.btn{text-transform:none;letter-spacing:0;font-size:14px}
+.btn.sm{font-size:13px}
+.count .ck{text-transform:none;letter-spacing:0;font-size:14px;opacity:.85}
+.evtop .role{text-transform:none;letter-spacing:0;font-size:13px;color:var(--mute);font-weight:400}
+.cd b,.tile b,.ifacts b,.mfacts b,.count-pill{font-variant-numeric:tabular-nums}
+/* no italic for quotes and notes: quiet colour does the work */
+.quote,.mside .quote{font-style:normal;color:var(--mute)}
+.note .f p{font-style:normal!important}
+/* colour: red is for the primary action and the Join card only */
+.num b{color:var(--mute)}
+.mfacts svg,.ifacts svg,.tile svg,.meta svg,.evfoot svg,.pill svg,.btn svg{color:var(--mute)}
+.ev .meta,.ev .state{color:var(--mute)}
+html[data-theme=dark] .eyebrow,html[data-theme=dark] .evtop .role,html[data-theme=dark] .num b{color:var(--mute)}
+/* depth: small neutral shadows, never coloured */
+.status.cta{box-shadow:0 1px 2px rgba(43,33,28,.06),0 8px 24px rgba(43,33,28,.08)}
+.stage,.invite{box-shadow:0 1px 2px rgba(43,33,28,.05),0 8px 24px rgba(43,33,28,.06)}
+.status.cta .btn{box-shadow:none}
+/* fairy lights glow softly but stay still */
+.lights .bulb{filter:drop-shadow(0 0 3px rgba(255,170,70,.7))}
 /* the floating info button steps aside while you scroll */
 .helpbtn{transition:opacity .25s,transform .25s}
 body.scrolling .helpbtn{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -406,7 +431,7 @@ html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:back
 .soundbtn svg{display:block;transition:transform .2s}.soundbtn:hover svg{transform:rotate(6deg)}
 .soundbtn:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
 /* warm lighting: soft candle-glow pools behind everything, and twinkling fairy lights */
-.lights{overflow:visible}.lights .bulb{filter:drop-shadow(0 0 3px rgba(255,170,70,.9)) drop-shadow(0 0 8px rgba(255,150,60,.45));animation:twinkle 2.4s ease-in-out infinite}
+.lights{overflow:visible}.lights .bulb{filter:drop-shadow(0 0 3px rgba(255,170,70,.9)) drop-shadow(0 0 8px rgba(255,150,60,.45))}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){.lights .bulb{animation:none}#snow{display:none}}
@@ -450,6 +475,18 @@ html,body,.panel,.status,.tile,.ev,.stage,.invite,.card,.btn.alt{transition:back
 @media(max-width:600px){.invite{border-radius:28px}.itop{padding:30px 18px 28px}.invite .ipic{width:168px;margin-bottom:14px}.ifacts{margin-top:18px}.invite .status.cta{padding:34px 22px 28px}}
 @media(max-width:600px){.ctaart svg:nth-child(3){display:none}.status.cta .st{max-width:calc(100% - 92px)}}
 
+
+/* role tabs line up with the pills beside them and the cards below */
+.toolbar{align-items:center}
+.toolbar .tabs{padding:4px}
+.toolbar .tabs button{min-height:36px}
+.toolbar .pill{min-height:44px}
+@media(max-width:600px){.toolbar .tabs{display:flex;width:100%}.toolbar .tabs button{flex:1 1 0;min-width:0;padding:0 8px}}
+/* text never spills out of a button, pill or tab */
+.btn{white-space:normal;line-height:1.25;text-wrap:balance;text-align:center;padding-top:10px;padding-bottom:10px}
+.pill,.tabs button{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* sign-in: a little wider than phone on bigger screens */
+@media(min-width:601px){.sheet.wide{max-width:600px}.sheet.wide .help{max-width:420px}}
 </style>
 </head>
 <body>
@@ -628,14 +665,14 @@ const ICON={user:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none"
   eye:c=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`};
 
 /* ---------- layout pieces ---------- */
-const ICO={pen:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,gear:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,out:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f5a3f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
-  tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9353a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
+const ICO={pen:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,gear:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,out:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,clock:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,cal:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
+  tag:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`};
 const logo=`<a class="logo" href="${ORIGIN}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.6,8.6 21.5,9 16.2,13.4 17.9,20.2 12,16.5 6.1,20.2 7.8,13.4 2.5,9 9.4,8.6" fill="#f0b94a"/></svg>Secret Santa</a>`;
 // Phones get a shorter back label so the bar stays on one line.
 const SHORT={'All exchanges':'Exchanges','Back to exchange':'Back','Back to stockings':'Back'};
 function topbar(backAct,backLabel){const sh=SHORT[backLabel];return `<div class="bar">${logo}<div class="barR">${backAct?`<button class="back" data-act="${backAct}" aria-label="${backLabel}">←${sh?`<span class="lg"> ${backLabel}</span><span class="sm"> ${sh}</span>`:`<span> ${backLabel}</span>`}</button>`:''}<div class="toggles">${soundUI()}${switchUI()}</div></div></div>`}
 const dots=(n,of)=>`<div class="dots" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
-function sheet({pic,title,help,body='',acts=''}){return `<div class="sheet"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
+function sheet({pic,title,help,body='',acts='',cls=''}){return `<div class="sheet ${cls}"><div class="pic">${pic}</div><div class="head"><h1 class="title">${title}</h1>${help?`<p class="help">${help}</p>`:''}</div><div class="body">${body}</div><div class="acts">${acts}</div></div>`}
 
 /* ---------- views ---------- */
 function view(){
@@ -670,17 +707,17 @@ function homeView(){
     return `<a class="ev" href="${ORIGIN}?e=${id}">${miniGifts(64)}<div class="evbody"><div class="evtop"><span class="nm">${esc(e?.name||x.name)}</span>${role?`<span class="role">${role}</span>`:''}</div>
       <div class="state"><i class="dot ${st||''}"></i>${state}${ppl.length?`<span class="ppl">${ppl.slice(0,4).map(p=>stocking(p,18)).join('')}<span>${ppl.length}</span></span>`:''}</div>
       ${e?.date||e?.budget?`<div class="evfoot">${e?.date?`<span class="meta">${ICO.cal}${fmtDate(e.date)}</span>`:''}${e?.budget?`<span class="meta">${ICO.tag}${esc(e.budget)}</span>`:''}</div>`:''}</div></a>`})
-  ;return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Your secret santa</h1><p class="help">Everyone hangs a stocking. Only one opens for you: the person you're buying for.</p><button class="btn" data-act="start">Start an exchange</button></div>
+  ;return `<div class="homegrid"><div class="hero">${giftsSVG(340)}<h1 class="title" style="margin-top:10px">Secret Santa</h1><p class="help">Share the magic of Christmas. One name, one thoughtful gift, and one lovely surprise.</p><button class="btn" data-act="start">Start an exchange</button></div>
     <div>${(()=>{const all=cards.filter(Boolean),many=all.length>2,open=ui.homeAll||!many;
       return `<div class="listhead"><h2 class="title s">Your exchanges</h2>${many?`<button class="chev ${open?'up':''}" data-act="homeall" aria-expanded="${open}" aria-label="${open?'Show fewer':'Show all'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</div>
       ${all.length?`<div class="evlist">${(open?all:all.slice(0,2)).join('')}</div>${many&&!open?`<button class="more" data-act="homeall">Show ${all.length-2} more</button>`:''}`:`<div class="empty">${miniGifts(72)}<p style="margin:12px 0 0">Exchanges you start or join on this device show up here.</p></div>`}`})()}</div></div>`;
 }
-function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later.',
+function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later',
   body:`<label class="field"><span class="label">Exchange name</span><input id="c-n" data-f="c.n" maxlength="80" value="${esc(c.n)}" placeholder="Team Christmas"></label>
   <div class="two"><label class="field"><span class="label">Exchange date</span><input id="c-d" data-f="c.d" type="date" value="${esc(c.d)}"></label><label class="field"><span class="label">Budget</span><input id="c-b" data-f="c.b" maxlength="30" value="${esc(c.b)}" placeholder="S$30"></label></div>
   <label class="field"><span class="label">Message to everyone (optional)</span><input id="c-m" data-f="c.m" maxlength="200" value="${esc(c.m)}" placeholder="Wrap it and bring it to the party"></label>`,
   acts:dots(0,2)+`<button class="btn" data-act="cnext">Next</button>`})}
-function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#1f5a3f'),title:'Who checks the draw?',help:'The referee runs the draw and is the only one who sees every match.',
+function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#1f5a3f'),title:'Who checks the draw?',help:'The referee runs the draw and is the only one who sees every match',
   body:`<button class="opt ${c.ref==='invite'?'on':''}" data-act="cref" data-v="invite">${ICON.user('#c9353a')}<span><b>Someone else</b><span>You'll get a private invite to send them</span></span></button>
   <button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#1f5a3f')}<span><b>Me</b><span>You'll run the draw and see every match</span></span></button>`,
   acts:dots(1,2)+`<button class="btn" data-act="create">Create exchange</button>`})}
@@ -739,7 +776,7 @@ function helpUI(){
       <li><span><b>Create.</b> The organiser starts an exchange, picks a passphrase and shares the join link.</span></li>
       <li><span><b>Join.</b> Everyone adds their name and wishlist, and saves their passphrase.</span></li>
       <li><span><b>Draw.</b> The organiser locks sign-ups, then the referee runs the draw and releases the matches.</span></li>
-      <li><span><b>Reveal.</b> Tap <i>Reveal my match</i>. Only your person's stocking opens, with their wishlist inside.</span></li>
+      <li><span><b>Reveal.</b> Tap <b>Reveal my match</b>. Only your person's stocking opens, with their wishlist inside.</span></li>
       <li><span><b>Wrap up.</b> After gift day the organiser marks it done. The exchange stays here so you can look back.</span></li>
     </ol>
     ${sec(part||!EID,'Taking part',[
@@ -747,7 +784,7 @@ function helpUI(){
       "Save your passphrase somewhere safe. It's how you sign in on another device: tap <b>I've already joined</b> and paste it.",
       'This device remembers you, so next time just tap <b>Sign in as …</b>.',
       'You can <b>Edit my wishlist</b> any time, and <b>Leave</b> while sign-ups are open.',
-      "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret!",
+      "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret",
       'Once it says <b>All wrapped up</b>, you can still see who you had and their wishlist.'])}
     ${sec(org,'Organising',[
       'Use <b>Copy join link</b> to invite people. You can see who has joined and read every wishlist, but never who has who.',
@@ -784,7 +821,7 @@ function eventView(){
   const tabs=tabsEl||tools?`<div class="toolbar">${tabsEl}<div class="pills">${tools}</div></div>`:'';
   const cd=countdown(e.date),cta=roles.length===1&&!S.me;
   const dateTxt=e.date?new Date(e.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Not set';
-  const count=e.status==='done'?`<div class="count"><span class="ck">Gift day</span><span class="cbig">All wrapped up</span></div>`:!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today!</span></div>`
+  const count=e.status==='done'?`<div class="count"><span class="ck">Gift day</span><span class="cbig">All wrapped up</span></div>`:!cd?'':cd.past?`<div class="count"><span class="ck">Gift day</span><span class="cbig">It's today</span></div>`
     :`<div class="count"><span class="ck">Gift day in</span><div class="cd"><div><b>${cd.days}</b><span>${cd.days===1?'day':'days'}</span></div><div><b>${String(cd.hours).padStart(2,'0')}</b><span>hours</span></div><div><b>${String(cd.mins).padStart(2,'0')}</b><span>mins</span></div></div></div>`;
   const left=`<div class="evhead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
     ${cta?partStatus():''}
@@ -801,16 +838,16 @@ function memberView(e,cd,dateTxt){
   const m=S.me,rel=isOut(e.status),done=e.status==='done',ppl=S.people;
   // the hero: one clear message and at most one main action
   let hero;
-  if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}!</p>`:`<button class="btn sbtn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button>`}`;
+  if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><span>${done?'You gave to':"You're buying for"}</span><b>${esc(ui.mine)}</b></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn sbtn" data-act="open" data-n="${esc(ui.mine)}">Open ${esc(ui.mine)}'s wishlist</button>`}`;
   else if(rel&&m.waiting)hero=`<p class="smsg">Your match is on its way, ${esc(m.name)}.</p>`;
   else if(rel)hero=`<p class="smsg">${done?`You can still look back at who you had, ${esc(m.name)}.`:`Your match is ready, ${esc(m.name)}.`}</p><button class="btn sbtn" data-act="reveal">Reveal my match</button>`;
-  else hero=`<p class="smsg">You're in, ${esc(m.name)}! When the matches are out, your person's stocking will light up.</p>`;
+  else hero=`<p class="smsg">You're in, ${esc(m.name)}. When the matches are out, your person's stocking lights up</p>`;
   const grid=ppl.length?sockGrid(ppl,nm=>{
     if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===m.name)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
     if(nm===m.name)return {can:true,you:true};
     return {};
   },72):'';
-  const left=done?'All done':!cd?'Not set':cd.past?"It's today!":`${cd.days} ${cd.days===1?'day':'days'}`;
+  const left=done?'All done':!cd?'Not set':cd.past?"It's today":`${cd.days} ${cd.days===1?'day':'days'}`;
   return `<div class="mwrap">
     <section class="stage">
       <div class="evhead shead"><div class="art">${giftsSVG(150)}</div><div><p class="eyebrow">${statusWord(e.status)}</p><h1 class="title">${esc(e.name)}</h1>${e.note?`<p class="quote">“${esc(e.note)}”</p>`:''}</div></div>
@@ -841,7 +878,7 @@ function partTeam(){
     if(rel&&ui.mine){if(nm===ui.mine)return {can:true,cls:'target',badge:'★ Your person'};if(nm===me)return {can:true,you:true,cls:'dim'};return {cls:'dim'}}
     if(nm===me)return {can:true,you:true};
     return {};
-  }):'<p class="help">No stockings yet. Be the first!</p>'}`;
+  }):'<p class="help">No stockings yet</p>'}`;
 }
 function partStatus(){
   const e=S.ev,m=S.me;
@@ -885,8 +922,8 @@ function noteView(){
   else if(ui.tab==='ref'&&S.ref)raw=S.ref.people.find(p=>p.name===who)?.wish;
   const w=parseWish(raw),eyebrow=isMe?'Your wishlist':isTarget?"You're shopping for":'Wishlist';
   const f=(t,x,it)=>x?`<div class="f"><h4>${t}</h4><p${it?' style="font-style:italic"':''}>${esc(x)}</p></div>`:'';
-  const tops=w.top.filter(x=>x.trim()),rest=f('Sizes',w.sizes)+f('Favourite colour',w.colour)+f('Loves',w.loves)+f('Please no',w.no)+f('Notes',w.notes,true);
-  const body=wishEmpty(w)?`<p class="none">${isMe?'Your note is empty. Add a few ideas so your Santa knows what to get.':'No wishlist yet. Check back later, or surprise them!'}</p>`
+  const tops=w.top.filter(x=>x.trim()),rest=f('Sizes',w.sizes)+f('Favourite colour',w.colour)+f('Loves',w.loves)+f('Please no',w.no)+f('Notes',w.notes);
+  const body=wishEmpty(w)?`<p class="none">${isMe?'Your note is empty. Add a few ideas so your Santa knows what to get.':'No wishlist yet. Check back later, or surprise them'}</p>`
     :`${tops.length?`<div class="top"><h4>Top ${tops.length===1?'wish':tops.length+' wishes'}</h4><ol>${tops.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`:''}${tops.length&&rest?'<div class="rule"></div>':''}${rest}`;
   return `<div class="notewrap"><div class="notehead"><p class="eyebrow">${eyebrow}</p><h1 class="title">${esc(who)}</h1></div><div class="note"><div class="corner">${stocking(who,46)}</div>${body}</div>
     <div style="display:grid;gap:4px;justify-items:center;margin-top:22px">${isMe?`<button class="btn" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk" data-act="main">← Back to stockings</button>`:`<button class="btn alt" data-act="main">← Back to stockings</button>`}</div></div>`;
@@ -900,7 +937,7 @@ function wishSheet(joining){
 }
 
 /* join and sign-in steps */
-function join1(){return sheet({pic:tagSVG('HELLO','#c9353a'),title:'Who are you?',help:'Your name goes on your stocking.',
+function join1(){return sheet({pic:tagSVG('HELLO','#c9353a'),title:'Who are you?',help:'Your name goes on your stocking',
   body:`<label class="field"><span class="label">Your name</span><input id="j-n" data-f="name" maxlength="40" autocomplete="name" value="${esc(ui.name)}" placeholder="Your name"></label>`,
   acts:dots(0,4)+`<button class="btn" data-act="namenext">Next</button>`})}
 function join3(){if(sess.k&&!ui.forceNew)return sheet({pic:keySVG,title:'Same passphrase',help:"You already have a passphrase for this exchange on this device, so you'll use that one to take part too.",
@@ -914,7 +951,7 @@ function savedView(){const c=ui.savedCard,role={p:'Name',ref:'Role',org:'Role'}[
   return sheet({pic:keySVG,title:'Keep it safe',help,
   body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${role}</span><b>${who}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
   acts:(c.role==='p'&&!c.repass?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
-function signinView(){const known=saved[EID]?.me;return sheet({pic:tagSVG('HI','#1f5a3f'),title:known?`Welcome back, ${esc(known)}`:'Welcome back',help:'Your passphrase signs you in to everything you do here.',
+function signinView(){const known=saved[EID]?.me;return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:known?`Welcome back, ${esc(known)}`:'Welcome back',help:'Your passphrase signs you in to everything you do here',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>${ui.needName&&!known?`<label class="field"><span class="label">Your name · only for sign-ups before 28 Nov</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>`:''}`,
   acts:`<button class="btn" data-act="signin">Sign in</button>${known?'<button class="lnk mute" data-act="forgetme">Not '+esc(known)+'?</button>':''}`})}
 
@@ -962,7 +999,7 @@ function settingsView(){
   }
   if(t==='exchange'){
     h+=`<div class="panel"><h3>Invite people</h3><div class="copyrow" style="margin-top:12px"><input readonly value="${esc(joinLink())}" aria-label="Join link"><button class="btn sm" data-act="copyjoin">Copy</button></div></div>`;
-    h+=`<div class="panel"><div class="phead"><h3>Details</h3>${e.status==='open'&&!ui.editDetails?'<button class="pill" data-act="editdetails">Edit</button>':''}</div>${ui.editDetails&&e.status==='open'?`<div style="display:grid;gap:12px;margin-top:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
+    h+=`<div class="panel"><div class="phead"><h3>Details</h3>${!ui.editDetails?'<button class="pill" data-act="editdetails">Edit</button>':''}</div>${ui.editDetails?`<div style="display:grid;gap:12px;margin-top:12px"><label class="field"><span class="label">Exchange name</span><input id="e-n" maxlength="80" value="${esc(e.name)}"></label><div class="two"><label class="field"><span class="label">Date</span><input id="e-d" type="date" value="${esc(e.date)}"></label><label class="field"><span class="label">Budget</span><input id="e-b" maxlength="30" value="${esc(e.budget)}"></label></div><label class="field"><span class="label">Message to everyone</span><input id="e-m" maxlength="200" value="${esc(e.note)}"></label><div class="btnrow"><button class="btn" data-act="savedetails">Save details</button><button class="btn alt" data-act="editdetails" data-off="1">Cancel</button></div></div>`
       :`<div class="slist">${row('Name',esc(e.name))}${row('Date',e.date?esc(fmtDate(e.date)):'Not set')}${row('Budget',e.budget?esc(e.budget):'Any')}${e.note?row('Message',`“${esc(e.note)}”`):''}</div>`}</div>`;
     h+=`<div class="panel"><h3>Referee</h3><div class="slist">${row('Status',e.refMode==='self'?(e.refClaimed?'You':'You (not set up yet)'):(e.refClaimed?'Accepted':'Waiting to accept'))}</div>${pre?`<div class="btnrow" style="margin-top:12px">${!e.refClaimed&&e.refMode==='invite'&&saved[EID]?.code?'<button class="btn sm alt" data-act="copyinvite">Copy invite</button>':''}<button class="btn sm alt" data-act="newcode">${e.refClaimed?'Replace referee':'New invite'}</button>${e.refMode==='invite'?'<button class="btn sm alt" data-act="selfref">Referee it myself</button>':''}</div>`:''}</div>`;
   }
@@ -1003,10 +1040,10 @@ function refTeam(){
 function orgPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:'Use it to sign in on any device. If you also referee or take part, this same passphrase covers those too.',
   body:`<div class="pass" aria-live="polite">${esc(ui.orgPass)}</div><div class="links"><button class="lnk" data-act="orgpassanother">↻ Show me another</button></div>${saved[EID]?.orgPass?'<p class="note2" style="text-align:center">This replaces your old organiser passphrase and link.</p>':''}`,
   acts:`<button class="btn" data-act="orgpassuse">Use this one</button>${saved[EID]?.needOrgPass?'<button class="lnk" data-act="orgpassskip">Skip for now</button>':''}`})}
-function orgSignView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function orgSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="o-p" data-f="orgSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.orgSign||'')}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="orgsignin">Sign in</button>`})}
-function refSignView(){return sheet({pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function refSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="r-p" data-f="refSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.refSign)}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="refsignin">Sign in</button>`})}
 function repassView(){return sheet({pic:keySVG,title:'Pick your own passphrase',help:'The organiser gave you a temporary one. Choose a new one that only you know.',
@@ -1164,7 +1201,7 @@ const acts={
     await api('orgExcl',{eid:EID,ot:OT(),excl});await load()},
   async exdel({i}){await api('orgExcl',{eid:EID,ot:OT(),excl:S.org.excl.filter((_,k)=>k!==+i)});await load()},
   async lock(){await api('orgStatus',{eid:EID,ot:OT(),to:'locked'});toast('Sign-ups locked. Over to your referee.');await load()},
-  async markdone(){if(ui.confirm!=='done'){ui.confirm='done';return}ui.confirm=null;await api('orgStatus',{eid:EID,ot:OT(),to:'done'});toast('Marked as done. Merry Christmas!');await load()},
+  async markdone(){if(ui.confirm!=='done'){ui.confirm='done';return}ui.confirm=null;await api('orgStatus',{eid:EID,ot:OT(),to:'done'});toast('Marked as done. Merry Christmas');await load()},
   async undone(){await api('orgStatus',{eid:EID,ot:OT(),to:'released'});toast('Back to “matches are out”');await load()},
   async unlock(){await api('orgStatus',{eid:EID,ot:OT(),to:'open'});toast('Sign-ups reopened');await load()},
   del(){ui.confirm='del'},nope(){ui.confirm=null},
