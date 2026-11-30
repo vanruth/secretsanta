@@ -804,6 +804,67 @@ html[data-theme=dark] .xsheet .hx{background:var(--bg)}
 @media(min-width:601px){.iwave .status.cta .st{max-width:calc(100% - 170px)!important}}
 .iwave .ctaart{top:20px!important}
 .iwave .status.cta{background:radial-gradient(circle 92px at calc(100% - max(24px,calc(50vw - 260px)) - 52px) 44px,rgba(255,255,255,.13) 91px,transparent 92px),var(--berry)!important}
+
+/* ===== pass 17 ===== */
+/* red labels above titles: lighter, like the invite */
+.eyebrow{font-weight:500!important}
+.mtitle .evst{font-weight:500}
+.note h4{font-weight:500}
+/* the stocking sits above the name, so long names never run under it */
+.nsock{display:flex;justify-content:center;margin:0 0 10px}
+.nsock svg{width:40px;height:auto}
+/* release + re-draw side by side */
+.btnrow.pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;width:100%}
+.btnrow.pair .btn{min-width:0;padding-left:8px;padding-right:8px;font-size:clamp(12px,3.3vw,15px);white-space:nowrap;letter-spacing:-.01em}
+.pairnote{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center;width:100%}
+/* wishlist: two clear sections and a save bar fixed to the bottom of the screen */
+.wl .grp{padding:18px 16px 16px;gap:12px}
+.wl .ghead h3{font-family:'Krona One',sans-serif;font-size:15px;font-weight:400;color:var(--pine);margin:0;line-height:1.3}
+.wl .ghead p{margin:4px 0 2px;font-size:14px;color:var(--mute)}
+.wl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wl textarea{min-height:76px}
+.wlsheet .acts{position:sticky!important;bottom:0;margin-top:20px!important;padding:14px 0 calc(12px + env(safe-area-inset-bottom))!important;background:var(--bg)!important;box-shadow:0 -1px 0 var(--line);gap:2px!important}
+.wlsheet .acts .btn{width:100%;max-width:440px}
+.wfoot{margin:8px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.wlsheet .pic{display:none!important}.wlsheet .head{margin-top:4px}.wlsheet .body{margin-top:16px!important}}
+
+/* ===== pass 18: release dialog ===== */
+.rdwrap{align-items:center!important}
+.rdsheet{max-width:420px;border-radius:28px!important;padding:28px 24px 20px!important;margin:16px;text-align:center}
+.rdsheet .help{margin:8px auto 0}
+.rdfacts{margin:20px 0 4px;text-align:left;display:grid;gap:8px}
+.rdfacts .kv{padding:12px 16px}
+.okc{color:var(--pine)!important}
+.rdacts{display:grid;gap:4px;justify-items:center;margin-top:20px}.rdacts .btn{width:100%}
+.btn:disabled{opacity:.5}
+
+/* ===== pass 19: helper text reads like the home tagline, a touch lighter ===== */
+:root{--muteL:color-mix(in srgb,var(--mute) 82%,var(--bg))}
+.help:not(.hwel .help),.status:not(.cta) .sh,.mcard .mtx span,.hint,.note2,.pairnote,.wfoot,.wl .ghead p,.noacct{line-height:1.4!important;color:var(--muteL)!important}
+.status.cta .sh,.mhint{line-height:1.4!important}
+/* pass 20: helper text a touch smaller, with a little more air under its title */
+.help:not(.hwel .help){font-size:13.5px!important}
+.sheet .help:not(.hwel .help),.rdsheet .help{margin-top:12px!important}
+.rdsheet .help{text-wrap:balance;max-width:300px;margin-left:auto!important;margin-right:auto!important}
+.status:not(.cta) .sh{font-size:13.5px!important;margin-top:-4px!important;text-wrap:balance}
+.hint{font-size:13.5px!important}
+.team .hint{margin-top:8px!important}
+.wl .ghead p{font-size:13px!important;margin-top:6px!important}
+.mcard .mtx span{font-size:13px!important}
+.note2{font-size:13px!important}
+.pairnote,.wfoot{font-size:12.5px!important}
+.help:not(.hwel .help),.status:not(.cta) .sh,.mcard .mtx span,.hint,.note2,.pairnote,.wfoot,.wl .ghead p,.noacct{line-height:1.3!important}
+/* pass 21: lighter and a touch smaller, like a quiet caption */
+:root{--muteL:color-mix(in srgb,var(--mute) 82%,var(--bg))}
+.help:not(.hwel .help),.status:not(.cta) .sh,.mcard .mtx span,.hint,.note2,.pairnote,.wfoot,.wl .ghead p,.noacct{font-weight:300!important}
+.help:not(.hwel .help),.status:not(.cta) .sh,.hint{font-size:13px!important}
+.wl .ghead p,.mcard .mtx span,.note2{font-size:12.5px!important}
+.pairnote,.wfoot{font-size:12px!important}
+/* pass 22: headings never leave one word alone on the last line */
+.title,.st,.rdsheet h2,.wl .ghead h3{text-wrap:balance}
+.nw{white-space:nowrap}
+.sheet.refpick .help{max-width:360px!important}
+.sheet.wide .help,.sheet:has(.kv) .help{max-width:340px!important}
 </style>
 </head>
 <body>
@@ -971,7 +1032,7 @@ const cdist=(a,b)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a
 const ON={green:()=>isDark()?'#2a5a47':'#1f5a3f',red:()=>'#c9353a',card:()=>isDark()?'#1a382f':'#ffffff'};
 function stocking(name,w=64,on){
   const k=String(name).toLowerCase(),bg=on||ON.card();let pal=SOCK[hash('c'+k)%SOCK.length];if(cdist(pal[0],bg)<80){const ok=SOCK.filter(c=>cdist(c[0],bg)>=80);pal=ok[hash('c2'+k)%ok.length]}
-  const [body,acc]=pal,pat=hash('p'+k)%5,tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tc===body?'#f0b94a':tc,id='sk'+(++sid);
+  const [body,acc]=pal,pat=hash('p'+k)%5,tcs=[...new Set(SOCK.map(c=>c[0]).concat('#f0b94a'))].filter(c=>c!==body&&cdist(c,bg)>=80),tc=SOCK[hash('t'+k)%SOCK.length][0],toe=tcs.includes(tc)?tc:tcs[hash('t2'+k)%tcs.length],id='sk'+(++sid);
   const shape='M16 18 H44 V48 Q44 55 51 58 Q60 62 57 70 Q54 78 43 77 L27 76 Q13 75 14 63 Z';
   const pats=[
     [0,1,2,3,4,5].map(i=>`<rect x="0" y="${22+i*10}" width="70" height="4" fill="${acc}"/>`).join(''),
@@ -1017,7 +1078,7 @@ function view(){
   if(s==='orgsign'||s==='refsign')return topbar('main','Back')+M(signinView());
   if(s==='repass')return topbar()+M(repassView());
   if(s==='settings')return topbar('main','Back to exchange')+M(settingsView());
-  return topbar('home','All exchanges')+M(eventView());
+  return topbar('home','All exchanges')+M(eventView())+(ui.confirm==='release'&&S.ref?revealDialog():'');
 }
 
 /* home and create */
@@ -1034,14 +1095,14 @@ function homeView(){
     <div class="hart">${giftsSVG(340)}</div></div>
     <div class="hbtns ${cards.length?'two':''}"><button class="btn" data-act="start">${cards.length?'Start exchange':'Start an exchange'}</button>${cards.length?`<button class="btn green" data-act="homeall">View exchanges</button>`:''}</div></div>${pop}`;
 }
-function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Name your exchange',help:'You can change these later',
+function createStep1(){const c=ui.c;return sheet({pic:tagSVG('NEW','#c9353a'),title:'Fill in the details',help:'You can change these later',
   body:`<label class="field"><span class="label">Exchange name</span><input id="c-n" data-f="c.n" maxlength="80" value="${esc(c.n)}" placeholder="Team Christmas"></label>
   <div class="two"><label class="field"><span class="label">Exchange date</span><input id="c-d" data-f="c.d" type="date" value="${esc(c.d)}"></label><label class="field"><span class="label">Budget</span><input id="c-b" data-f="c.b" maxlength="30" value="${esc(c.b)}" placeholder="S$30"></label></div>
   <label class="field"><span class="label">Message to everyone (optional)</span><input id="c-m" data-f="c.m" maxlength="200" value="${esc(c.m)}" placeholder="Wrap it and bring it to the party"></label>`,
   acts:dots(0,2)+`<button class="btn" data-act="cnext">Next</button>`})}
-function createStep2(){const c=ui.c;return sheet({pic:tagSVG('REF','#1f5a3f'),title:'Who checks the draw?',help:'The referee runs the draw and is the only one who sees every match',
-  body:`<button class="opt ${c.ref==='invite'?'on':''}" data-act="cref" data-v="invite">${ICON.user('#c9353a')}<span><b>Someone else</b><span>You'll get a private invite to send them</span></span></button>
-  <button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#1f5a3f')}<span><b>Me</b><span>You'll run the draw and see every match</span></span></button>`,
+function createStep2(){const c=ui.c;return sheet({cls:'refpick',pic:tagSVG('REF','#1f5a3f'),title:'Who will oversee the draw?',help:'Someone needs to check that everyone gets a valid match before the assignments are revealed',
+  body:`<button class="opt ${c.ref==='self'?'on':''}" data-act="cref" data-v="self">${ICON.eye('#1f5a3f')}<span><b>I'll do it</b><span>I'll run the draw and see everyone's assignments</span></span></button>
+  <button class="opt ${c.ref==='invite'?'on':''}" data-act="cref" data-v="invite">${ICON.user('#c9353a')}<span><b>Someone else</b><span>Invite someone to run the draw and check the matches</span></span></button>`,
   acts:dots(1,2)+`<button class="btn" data-act="create">Create exchange</button>`})}
 
 /* ---------- sound effects: made on the fly with Web Audio, so there are no files to load ---------- */
@@ -1118,13 +1179,13 @@ function helpUI(){
       "When the matches are out, tap <b>Reveal my match</b>, then your person's glowing stocking. Keep it secret",
       'Once it says <b>All wrapped up</b>, you can still see who you had and their wishlist.'])}
     ${sec(org,'Organising',[
-      'Use <b>Copy join link</b> to invite people. You can see who has joined and read every wishlist, but never who has who.',
+      'Use <b>Copy invite link</b> to invite people. You can see who has joined and read every wishlist, but never who has who.',
       'Set the date, budget and a note in <b>Event settings</b>.',
       "Use <b>Keep these two apart</b> for people who shouldn't draw each other, like couples.",
       'Pick a referee: send a private referee invite, or be the referee yourself.',
-      'When everyone is in, tap <b>Lock sign-ups</b> so the referee can draw.',
+      'When everyone is in, tap <b>Close sign-ups</b> so the referee can draw.',
       'Someone forgot their passphrase? In <b>Event settings</b>, tap <b>New passphrase</b> next to their name and send it to them. Their wishlist and match stay the same.',
-      'After gift day, tap <b>Gift giving is done</b>. Changed your mind? Tap <b>Undo</b>.'])}
+      'After gift day, tap <b>Mark exchange complete</b>. Changed your mind? Tap <b>Reopen exchange</b>.'])}
     ${sec(ref,'Refereeing',[
       "Open your referee invite and set up your passphrase. If you're the organiser too, it uses the one you already have.",
       'Once sign-ups are locked, tap <b>Run the draw</b> and check the results: everyone gives once, gets once, nobody draws themselves, and kept-apart pairs are respected.',
@@ -1172,7 +1233,7 @@ function memberView(e,roles){
   else if(v==='ref')hero=refStatus()+refPairs();
   else if(!m)hero=partStatus();
   else{
-    if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><div class="mrow"><span class="msock">${stocking(ui.mine,52,ON.red())}</span><span class="mtx"><span>${esc(m.name)}, ${done?'you gave to':"you're giving a gift to"}</span><b class="${ui.mine.length>18?'xl':ui.mine.length>11?'lg':''}">${esc(ui.mine)}</b></span></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<button class="btn wbtn" data-act="open" data-n="${esc(ui.mine)}">Open their wishlist</button>`}</div>`;
+    if(rel&&ui.mine)hero=`<div class="mbuy ${ui.swing?'swing':''}"><div class="mrow"><span class="msock">${stocking(ui.mine,52,ON.red())}</span><span class="mtx"><span>${done?'You gave a gift to':"You're buying a gift for"}</span><b class="${ui.mine.length>18?'xl':ui.mine.length>11?'lg':''}">${esc(ui.mine)}</b></span></div>${done?`<p class="smsg">Hope you loved yours, ${esc(m.name)}</p>`:`<p class="smsg">Here's a little help getting started</p><button class="btn wbtn" data-act="open" data-n="${esc(ui.mine)}">View their wishlist</button>`}</div>`;
     else if(rel&&m.waiting)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>Your match is on its way</b><span>The referee will re-send it to your new passphrase soon</span></span></div>`;
     else if(rel)hero=`<div class="mcard">${ava(m.name,52,'pink')}<span class="mtx"><b>${done?'Look back at your match':'Your match is ready'}</b><span>Only you can see who it is, ${esc(m.name)}</span></span><button class="btn sbtn" data-act="reveal">Reveal my match</button></div>`;
     else hero=`<div class="mcard">${ava(m.name,52,'mint')}<span class="mtx"><b>You're in, ${esc(m.name)}</b><span>When the matches are out, your person's stocking lights up</span></span></div>`;
@@ -1222,7 +1283,7 @@ function partStatus(){
   if(!mine&&(sess.k||OT())&&e.status!=='open')return `<div class="status"><div class="st">You're not taking part</div></div>`;
   const art=`<div class="ctaart">${stocking(mine||'you',46,ON.red())}${stocking('a'+(mine||'x'),40,ON.red())}${stocking('b'+(mine||'y'),46,ON.red())}</div>`;
   if(mine)return `<div class="status cta">${art}<div class="st">Welcome back, ${esc(mine)}</div><div class="sh">You've already joined on this device. Sign in to see your stocking${isOut(e.status)?' and your match':''}.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in as ${esc(mine)}</button><div class="links"><button class="lnk" data-act="forgetme">Not ${esc(mine)}?</button></div></div></div>`;
-  if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Took part? Sign in to look back at your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
+  if(e.status==='done')return `<div class="status cta">${art}<div class="st">All wrapped up</div><div class="sh">This exchange is finished. Sign in to look back at your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
   if(e.status!=='open')return `<div class="status cta">${art}<div class="st">Sign-ups are closed</div><div class="sh">Already joined? Sign in to see your match.</div><div class="ctas"><button class="btn" data-act="go" data-s="signin">Sign in</button></div></div>`;
   return `<div class="status cta">${art}<div class="st">’Tis the season to be giving!</div><div class="sh">Add your wishlist in under a minute.</div>${refNote}<div class="ctas"><button class="btn" data-act="go" data-s="join1">Join the exchange</button><div class="links"><button class="lnk" data-act="go" data-s="signin">I've already joined</button></div></div></div>`;
 }
@@ -1248,39 +1309,43 @@ function noteView(){
   else if(ui.tab==='ref'&&S.ref)raw=S.ref.people.find(p=>p.name===who)?.wish;
   const w=parseWish(raw),eyebrow=isMe?'Your wishlist':isTarget?"You're shopping for":'Wishlist';
   const f=(t,x,it)=>x?`<div class="f"><h4>${t}</h4><p${it?' style="font-style:italic"':''}>${esc(x)}</p></div>`:'';
-  const tops=w.top.filter(x=>x.trim()),rest=f('Sizes',w.sizes)+f('Favourite colour',w.colour)+f('Loves',w.loves)+f('Please no',w.no)+f('Notes',w.notes);
+  const tops=w.top.filter(x=>x.trim()),rest=f('Sizes',w.sizes)+f('Favourite colours',w.colour)+f('Things I love',w.loves)+f('Things to avoid',w.no)+f('Anything else',w.notes);
   const body=wishEmpty(w)?`<p class="none">${isMe?'Your note is empty. Add a few ideas so your Santa knows what to get.':'No wishlist yet. Check back later, or surprise them'}</p>`
-    :`${tops.length?`<div class="top"><h4>Top ${tops.length===1?'wish':tops.length+' wishes'}</h4><ol>${tops.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`:''}${tops.length&&rest?'<div class="rule"></div>':''}${rest}`;
-  return `<div class="notewrap"><div class="notehead"><p class="eyebrow">${eyebrow}</p><h1 class="title">${esc(who)}</h1></div><div class="note"><div class="corner">${stocking(who,46)}</div>${body}</div>
+    :`${tops.length?`<div class="top"><h4>${tops.length===1?'Top gift idea':'Top '+tops.length+' gift ideas'}</h4><ol>${tops.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`:''}${tops.length&&rest?'<div class="rule"></div>':''}${rest}`;
+  return `<div class="notewrap"><div class="notehead"><div class="nsock">${stocking(who,46,isDark()?'#10251f':'#f8f1e6')}</div><p class="eyebrow">${eyebrow}</p><h1 class="title">${esc(who)}</h1></div><div class="note">${body}</div>
     <div style="display:grid;gap:4px;justify-items:center;margin-top:22px">${isMe?`<button class="btn" data-act="go" data-s="wish">Edit my wishlist</button><button class="lnk" data-act="main">← Back to stockings</button>`:`<button class="btn alt" data-act="main">← Back to stockings</button>`}</div></div>`;
 }
 function wishSheet(joining){
   const w=ui.wl,inp=(k,label,ph)=>`<label class="field"><span class="label">${label}</span><input data-f="wl.${k}" maxlength="140" value="${esc(w[k])}" placeholder="${ph}"></label>`;
-  return sheet({pic:letterSVG,title:joining?'Write your wishlist':'Your wishlist',help:'Everything is optional. Your Santa sees this note.',
-    body:`<div class="wl"><div class="grp"><span class="label" style="margin-bottom:0">Top 3 wishes</span>${[0,1,2].map(i=>`<div class="num"><b>${i+1}</b><input data-f="wl.top${i}" maxlength="120" value="${esc(w.top[i])}" placeholder="${['A good mystery novel','Cosy wool socks','Fancy hot cocoa'][i]}" aria-label="Wish ${i+1}"></div>`).join('')}</div>
-    <div class="grp">${inp('sizes','Sizes','Sweater M, shoes 38')}${inp('colour','Favourite colour','Forest green')}${inp('loves','Loves','Coffee, candles, puzzles')}${inp('no','Please no','Mugs, scented lotion')}<label class="field"><span class="label">Notes</span><textarea data-f="wl.notes" maxlength="400" placeholder="Anything handmade makes my day">${esc(w.notes)}</textarea></label></div></div>`,
-    acts:joining?dots(1,4)+`<button class="btn" data-act="wishnext">Next</button><button class="lnk mute" data-act="wishskip">Skip for now</button>`:`<button class="btn" data-act="wishsave">Save wishlist</button>${S.ev?.status==='open'?`<button class="lnk bad" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave this exchange'}</button>`:''}`});
+  return sheet({pic:letterSVG,cls:'wlsheet',title:joining?'Write your wishlist':'Your wishlist',help:'Give your Santa a few ideas.<br>Everything is optional.',
+    body:`<div class="wl"><section class="grp"><div class="ghead"><h3>My top 3 gift ideas</h3><p>What would make you smile?</p></div>${[0,1,2].map(i=>`<div class="num"><b>${i+1}</b><input data-f="wl.top${i}" maxlength="120" value="${esc(w.top[i])}" placeholder="${["Something you'd love",'Another gift idea','One more idea'][i]}" aria-label="Gift idea ${i+1}"></div>`).join('')}</section>
+    <section class="grp"><div class="ghead"><h3>A few more details</h3><p>Help your Santa get the details right.</p></div><div class="two">${inp('sizes','Sizes (if relevant)','Clothing, shoes')}${inp('colour','Favourite colours','Your colours')}</div>${inp('loves','Things I love','Hobbies, interests, favourite things')}${inp('no','Things to avoid',"Anything you wouldn't want")}<label class="field"><span class="label">Anything else?</span><textarea data-f="wl.notes" maxlength="400" rows="2" placeholder="Anything else your Santa should know">${esc(w.notes)}</textarea></label></section></div>`,
+    acts:joining?dots(1,4)+`<button class="btn" data-act="wishnext">Next</button><button class="lnk mute" data-act="wishskip">Skip for now</button>`:`<button class="btn" data-act="wishsave">Save wishlist</button><p class="wfoot">You can edit this anytime</p>${S.ev?.status==='open'?`<button class="lnk bad" data-act="leave">${ui.confirm==='leave'?'Tap again to leave':'Leave this exchange'}</button>`:''}`});
 }
 
 /* join and sign-in steps */
 function join1(){return sheet({pic:tagSVG('HELLO','#c9353a'),title:'Who are you?',help:'Your name goes on your stocking',
   body:`<label class="field"><span class="label">Your name</span><input id="j-n" data-f="name" maxlength="40" autocomplete="name" value="${esc(ui.name)}" placeholder="Your name"></label>`,
   acts:dots(0,4)+`<button class="btn" data-act="namenext">Next</button>`})}
-function join3(){if(sess.k&&!ui.forceNew)return sheet({pic:keySVG,title:'Same passphrase',help:"You already have a passphrase for this exchange on this device, so you'll use that one to take part too.",
-  acts:dots(2,4)+`<button class="btn" data-act="join">Join the exchange</button><button class="lnk" data-act="notme">Someone else is joining on this device</button>`});
+function join3(){if(sess.k&&!ui.forceNew)return sheet({pic:keySVG,title:"You're already set up!",help:"We found your existing passphrase on this device. You can use it to join this exchange.",
+  acts:dots(2,4)+`<button class="btn" data-act="join">Join exchange</button><button class="lnk" data-act="notme">Someone else is joining?</button>`});
   return sheet({pic:keySVG,title:'Your passphrase',help:'Your private key to your match. Pick one you like.',
   body:`<div class="pass" aria-live="polite">${esc(ui.pass)}</div><div class="links"><button class="lnk" data-act="another">↻ Show me another</button></div><p class="note2" style="text-align:center">Forget it later? The organiser can give you a new one.</p>`,
   acts:dots(2,4)+`<button class="btn" data-act="join">Use this one</button>`})}
 function savedView(){const c=ui.savedCard,role={p:'Name',ref:'Role',org:'Role'}[c.role],who=c.role==='ref'?'Referee':c.role==='org'?'Organiser':esc(c.name);
-  const help=c.role==='p'?"You'll need these to see your match. Forget them? The organiser can give you a new passphrase. You'll stay signed in on this device."
-    :c.role==='org'?"Use it to sign in on any device. It also covers refereeing and taking part, if you do those. Nobody can reset it, so keep it safe.":"You'll need it to run the draw and see the list, on any device. Nobody can reset it.";
+  const help=c.role==='p'?"You'll need these to see your match. If you lose them, the organiser can send you a new one."
+    :c.role==='org'?"It signs you in on any device, for every role you have. Nobody can reset it, so keep it safe.":"You'll need it to run the draw and see the list, on any device. Nobody can reset it.";
   return sheet({pic:keySVG,title:'Keep it safe',help,
   body:`<div class="kv"><span>Exchange</span><b>${esc(S.ev.name)}</b></div><div class="kv"><span>${role}</span><b>${who}</b></div><div class="kv"><span>Passphrase</span><b class="k1" style="color:var(--pine);font-size:14px">${esc(c.pass)}</b></div>`,
   acts:(c.role==='p'&&!c.repass?dots(3,4):'')+`<button class="btn" data-act="copysaved">Copy details</button><button class="lnk" data-act="savedok">I've saved it</button>`})}
-function signinView(){const known=saved[EID]?.me;return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:known?`Welcome back, ${esc(known)}`:'Welcome back',help:'Your passphrase signs you in to everything you do here',
+function signinView(){const known=saved[EID]?.me;return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:known?`Welcome back, ${esc(known)}`:'Welcome back',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="s-p" data-f="signPass" autocomplete="current-password" spellcheck="false" autocapitalize="off" value="${esc(ui.signPass)}" placeholder="Paste it here"></label>${ui.needName&&!known?`<label class="field"><span class="label">Your name · only for sign-ups before 28 Nov</span><input id="s-n" data-f="signName" maxlength="40" autocomplete="username" value="${esc(ui.signName)}"></label>`:''}`,
   acts:`<button class="btn" data-act="signin">Sign in</button>${known?'<button class="lnk mute" data-act="forgetme">Not '+esc(known)+'?</button>':''}`})}
 
+function revealDialog(){const n=S.ref.people.length,ok=Object.values(S.ref.draw?.checks||{}).every(Boolean);
+  return `<div class="xwrap rdwrap" data-act="unconfirm"><div class="xsheet rdsheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="rd-t"><h2 class="title s" id="rd-t">Ready to reveal?</h2><p class="help">Everyone will be able to see their Secret Santa match once you release the draw. This can't be undone.</p>
+    <div class="rdfacts"><div class="kv"><span>Participants</span><b>${n}</b></div><div class="kv"><span>Draw status</span><b class="${ok?'okc':''}">${ok?'✓ All checks passed':'✗ A check failed'}</b></div></div>
+    <div class="rdacts"><button class="btn" data-act="release" ${ok?'':'disabled'}>Reveal matches</button><button class="lnk" data-act="unconfirm">Go back and review</button></div></div></div>`}
 /* organiser */
 function orgStatus(){
   const o=S.org;if(!o)return `<div class="status"><div class="sh" style="margin:0">${S.orgErr?esc(S.orgErr):'Loading…'}</div></div>`;
@@ -1290,12 +1355,12 @@ function orgStatus(){
     if(e.refMode==='self'){t='Finish setting up as referee';sub='You chose to check the draw yourself.';act=`<button class="btn" data-act="tab" data-t="ref">Set it up</button>`}
     else if(saved[EID]?.code){t='Send your referee their invite';sub='Whoever opens it first becomes the referee, so send it to them alone.';act=`<button class="btn" data-act="copyinvite">Copy referee invite</button>`}
     else{t='Make a referee invite';act=`<button class="btn" data-act="newcode">Make invite</button>`}
-  }else if(st==='open'&&ppl.length<3){t='Invite everyone';sub=`${ppl.length} joined. You need at least 3.`;act=`<button class="btn" data-act="copyjoin">Copy join link</button>`}
-  else if(st==='open'){t=`${ppl.length} joined`;act=`<div class="btnrow"><button class="btn" data-act="lock">Lock sign-ups</button><button class="btn alt" data-act="copyjoin">Copy join link</button></div>`}
+  }else if(st==='open'&&ppl.length<3){k='Sign-ups open';t='Waiting for participants';sub=`Share your invite link to get everyone signed up. ${ppl.length} joined so far, and you need at least 3.`;act=`<button class="btn" data-act="copyjoin">Copy invite link</button>`}
+  else if(st==='open'){k='Sign-ups open';t=`${ppl.length} people have joined`;sub='Close sign-ups once everyone is in, so the draw can happen.';act=`<div class="btnrow pair"><button class="btn" data-act="lock">Close sign-ups</button><button class="btn alt" data-act="copyjoin">Copy link</button></div>`}
   else if(st==='locked'){k='Waiting';t='Your referee is running the draw';act=`<button class="btn alt" data-act="unlock">Reopen sign-ups</button>`}
   else if(st==='drawn'){k='Waiting';t='Your referee is checking the draw'}
-  else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='Everyone can still look back at their match and the wishlists.';act=`<button class="btn alt" data-act="undone">Not done yet? Undo</button>`}
-  else{k='Matches are out';t=`${rev} of ${ppl.length} opened`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div><button class="btn alt" data-act="markdone">${ui.confirm==='done'?'Tap again to confirm':'Gift giving is done'}</button>`}
+  else if(st==='done'){k='Exchange complete';t="That's a wrap!";sub='Everyone can still look back at their match and the wishlists.';act=`<button class="btn alt" data-act="undone">Reopen exchange</button>`}
+  else{k='Matches are out';t=`${rev} of ${ppl.length} opened`;act=`<button class="btn alt" data-act="markdone">${ui.confirm==='done'?'Tap again to confirm':'Mark exchange complete'}</button>`}
   let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ Draw checked':'✗ A check failed. Your referee needs to re-draw.'}${d.round>1?` · round ${d.round}`:''}</div>`}
   return `<div class="status"><div class="sthead"><p class="eyebrow">${k}</p><div class="st">${t}</div></div>${sub?`<div class="sh">${sub}</div>`:''}${chk}${act}</div>`;
 }
@@ -1348,11 +1413,11 @@ function refStatus(){
   }
   const R=S.ref,st=R.event.status,d=R.draw,ppl=R.people;
   let k='Next step',t,sub='',act='';
-  if(st==='open'){k='Waiting';t='The organiser will lock sign-ups';sub=`${ppl.length} joined so far.`}
+  if(st==='open'){k='Sign-ups open';t='Waiting for <span class="nw">sign-ups</span> to close';sub=`${OT()?'Close sign-ups in the organiser view once everyone has joined.':'The organiser will close the exchange once everyone has joined.'} ${ppl.length} joined so far.`}
   else if(st==='locked'){t='Run the draw';sub=`${ppl.length} people${R.excl.length?`, ${R.excl.length} pair${R.excl.length>1?'s':''} kept apart`:''}.`;act=`<button class="btn" data-act="draw">Run the draw</button>`}
-  else if(st==='drawn'){t='Check the draw, then release it';act=`<div class="btnrow"><button class="btn" data-act="release">${ui.confirm==='release'?'Tap again · no undo':'Release matches'}</button><button class="btn alt" data-act="redraw">${ui.confirm==='redraw'?'Tap again to re-draw':'Re-draw'}</button></div>`}
+  else if(st==='drawn'){t='Check the draw, then release it';act=`<div class="btnrow pair"><button class="btn" data-act="release">Release matches</button><button class="btn alt" data-act="redraw">${ui.confirm==='redraw'?'Tap to confirm':'Re-draw'}</button></div>${ui.confirm==='redraw'?'<p class="pairnote">This replaces the current draw</p>':''}`}
   else if(st==='done'){k='All wrapped up';t='The gifts have been exchanged';sub='The pairs stay here for you to look back on.'}
-  else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} opened`;act=`<div class="bar8"><i style="width:${ppl.length?Math.round(rev/ppl.length*100):0}%"></i></div>`}
+  else{k='Matches are out';const rev=ppl.filter(p=>p.revealed).length;t=`${rev} of ${ppl.length} opened`;act=``}
   const wt=(st==='drawn'||isOut(st))?ppl.filter(p=>p.reset).map(p=>p.name):[];if(wt.length)sub+=`${sub?' ':''}Waiting for ${esc(wt.join(', '))} to choose a new passphrase. Their match is re-sent automatically.`;
   let chk='';if(d&&(st==='drawn'||st==='released')){const ok=Object.values(d.checks||{}).every(Boolean);chk=`<div class="checks ${ok?'':'bad'}">${ok?'✓ All checks passed':'✗ A check failed. Re-draw before releasing.'}</div>`}
   return `<div class="status"><div class="sthead"><p class="eyebrow">${k}</p><div class="st">${t}</div></div>${sub?`<div class="sh">${sub}</div>`:''}${chk}${act}</div>`;
@@ -1363,13 +1428,13 @@ function refTeam(){
   if(ui.pairs&&(st==='drawn'||isOut(st)))return `<h2>Who gives to whom</h2><p class="hint">Tap a pair to open the receiver's wishlist.</p>${ui.pairs.map(([g,r])=>`<button class="pair" data-act="open" data-n="${esc(r)}">${stocking(g,28)}<span class="arrow">→</span>${stocking(r,28)}<span style="flex:1;min-width:0;font-weight:500">${esc(g)} → ${esc(r)}</span>${st==='released'?(ppl.find(p=>p.name===g)?.revealed?'<span class="tag ok">opened</span>':'<span class="tag">not yet</span>'):''}</button>`).join('')}`;
   return `<h2>The stockings</h2><p class="hint">As referee you can open every wishlist.</p>${ppl.length?sockGrid(ppl.map(p=>p.name),nm=>({can:true,sub:wishEmpty(parseWish(ppl.find(p=>p.name===nm)?.wish))?'no wishlist':''})):'<p class="help">No stockings yet.</p>'}`;
 }
-function orgPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:'Use it to sign in on any device. If you also referee or take part, this same passphrase covers those too.',
+function orgPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:'Use it to sign in on any device, for every role you have here.',
   body:`<div class="pass" aria-live="polite">${esc(ui.orgPass)}</div><div class="links"><button class="lnk" data-act="orgpassanother">↻ Show me another</button></div>${saved[EID]?.orgPass?'<p class="note2" style="text-align:center">This replaces your old organiser passphrase and link.</p>':''}`,
   acts:`<button class="btn" data-act="orgpassuse">Use this one</button>${saved[EID]?.needOrgPass?'<button class="lnk" data-act="orgpassskip">Skip for now</button>':''}`})}
-function orgSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function orgSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'One passphrase signs you in as organiser, referee or participant.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="o-p" data-f="orgSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.orgSign||'')}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="orgsignin">Sign in</button>`})}
-function refSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'Use your passphrase. It signs you in to every role you have here: organiser, referee and taking part.',
+function refSignView(){return sheet({cls:'wide',pic:tagSVG('HI','#1f5a3f'),title:'Sign in',help:'One passphrase signs you in as organiser, referee or participant.',
   body:`<label class="field"><span class="label">Your passphrase</span><input id="r-p" data-f="refSign" spellcheck="false" autocapitalize="off" autocomplete="current-password" value="${esc(ui.refSign)}" placeholder="Paste it here"></label>`,
   acts:`<button class="btn" data-act="refsignin">Sign in</button>`})}
 function repassView(){return sheet({pic:keySVG,title:'Pick your own passphrase',help:'The organiser gave you a temporary one. Choose a new one that only you know.',
@@ -1380,7 +1445,7 @@ function staffLinks(){
   if(!org&&!ref)return '';
   return `<div class="staff"><button class="lnk" data-act="go" data-s="orgsign">${org&&ref?'Organiser or referee? Sign in':org?'Organiser? Sign in':'Referee? Sign in'}</button></div>`;
 }
-function refPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:"You'll need it to run the draw and see the list, on any device. If you also take part, this same passphrase covers that too.",
+function refPassView(){return sheet({pic:keySVG,title:'Your passphrase',help:"You'll need it to run the draw on any device. It also covers taking part.",
   body:`<div class="pass" aria-live="polite">${esc(ui.refPass)}</div><div class="links"><button class="lnk" data-act="refanother">↻ Show me another</button></div>`,
   acts:`<button class="btn" data-act="claim">Use this one</button>`})}
 
@@ -1408,6 +1473,11 @@ async function signInAll(pass,name){
 }
 
 /* ---------- loading ---------- */
+/* an organiser who chose to run the draw becomes the referee with the same passphrase, no extra step */
+async function claimQuiet(){const mk=await myKey();if(!mk)return;const keys=await newKeys(mk.wrap);
+  await api('refClaim',{eid:EID,code:refCode(),salt:evSalt(),auth:mk.auth,pub:keys.pub,key:keys.key});
+  sess.r={auth:mk.auth,priv:keys.priv};keepSess();saved[EID]={...saved[EID],ref:true,refInvite:undefined};keepSaved()}
+let autoRef=false;
 async function load(){
   try{const j=await api('event',{eid:EID});S.ev=j.event;S.people=j.people;S.err='';saved[EID]={...(saved[EID]||{}),name:j.event.name,at:saved[EID]?.at||Date.now()};keepSaved()}
   catch(e){S.err=e.message;render();return}
@@ -1416,6 +1486,7 @@ async function load(){
   if(sess.p)jobs.push(api('me',{eid:EID,name:sess.p.name,auth:sess.p.auth}).then(m=>{S.me=m}).catch(e=>{if(e.status===403){delete sess.p;keepSess()}S.me=null}));
   if(sess.r)jobs.push(api('ref',{eid:EID,auth:sess.r.auth}).then(r=>{S.ref=r}).catch(e=>{if(e.status===403){delete sess.r;keepSess()}S.ref=null}));
   await Promise.all(jobs);
+  if(!autoRef&&OT()&&sess.k&&!sess.r&&S.ev.refMode==='self'&&!S.ev.refClaimed&&refCode()){autoRef=true;try{await claimQuiet();return load()}catch{}}
   if(S.ref?.refList&&sess.r){try{const m=await unseal(sess.r.priv,S.ref.refList);ui.pairs=m.eid===EID&&m.round===S.ref.draw?.round?m.pairs:null}catch{ui.pairs=null}}else ui.pairs=null;
   if(S.ref&&ui.pairs&&sess.r&&['drawn','released','done'].includes(S.ref.event.status)){
     const need=S.ref.people.filter(p=>!p.hasMatch&&!p.reset),seals={},round=S.ref.draw?.round;
@@ -1482,6 +1553,7 @@ const acts={
     toast('Setting up your organiser passphrase…');
     const pass=ui.orgPass,k=await kdf(pass,evSalt()),newOt=await otOf(k.auth);await api('orgSetPass',{eid:EID,ot:OT(),newOt});
     saved[EID]={...saved[EID],ot:newOt,orgPass:true};delete saved[EID].needOrgPass;keepSaved();sess.k={auth:k.auth,raw:k.raw};keepSess();
+    if(S.ev?.refMode==='self'&&!S.ev.refClaimed&&refCode())await claimQuiet();
     ui.savedCard={role:'org',pass};ui.screen=null;ui.tab='org';await load();
   },
   async orgsignin(){const p=cleanPass(ui.orgSign);if(!p)throw new Error('Paste your passphrase.');await signInAll(p);ui.orgSign=''},
@@ -1533,11 +1605,11 @@ const acts={
   async markdone(){if(ui.confirm!=='done'){ui.confirm='done';return}ui.confirm=null;await api('orgStatus',{eid:EID,ot:OT(),to:'done'});toast('Marked as done. Merry Christmas');await load()},
   async undone(){await api('orgStatus',{eid:EID,ot:OT(),to:'released'});toast('Back to “matches are out”');await load()},
   async unlock(){await api('orgStatus',{eid:EID,ot:OT(),to:'open'});toast('Sign-ups reopened');await load()},
-  del(){ui.confirm='del'},nope(){ui.confirm=null},
+  del(){ui.confirm='del'},nope(){ui.confirm=null},unconfirm(){ui.confirm=null},
   async delyes(){await api('orgDelete',{eid:EID,ot:OT()});delete saved[EID];keepSaved();LS.del('sess.'+EID);location.href=ORIGIN},
   async refstart(){if(sess.k)return acts.claim();if(!ui.refPass)ui.refPass=newPass();ui.screen='refpass'},
   refanother(){ui.refPass=newPass()},
-  async claim(){
+  async claim(){if(sess.k&&OT()&&S.ev?.refMode==='self'){await claimQuiet();ui.tab='ref';await load();return}
     toast('Setting up your private key…');
     const mk=await myKey(),k=mk||await kdf(ui.refPass,evSalt()),keys=await newKeys(k.wrap);
     await api('refClaim',{eid:EID,code:refCode(),salt:evSalt(),auth:k.auth,pub:keys.pub,key:keys.key});
@@ -1610,9 +1682,11 @@ function render(){
   const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
     const n=Math.round(Math.min(90,Math.max(30,W*H/16000)));while(F.length<n)F.push(flake(true));F.length=n};
   const flake=init=>({x:Math.random()*W,y:init?Math.random()*H:-8,r:1.4+Math.random()*2.6,v:.25+Math.random()*.7,s:Math.random()*6.28,w:.4+Math.random()*.8,o:.55+Math.random()*.4});
-  const tick=t=>{if(!on)return;const dt=Math.min(3,(t-(last||t))/16.7);last=t;x.clearRect(0,0,W,H);
+  let keep=[],kt=0;const rects=()=>{keep=[...document.querySelectorAll('.btn,.fabbtn,.soundbtn,.lightsw,.fabi,input,textarea,select,.ddbtn,.qbtn,.lnk')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.bottom>-8&&r.top<H+8)};
+  const hit=f=>keep.some(r=>f.x>r.left-f.r-2&&f.x<r.right+f.r+2&&f.y>r.top-f.r-2&&f.y<r.bottom+f.r+2);
+  const tick=t=>{if(!on)return;const dt=Math.min(3,(t-(last||t))/16.7);last=t;x.clearRect(0,0,W,H);if(t-kt>200){kt=t;rects()}
     for(const f of F){f.y+=f.v*dt*(0.6+f.r/3);f.s+=0.012*dt;f.x+=Math.sin(f.s)*f.w*.35*dt;
-      if(f.y>H+6){Object.assign(f,flake(false))}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;
+      if(f.y>H+6){Object.assign(f,flake(false))}if(f.x<-6)f.x=W+6;else if(f.x>W+6)f.x=-6;if(hit(f))continue;
       x.beginPath();x.arc(f.x+.3,f.y+.6,f.r*1.08,0,6.283);x.fillStyle=`rgba(170,110,60,${f.o*.5})`;x.fill();
       x.beginPath();x.arc(f.x,f.y-.4,f.r*.92,0,6.283);x.fillStyle=`rgba(255,255,255,${f.o})`;x.fill()}
     requestAnimationFrame(tick)};
