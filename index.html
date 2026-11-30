@@ -168,7 +168,8 @@ textarea{resize:vertical;min-height:90px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);max-width:min(92vw,480px);background:var(--pine);color:#fff;padding:14px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #toast:not(.show){visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
-.chromeedge{position:fixed;left:0;right:0;height:2px;z-index:-1;pointer-events:none}.chromeedge.t{top:0}.chromeedge.b{bottom:0}#toast.err{background:var(--bad)}
+.chromeedge{position:fixed;left:0;right:0;height:2px;z-index:2147483647;pointer-events:none}
+html,body{transition:none!important}.chromeedge.t{top:0}.chromeedge.b{bottom:0}#toast.err{background:var(--bad)}
 @media(max-width:880px){.homegrid,.evgrid{grid-template-columns:minmax(0,1fr);gap:28px}.homegrid{min-height:0}.hero{margin-top:8px}}
 @media(max-width:600px){
   .sheet{min-height:calc(100svh - 110px)}
@@ -1554,7 +1555,7 @@ const acts={
   tab({t}){ui.tab=t;ui.confirm=null;ui.viewOpen=false},
   viewmenu(){ui.viewOpen=!ui.viewOpen},
   sound(){SFX.toggle()},
-  lights(){const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  lights(){setTimeout(paintChrome,60);setTimeout(paintChrome,520);const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
     try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
   help(){ui.help=!ui.help;ui.fab=false},
   fab(){ui.fab=!ui.fab},
@@ -1712,14 +1713,21 @@ app.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.target.tagName!=='IN
 /* invite on phones: shrink the picture just enough that the words never sit behind the bottom buttons */
 /* phone browser bars: Safari and Chrome tint their bars from the page. The top takes the colour at the top of this screen
    (green on member pages, cream elsewhere); the bottom and overscroll take the colour at the bottom (red only on the invite). */
-function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2'),mt=app.querySelector('.mtop');
-  const top=mt?cs.getPropertyValue('--forest').trim():bg,bottom=inv?cs.getPropertyValue('--berry').trim():bg;
-  R.style.backgroundColor=bottom;document.body.style.backgroundColor=inv?'transparent':'';app.style.backgroundColor=inv?bg:'';
-  let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}const key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
-  // Safari keeps the old bar colour if we only edit these in place, so swap in fresh elements and nudge a re-sample
-  const nm=document.createElement('meta');nm.name='theme-color';nm.content=top;m.replaceWith(nm);
+function edgeColor(y){const rgba=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!m)return null;const p=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);return [p[0],p[1],p[2],p.length>3?p[3]:1]};
+  const layers=[];for(const e of document.elementsFromPoint(innerWidth/2,y)){if(e.classList?.contains('chromeedge'))continue;const c=rgba(getComputedStyle(e).backgroundColor);if(!c||c[3]===0)continue;layers.push(c);if(c[3]>=1)break}
+  const base=(layers.length&&layers[layers.length-1][3]>=1?layers.pop():null)||rgba(getComputedStyle(document.documentElement).backgroundColor)||[248,241,230,1];
+  for(let i=layers.length-1;i>=0;i--){const l=layers[i];for(let k=0;k<3;k++)base[k]=l[k]*l[3]+base[k]*(1-l[3])}
+  return '#'+base.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
+function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
+  const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
+  R.style.backgroundColor=pageBottom;document.body.style.backgroundColor=inv?'transparent':'';app.style.backgroundColor=inv?bg:'';
+  // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
+  const top=edgeColor(1),bottom=edgeColor(innerHeight-2),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
+  // Safari keeps the old bar colour if these are only edited in place, so swap in fresh elements
+  const m=document.querySelector('meta[name=theme-color]'),nm=document.createElement('meta');nm.name='theme-color';nm.content=top;m?m.replaceWith(nm):document.head.appendChild(nm);
   for(const [k,c] of [['t',top],['b',bottom]]){const old=document.querySelector('.chromeedge.'+k),e=document.createElement('div');e.className='chromeedge '+k;e.setAttribute('aria-hidden','true');e.style.backgroundColor=c;old?old.replaceWith(e):document.body.appendChild(e)}
-  if(!first){const y=scrollY;requestAnimationFrame(()=>{scrollTo(scrollX,y+1);requestAnimationFrame(()=>scrollTo(scrollX,y))})}}
+  if(!first&&document.documentElement.scrollHeight>innerHeight+2){const y=scrollY;requestAnimationFrame(()=>{scrollTo(scrollX,y+1);requestAnimationFrame(()=>scrollTo(scrollX,y))})}}
+{let pc=0;addEventListener('scroll',()=>{if(!pc)pc=requestAnimationFrame(()=>{pc=0;paintChrome()})},{passive:true});addEventListener('resize',()=>paintChrome())}
 function fitInvite(){const pic=app.querySelector('.inv2 .ipic'),inv=app.querySelector('.inv2');if(!pic||innerWidth>600)return;pic.style.display='';const ct0=app.querySelector('.iwave .ctas');if(ct0)ct0.style.position='';pic.style.removeProperty('--pich');inv.style.removeProperty('--sq');
   const over=document.documentElement.scrollHeight-innerHeight;if(over<=0)return;
   pic.style.setProperty('--pich',Math.max(84,168-over)+'px');const rest=over-(168-84);
