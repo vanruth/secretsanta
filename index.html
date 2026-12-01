@@ -1579,7 +1579,7 @@ let vHomeSheet=230,vSvhUsed=0;
 const IOSV=()=>document.documentElement.classList.contains('ios')&&VIN();
 const vSvh=()=>{let d=document.getElementById('vsvh');if(!d){d=document.createElement('div');d.id='vsvh';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d)}return d.offsetHeight||innerHeight};
 function vHome(list,pop){
-  const sw=Math.round(Math.max(320,Math.min(document.documentElement.clientWidth||innerWidth,1800))),vh=vSvhUsed=vSvh()-(IOSV()?60:0),M=70+58,A=vh-vHomeSheet-1;
+  const sw=Math.round(Math.max(320,Math.min(document.documentElement.clientWidth||innerWidth,1800))),vh=(vSvhUsed=vSvh())-(IOSV()?60:0),M=70+58,A=vh-vHomeSheet-1;
   // the art is top+424 tall; the chimneys rise 34 above the roof and must clear the masthead by 14
   let f=Math.max(.56,Math.min(1,(A-M-14)/458)),top=f<1?Math.round((M+14)/f+34):Math.max(M+48,Math.min(A-424,196));
   const art=vArt({mode:'free',rows:2,top,anim:1,sign:'GIFT HALL',moon:'right',moonDY:8,id:'h',bw:Math.min(sw-112,440)},null,Math.round(sw/f)).html;
@@ -1589,7 +1589,7 @@ function vHome(list,pop){
     <div class="vrow2${list.length?'':' one'}"><button class="btn" data-act="start">${list.length?'Start exchange':'Start an exchange'}</button>${list.length?'<button class="btn ghost" data-act="homeall">Exchanges</button>':''}</div></div></div></div>${pop}`}
 /* Josefin sits high in its line box: wrap each button's words so they can be trimmed to the capitals and truly centred */
 function vBtnText(){app.querySelectorAll('.btn,.fabopt,.tabs button,.swb').forEach(b=>{for(const n of [...b.childNodes])if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='bt';n.replaceWith(sp);sp.appendChild(n)}})}
-function vFitHome(){const sh=app.querySelector('.vhome .vsheet');if(!sh)return;const h=Math.round(sh.getBoundingClientRect().height);if(Math.abs(h-vHomeSheet)>2){vHomeSheet=h;render()}}
+let vFitAt=0;function vFitHome(){const sh=app.querySelector('.vhome .vsheet');if(!sh)return;const h=Math.round(sh.getBoundingClientRect().height);if(Math.abs(h-vHomeSheet)>2&&performance.now()-vFitAt>400){vFitAt=performance.now();vHomeSheet=h;render()}}
 function vEvRow(id,x,e,role,st,state,ppl){
   const lit=st==='released'||st==='done',n=ppl.length,facts=[e?.date?fmtDate(e.date):'',e?.budget?esc(e.budget):'',n?`${n} ${n===1?'person':'people'}`:''].filter(Boolean);
   return `<div class="swrow vsw${ui.swOpen===id?' open':''}" data-id="${id}"><div class="swacts">${x.arch?`<button class="swb arc" data-act="xunarch" data-id="${id}">${ICO.arch}Unarchive</button>`:`<button class="swb arc" data-act="xarch" data-id="${id}">${ICO.arch}Archive</button>`}<button class="swb del" data-act="xdel" data-id="${id}">${ICO.bin}${ui.confirm==='del:'+id?'Sure?':'Delete'}</button></div><a class="ev vev" draggable="false" href="${ORIGIN}?e=${id}"><span class="vevwin">${vMini(id,lit)}</span><div class="vevbody"><p class="vevst">${role?`<span class="r">${role}</span>`:''}<span>${state}</span></p><span class="vevnm">${esc(e?.name||x.name)}</span>${facts.length?`<div class="vevfacts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}</div></a></div>`}
@@ -2361,7 +2361,7 @@ function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),b
   const ET=IOSV()?32:1,EB=IOSV()?32:2;
   // the bottom colour is read from the page itself, never from the empty space below it
   let YB=innerHeight-EB;{const vp=app.querySelector('.vpage');if(vp){const rb=vp.getBoundingClientRect().bottom;if(rb<YB)YB=Math.max(1,rb-2)}}
-  if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=b0;document.body.style.backgroundColor=t0;document.body.style.backgroundImage=IOSV()?`linear-gradient(${t0} 0 30px,${b0} 30px)`:''}else document.body.style.backgroundImage=''
+  if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=t0;document.body.style.backgroundColor=b0;document.body.style.backgroundImage=IOSV()?`linear-gradient(${t0} 0 30px,${b0} 30px)`:''}else document.body.style.backgroundImage=''
   // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
   const top=edgeColor(ET),bottom=edgeColor(YB),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
   // Safari keeps the old bar colour if these are only edited in place, so swap in fresh elements
