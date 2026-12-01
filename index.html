@@ -1215,9 +1215,11 @@ html[data-style=vintage][data-theme=dark]{--vledge:#161a2b}
 html[data-style=vintage] .vrow2 .btn.ghost{background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 3px 0 var(--vledge)!important}
 html[data-style=vintage][data-theme=dark] .vrow2 .btn.ghost{border-color:#4a5374!important}
 
-/* iOS Safari 26 tints its bottom bar from a fixed element touching the bottom edge, but ignores one only 2px tall.
-   On iPhone the strip sits behind Safari's own floating bar, so it is never seen; it just gives Safari the right colour. */
-html.ios .chromeedge.b{height:30px}
+/* iOS Safari 26 colours the strips above and below the page from fixed bands touching those edges, but ignores bands only 2px tall.
+   In Vintage on iPhone the bands are 30px, and the page keeps 30px clear at the top and bottom so they never cover anything. */
+html.ios[data-style=vintage] .chromeedge{height:30px}
+html.ios[data-style=vintage] body{padding:30px 0}
+html.ios[data-style=vintage] .vpage{min-height:calc(100svh - 60px)}
 </style>
 </head>
 <body>
@@ -1574,9 +1576,10 @@ const vDateLong=d=>d?new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:
 const vDateShort=d=>d?new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'Date TBC';
 /* home: the masthead comes first, and the whole picture shrinks just enough for the cover to fit one phone screen */
 let vHomeSheet=230,vSvhUsed=0;
+const IOSV=()=>document.documentElement.classList.contains('ios')&&VIN();
 const vSvh=()=>{let d=document.getElementById('vsvh');if(!d){d=document.createElement('div');d.id='vsvh';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d)}return d.offsetHeight||innerHeight};
 function vHome(list,pop){
-  const sw=Math.round(Math.max(320,Math.min(document.documentElement.clientWidth||innerWidth,1800))),vh=vSvhUsed=vSvh(),M=70+58,A=vh-vHomeSheet-1;
+  const sw=Math.round(Math.max(320,Math.min(document.documentElement.clientWidth||innerWidth,1800))),vh=vSvhUsed=vSvh()-(IOSV()?60:0),M=70+58,A=vh-vHomeSheet-1;
   // the art is top+424 tall; the chimneys rise 34 above the roof and must clear the masthead by 14
   let f=Math.max(.56,Math.min(1,(A-M-14)/458)),top=f<1?Math.round((M+14)/f+34):Math.max(M+48,Math.min(A-424,196));
   const art=vArt({mode:'free',rows:2,top,anim:1,sign:'GIFT HALL',moon:'right',moonDY:8,id:'h',bw:Math.min(sw-112,440)},null,Math.round(sw/f)).html;
@@ -2355,14 +2358,17 @@ let userScrolled=false;['touchmove','wheel'].forEach(e=>addEventListener(e,()=>{
 function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
   const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
   R.style.backgroundColor=pageBottom;document.body.style.backgroundColor=inv?'transparent':'';app.style.backgroundColor=inv?bg:'';
-  if(VIN()){const t0=edgeColor(1);R.style.backgroundColor=t0;document.body.style.backgroundColor=bg}
+  const ET=IOSV()?32:1,EB=IOSV()?32:2;
+  // the bottom colour is read from the page itself, never from the empty space below it
+  let YB=innerHeight-EB;{const vp=app.querySelector('.vpage');if(vp){const rb=vp.getBoundingClientRect().bottom;if(rb<YB)YB=Math.max(1,rb-2)}}
+  if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=b0;document.body.style.backgroundColor=t0;document.body.style.backgroundImage=IOSV()?`linear-gradient(${t0} 0 30px,${b0} 30px)`:''}else document.body.style.backgroundImage=''
   // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
-  const top=edgeColor(1),bottom=edgeColor(innerHeight-2),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
+  const top=edgeColor(ET),bottom=edgeColor(YB),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
   // Safari keeps the old bar colour if these are only edited in place, so swap in fresh elements
   const m=document.querySelector('meta[name=theme-color]'),nm=document.createElement('meta');nm.name='theme-color';nm.content=top;m?m.replaceWith(nm):document.head.appendChild(nm);
   for(const [k,c] of [['t',top],['b',bottom]]){const old=document.querySelector('.chromeedge.'+k),e=document.createElement('div');e.className='chromeedge '+k;e.setAttribute('aria-hidden','true');e.style.backgroundColor=c;old?old.replaceWith(e):document.body.appendChild(e)}
   // Safari only re-reads its bar colours when the page scrolls. Pages that fit the screen can't scroll, so lend them two pixels for a moment.
-  if(!first&&performance.now()>paintChrome.settle){const y=scrollY,fits=document.documentElement.scrollHeight<=innerHeight+2;if(fits)document.body.style.paddingBottom='4px';
+  if(!first&&performance.now()>paintChrome.settle){const y=scrollY,fits=document.documentElement.scrollHeight<=innerHeight+2;if(fits)document.body.style.paddingBottom=IOSV()?'34px':'4px';
     requestAnimationFrame(()=>{scrollTo(scrollX,y+1);requestAnimationFrame(()=>{scrollTo(scrollX,y);if(fits)setTimeout(()=>{document.body.style.paddingBottom=''},120)})})}}
 {let pc=0,pt=0;addEventListener('scroll',()=>{if(VIN()){clearTimeout(pt);pt=setTimeout(paintChrome,90);return}if(!pc)pc=requestAnimationFrame(()=>{pc=0;paintChrome()})},{passive:true});addEventListener('resize',()=>paintChrome())}
 function fitInvite(){const pic=app.querySelector('.inv2 .ipic'),inv=app.querySelector('.inv2');if(!pic||innerWidth>600)return;pic.style.display='';const ct0=app.querySelector('.iwave .ctas');if(ct0)ct0.style.position='';pic.style.removeProperty('--pich');inv.style.removeProperty('--sq');
