@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#f8f1e6">
 <script>try{history.scrollRestoration='manual'}catch(e){}try{if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}</script>
 <script>try{if(localStorage.getItem('santa.style')!=='fun')document.documentElement.dataset.style='vintage'}catch(e){document.documentElement.dataset.style='vintage'}
-try{if(document.documentElement.dataset.style==='vintage'){const d=/dark/.test(localStorage.getItem('santa.theme')||''),c=d?'#2c3758':'#4a5d8f';document.documentElement.style.backgroundColor=c;document.querySelector('meta[name=theme-color]')?.setAttribute('content',c)}}catch(e){}</script>
+try{if(document.documentElement.dataset.style==='vintage'){const d=/dark/.test(localStorage.getItem('santa.theme')||''),c=d?'#2c3758':'#4a5d8f';document.documentElement.style.backgroundColor=d?'#222a42':'#efe5cf';document.querySelector('meta[name=theme-color]')?.setAttribute('content',c)}}catch(e){}</script>
 <script>try{if(localStorage.getItem('santa.theme')==='"dark"'||localStorage.getItem('santa.theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#10251f'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1232,6 +1232,8 @@ html[data-style=vintage][data-theme=dark] :is(.label,.vletter dt,.vletter .to,.k
 /* wishlist numbers: easy to read in both lights */
 .vletter li::before{font-style:normal!important;font-weight:700;font-size:15px!important;width:34px!important;color:var(--vred)}
 html[data-theme=dark] .vletter li::before{color:#ff9d92}
+
+html.ios.topfix:not([data-style=vintage]) #app>.bar{position:sticky;top:0}
 </style>
 </head>
 <body>
@@ -2371,7 +2373,7 @@ paintChrome.settle=2500;
 const reopenForBars=()=>{if(!document.documentElement.classList.contains('ios'))return;
   try{sessionStorage.setItem('santa.resume',JSON.stringify({tab:ui.tab,fab:ui.fab,screen:ui.screen==='settings'?'settings':null,at:Date.now()}))}catch{}
   setTimeout(()=>location.reload(),280)};
-{const vt=()=>{const on=scrollY<=2,R=document.documentElement;if(R.classList.contains('vtopfixed')!==on)R.classList.toggle('vtopfixed',on)};vt();addEventListener('scroll',vt,{passive:true})}
+{const vt=()=>{const on=scrollY<=2,R=document.documentElement;if(R.classList.contains('vtopfixed')!==on){R.classList.toggle('vtopfixed',on);R.classList.toggle('topfix',on)}};vt();addEventListener('scroll',vt,{passive:true})}
 let userScrolled=false;['touchmove','wheel'].forEach(e=>addEventListener(e,()=>{userScrolled=true},{passive:true,once:true}));
 function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
   const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
@@ -2379,12 +2381,13 @@ function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),b
   const ET=1,EB=2;
   // the bottom colour is read from the page itself, never from the empty space below it
   let YB=innerHeight-EB;{const vp=app.querySelector('.vpage');if(vp){const rb=vp.getBoundingClientRect().bottom;if(rb<YB)YB=Math.max(1,rb-2)}}
-  if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=app.querySelector('.vsky')?cs.getPropertyValue('--vsky').trim():bg;document.body.style.backgroundColor=bg}
+  if(!VIN()&&R.classList.contains('ios')&&scrollY<=2){const fb=app.querySelector(':scope>.bar');if(fb){fb.style.backgroundColor='';fb.style.backgroundColor=edgeColor(Math.min(fb.getBoundingClientRect().bottom-2,40))}}
+  if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=bg;document.body.style.backgroundColor=bg}
   // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
   const top=edgeColor(ET),bottom=edgeColor(YB),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
   // Safari keeps the old bar colour if these are only edited in place, so swap in fresh elements
   const m=document.querySelector('meta[name=theme-color]'),nm=document.createElement('meta');nm.name='theme-color';nm.content=top;m?m.replaceWith(nm):document.head.appendChild(nm);
-  for(const [k,c] of [['t',top],['b',bottom]]){const old=document.querySelector('.chromeedge.'+k),e=document.createElement('div');e.className='chromeedge '+k;e.setAttribute('aria-hidden','true');e.style.backgroundColor=c;old?old.replaceWith(e):document.body.appendChild(e)}
+  document.querySelectorAll('.chromeedge').forEach(e=>e.remove());
   // Safari only re-reads its bar colours when the page scrolls. Pages that fit the screen can't scroll, so lend them two pixels for a moment.
   if(!first&&performance.now()>paintChrome.settle){const y=scrollY,fits=document.documentElement.scrollHeight<=innerHeight+2;if(fits)document.body.style.paddingBottom='4px';
     requestAnimationFrame(()=>{scrollTo(scrollX,y+1);requestAnimationFrame(()=>{scrollTo(scrollX,y);if(fits)setTimeout(()=>{document.body.style.paddingBottom=''},120)})})}}
