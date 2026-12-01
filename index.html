@@ -1215,9 +1215,23 @@ html[data-style=vintage][data-theme=dark]{--vledge:#161a2b}
 html[data-style=vintage] .vrow2 .btn.ghost{background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 3px 0 var(--vledge)!important}
 html[data-style=vintage][data-theme=dark] .vrow2 .btn.ghost{border-color:#4a5374!important}
 
-/* iOS Safari 26 colours the strip above the page from a fixed bar along the top edge, and the strip below it from the body's colour.
-   So in Vintage the top bar (Exchanges and the wand) is fixed, in the colour of the sky, and the body takes the page's bottom colour. */
-html[data-style=vintage] .bar.vbar{position:fixed!important;background:var(--vsky)}
+/* iOS Safari 26 takes the colour above the page from a fixed bar along the top edge, and only when the page opens.
+   So in Vintage the top bar is fixed and sky-coloured only while the page sits at the very top; once you scroll it rides away with the picture. */
+html.vtopfixed[data-style=vintage] .bar.vbar{position:fixed!important;background:var(--vsky)}
+
+/* Vintage, lights off: a little more contrast for cards, borders and quiet text */
+html[data-style=vintage][data-theme=dark]{--card:#323b5e;--mute:#cfc7b6;--line:#56608a;--soft:#2a3150;--ink:#f6eedd}
+html[data-style=vintage][data-theme=dark] :is(.vlede,.vcard p,.status .sh,.help,.vevst,.vnone,.xhint,.vsteps span){color:#d6cebd!important}
+html[data-style=vintage][data-theme=dark] :is(.vcard,.vletter,.ev.vev,.kv,.opt,.wl .grp,.status:not(.cta),.panel,.pairs,.ddbtn,.vbox){border-color:#5b6590!important}
+html[data-style=vintage][data-theme=dark] :is(input,textarea,select){background:#2a3252!important;border-color:#5b6590!important;color:#f6eedd!important}
+html[data-style=vintage][data-theme=dark] :is(input,textarea)::placeholder{color:#b9b2a3;opacity:1}
+html[data-style=vintage][data-theme=dark] .vrow2 .btn.ghost{border-color:#66709a!important}
+html[data-style=vintage][data-theme=dark] .vfacts span{color:#f6eedd}
+html[data-style=vintage][data-theme=dark] :is(.label,.vletter dt,.vletter .to,.kv span){color:#cfc7b6!important}
+
+/* wishlist numbers: easy to read in both lights */
+.vletter li::before{font-style:normal!important;font-weight:700;font-size:15px!important;width:34px!important;color:var(--vred)}
+html[data-theme=dark] .vletter li::before{color:#ff9d92}
 </style>
 </head>
 <body>
@@ -2357,6 +2371,7 @@ paintChrome.settle=2500;
 const reopenForBars=()=>{if(!document.documentElement.classList.contains('ios'))return;
   try{sessionStorage.setItem('santa.resume',JSON.stringify({tab:ui.tab,fab:ui.fab,screen:ui.screen==='settings'?'settings':null,at:Date.now()}))}catch{}
   setTimeout(()=>location.reload(),280)};
+{const vt=()=>{const on=scrollY<=2,R=document.documentElement;if(R.classList.contains('vtopfixed')!==on)R.classList.toggle('vtopfixed',on)};vt();addEventListener('scroll',vt,{passive:true})}
 let userScrolled=false;['touchmove','wheel'].forEach(e=>addEventListener(e,()=>{userScrolled=true},{passive:true,once:true}));
 function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
   const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
