@@ -1487,14 +1487,15 @@ const VS=(()=>{
     party:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f5dfa0"/><path d="M${x} ${y+6} q${w/4} 8 ${w/2} 0 q${w/4} 8 ${w/2} 0" fill="none" stroke="#2f6b3a" stroke-width="3"/>`+[.18,.38,.58,.8].map((t,i)=>tiny(x+w*t,y+h*.97,h*(.55+.1*(i%2)),['#c9353a','#3d5f9e','#e0a13a','#6a3a6e'][i])).join(''),
     cat:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f0d27a"/><path d="M${x+w*.4} ${y+h} q-2 -14 6 -18 l-1 -7 4 4 4 -4 -1 7 q8 4 6 18z" fill="#1a1412"/>`,
     curtains:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f6e3a8"/><path d="M${x} ${y} h${w*.38} q-6 ${h*.5} 0 ${h} h-${w*.38}z" fill="#c4443a"/><path d="M${x+w} ${y} h-${w*.38} q6 ${h*.5} 0 ${h} h${w*.38}z" fill="#c4443a"/>`});
-  // brass plates: first names, with a last initial when two people share one
-  const labels=names=>{const first=n=>String(n).trim().split(/\s+/)[0]||String(n),cnt={};names.forEach(n=>{const f=first(n).toUpperCase();cnt[f]=(cnt[f]||0)+1});
-    return names.map(n=>{let f=first(n).toUpperCase();const p=String(n).trim().split(/\s+/);if(cnt[f]>1&&p.length>1)f+=' '+p[p.length-1][0].toUpperCase()+'.';return f.length>11?f.slice(0,10)+'…':f})};
+  // brass plates: the whole name, on two lines when it won't fit on one (split where the two halves are most even)
+  const labels=(names,max)=>names.map(n=>{const w=String(n).trim().toUpperCase().split(/\s+/).filter(Boolean),cut=t=>t.length>13?t.slice(0,12)+'…':t;if(!w.length)return [''];
+    const one=w.join(' ');if(w.length===1||one.length*5.6+10<=max)return [cut(one)];
+    let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.max(a.length,b.length);if(!best||d<best[0])best=[d,a,b]}return [cut(best[1]),cut(best[2])]});
   /* o: {W,top,seed,rows,names,mode:'free'|'names'|'reveal',match,you,lit:Set,sign,moon:'right'|[x,y],moonDY,sky,id}
      top is where the roof starts, so callers can leave room for words above it. */
   function street(o={}){
     const W=Math.round(o.W||390),r=rnd(o.seed||707),id=o.id||'v';const names=o.names||[];let carOv=null,puffOv=null;
-    const bw=o.bw||Math.min(W-112,440),bx=Math.round((W-bw)/2),ww=34,wh=46,rowGap=30;
+    const bw=o.bw||Math.min(W-112,440),bx=Math.round((W-bw)/2),ww=34,wh=46,lab=labels(names,ww+(bw-5*ww)/6-4),rowGap=lab.some(l=>l.length>1)?38:30;
     const cols=5,rows=Math.max(o.rows||1,Math.ceil(names.length/cols));
     const streetH=92,shopH=92,roofTop=o.top||120,facTop=roofTop+62,gt=facTop+6+rows*(wh+rowGap)+20,gy=gt+shopH,H=gy+streetH;
     const sky=o.sky||'#4a5d8f';
@@ -1523,7 +1524,7 @@ const VS=(()=>{
     // french windows, each with its own little Christmas; the people taking part fill them from the bottom row up
     let pool=[];const V=vig(r),kinds=Object.keys(V).filter(k=>k!=='cat');
     const pick=()=>{if(!pool.length){pool=[...kinds,...kinds];for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}}return pool.pop()};
-    const gx=(bw-cols*ww)/(cols+1),y0=facTop+28,lab=labels(names),wins=[];let glow='';
+    const gx=(bw-cols*ww)/(cols+1),y0=facTop+28,wins=[];let glow='';
     const slot={};names.forEach((n,k)=>{slot[(rows-1-Math.floor(k/cols))+':'+(k%cols)]=k});
     for(let rr=0;rr<rows;rr++)for(let c=0;c<cols;c++){const x=f1(bx+gx+c*(ww+gx)+(r()-.5)*1.5)*1,y=f1(y0+rr*(wh+rowGap)+(r()-.5)*1.5)*1;
       const k=slot[rr+':'+c],nm=k!=null?names[k]:null,isP=nm!=null,hl=o.match!=null&&nm===o.match,you=o.you!=null&&nm===o.you;
@@ -1537,9 +1538,10 @@ const VS=(()=>{
       s+=`<rect x="${x+ww/2-1}" y="${y}" width="2" height="${wh}" fill="#2a1d14" opacity=".85"/>`;
       const by=y+wh*.64;s+=`<rect x="${x-6}" y="${by-1.5}" width="${ww+12}" height="2.4" fill="#1a1412"/><rect x="${x-6}" y="${y+wh}" width="${ww+12}" height="3" fill="#1a1412"/>`;
       for(let i=0;i<5;i++)s+=`<circle cx="${f1(x-1.5+i*(ww+3)/4)}" cy="${f1(by+wh*.18)}" r="${f1(wh*.085)}" fill="none" stroke="#1a1412" stroke-width="1.1"/>`;
-      if(isP){const label=lab[k],full=label.length*5.6+10,pw=Math.min(ww+gx-4,Math.max(30,full)),py=y+wh+7,fit=full>pw?` textLength="${f1(pw-8)}" lengthAdjust="spacingAndGlyphs"`:'';
-        s+=`<rect x="${f1(x+ww/2-pw/2)}" y="${py}" width="${f1(pw)}" height="12" fill="${hl?'#f2c14a':'#cfa863'}"/><text x="${x+ww/2}" y="${py+9}" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-weight="600" font-size="6.8" letter-spacing="1"${fit} fill="#2a1d14">${esc(label)}</text>`;
-        wins.push({name:nm,x:x-6,y:y-8,w:ww+12,h:wh+28})}}
+      if(isP){const L=lab[k],two=L.length>1,cw=two?5.1:5.6,full=Math.max(...L.map(t=>t.length))*cw+10,pw=Math.min(ww+gx-4,Math.max(30,full)),py=y+wh+7,ph=two?19:12;
+        const line=(t,ty)=>`<text x="${x+ww/2}" y="${ty}" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-weight="600" font-size="${two?6.4:6.8}" letter-spacing="${two?.8:1}"${t.length*cw+10>pw?` textLength="${f1(pw-8)}" lengthAdjust="spacingAndGlyphs"`:''} fill="#2a1d14">${esc(t)}</text>`;
+        s+=`<rect x="${f1(x+ww/2-pw/2)}" y="${py}" width="${f1(pw)}" height="${ph}" fill="${hl?'#f2c14a':'#cfa863'}"/>`+(two?line(L[0],py+8.2)+line(L[1],py+15.8):line(L[0],py+9));
+        wins.push({name:nm,x:x-6,y:y-8,w:ww+12,h:wh+(two?35:28)})}}
     s+=glow;
     // the red-brick shopfront
     s+=`<rect x="${bx-4}" y="${gt-6}" width="${bw+8}" height="6" fill="#e3d6b8"/><rect x="${bx}" y="${gt}" width="${bw}" height="${gy-gt}" fill="#6a2a20"/>`+strokes(r,{x:bx,y:gt,w:bw,h:gy-gt,n:Math.round(90*bw/278),cols:['#7a3325','#5c231b','#843a2b','#6e2c21','#4f1e17'],len:[7,18],wid:[2,5],ang:[-.06,.06],op:[.18,.4]});
