@@ -2183,12 +2183,12 @@ const acts={
   tab({t}){ui.tab=t;ui.confirm=null;ui.viewOpen=false},
   viewmenu(){ui.viewOpen=!ui.viewOpen},
   sound(){SFX.toggle()},
-  lights(){setTimeout(paintChrome,60);setTimeout(paintChrome,520);for(const t of [1000,1700])setTimeout(()=>{paintChrome.last='relight'+t;paintChrome()},t);const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  lights(){setTimeout(reopenForBars,0);setTimeout(paintChrome,60);setTimeout(paintChrome,520);for(const t of [1000,1700])setTimeout(()=>{paintChrome.last='relight'+t;paintChrome()},t);const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
     try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
   help(){ui.help=!ui.help;ui.fab=false},
   fab(){ui.fab=!ui.fab;ui.styleOpen=false},
   stylemenu(){ui.styleOpen=!ui.styleOpen},
-  setstyle({v}){ui.styleOpen=false;if(v==='vintage')document.documentElement.dataset.style='vintage';else delete document.documentElement.dataset.style;try{localStorage.setItem('santa.style',v==='vintage'?'vintage':'fun')}catch{}paintChrome.last='restyle';setTimeout(paintChrome,60);setTimeout(paintChrome,520);setTimeout(()=>{paintChrome.last='restyle2';paintChrome()},1100)},
+  setstyle({v}){ui.styleOpen=false;if(v==='vintage')document.documentElement.dataset.style='vintage';else delete document.documentElement.dataset.style;try{localStorage.setItem('santa.style',v==='vintage'?'vintage':'fun')}catch{}paintChrome.last='restyle';setTimeout(paintChrome,60);setTimeout(paintChrome,520);setTimeout(()=>{paintChrome.last='restyle2';paintChrome()},1100);reopenForBars()},
   noop(){},
   helpclose(){ui.help=false},
   open({n}){ui.noteFor=n;ui.screen='note';ui.unfoldPending=VIN()},
@@ -2352,6 +2352,11 @@ function edgeColor(y){const rgba=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||'');if(!
   for(let i=layers.length-1;i>=0;i--){const l=layers[i];for(let k=0;k<3;k++)base[k]=l[k]*l[3]+base[k]*(1-l[3])}
   return '#'+base.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
 paintChrome.settle=2500;
+/* iPhone Safari only picks the colours above and below the page when the page loads, so after switching the lights or the style
+   the page quietly reopens where you were (same exchange, same view, wand menu still open) */
+const reopenForBars=()=>{if(!document.documentElement.classList.contains('ios'))return;
+  try{sessionStorage.setItem('santa.resume',JSON.stringify({tab:ui.tab,fab:ui.fab,screen:ui.screen==='settings'?'settings':null,at:Date.now()}))}catch{}
+  setTimeout(()=>location.reload(),280)};
 let userScrolled=false;['touchmove','wheel'].forEach(e=>addEventListener(e,()=>{userScrolled=true},{passive:true,once:true}));
 function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
   const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
@@ -2426,6 +2431,7 @@ function render(){
   requestAnimationFrame(tick)})();
 /* while the first screen settles (fonts, data, the cover fitting itself), keep it at the very top */
 {const top=()=>{if(!userScrolled&&scrollY!==0)scrollTo(0,0)};addEventListener('load',top);[60,300,800,1500,2400].forEach(t=>setTimeout(top,t));document.fonts?.ready?.then(top)}
+try{const r=JSON.parse(sessionStorage.getItem('santa.resume')||'null');sessionStorage.removeItem('santa.resume');if(r&&Date.now()-r.at<15000){if(r.tab)ui.tab=r.tab;if(r.fab)ui.fab=true;if(r.screen)ui.screen=r.screen}}catch{}
 if(EID&&saved[EID]?.needOrgPass&&saved[EID]?.ot){ui.screen='orgpass';ui.orgPass=newPass()}
 render();
 if(EID)load();else loadHome();
