@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://secretsanta-kappa-lyart.vercel.app/og.png?v=8">
 <meta name="theme-color" content="#f8f1e6">
-<script>try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>try{history.scrollRestoration='manual'}catch(e){}try{if(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}</script>
 <script>try{if(localStorage.getItem('santa.style')!=='fun')document.documentElement.dataset.style='vintage'}catch(e){document.documentElement.dataset.style='vintage'}
 try{if(document.documentElement.dataset.style==='vintage'){const d=/dark/.test(localStorage.getItem('santa.theme')||''),c=d?'#2c3758':'#4a5d8f';document.documentElement.style.backgroundColor=c;document.querySelector('meta[name=theme-color]')?.setAttribute('content',c)}}catch(e){}</script>
 <script>try{if(localStorage.getItem('santa.theme')==='"dark"'||localStorage.getItem('santa.theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#10251f'}}catch(e){}</script>
@@ -1214,6 +1214,10 @@ html[data-style=vintage]{--vledge:#cdb98f}
 html[data-style=vintage][data-theme=dark]{--vledge:#161a2b}
 html[data-style=vintage] .vrow2 .btn.ghost{background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;box-shadow:0 3px 0 var(--vledge)!important}
 html[data-style=vintage][data-theme=dark] .vrow2 .btn.ghost{border-color:#4a5374!important}
+
+/* iOS Safari 26 tints its bottom bar from a fixed element touching the bottom edge, but ignores one only 2px tall.
+   On iPhone the strip sits behind Safari's own floating bar, so it is never seen; it just gives Safari the right colour. */
+html.ios .chromeedge.b{height:30px}
 </style>
 </head>
 <body>
@@ -2178,7 +2182,7 @@ const acts={
   tab({t}){ui.tab=t;ui.confirm=null;ui.viewOpen=false},
   viewmenu(){ui.viewOpen=!ui.viewOpen},
   sound(){SFX.toggle()},
-  lights(){setTimeout(paintChrome,60);setTimeout(paintChrome,520);const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  lights(){setTimeout(paintChrome,60);setTimeout(paintChrome,520);for(const t of [1000,1700])setTimeout(()=>{paintChrome.last='relight'+t;paintChrome()},t);const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
     try{localStorage.setItem('santa.theme',d?'dark':'light')}catch{}document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#10251f':'#f8f1e6')},
   help(){ui.help=!ui.help;ui.fab=false},
   fab(){ui.fab=!ui.fab;ui.styleOpen=false},
