@@ -1233,7 +1233,8 @@ html[data-style=vintage][data-theme=dark] :is(.label,.vletter dt,.vletter .to,.k
 .vletter li::before{font-style:normal!important;font-weight:700;font-size:15px!important;width:34px!important;color:var(--vred)}
 html[data-theme=dark] .vletter li::before{color:#ff9d92}
 
-html.ios.topfix:not([data-style=vintage]) #app>.bar{position:sticky;top:0}
+html.ios.topfix:not([data-style=vintage]) #app>.bar{position:fixed;top:0;left:0;right:0}
+html.ios.topfix:not([data-style=vintage]) #app{padding-top:var(--fixbarh,68px)}
 </style>
 </head>
 <body>
@@ -2381,7 +2382,7 @@ function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),b
   const ET=1,EB=2;
   // the bottom colour is read from the page itself, never from the empty space below it
   let YB=innerHeight-EB;{const vp=app.querySelector('.vpage');if(vp){const rb=vp.getBoundingClientRect().bottom;if(rb<YB)YB=Math.max(1,rb-2)}}
-  if(!VIN()&&R.classList.contains('ios')&&scrollY<=2){const fb=app.querySelector(':scope>.bar');if(fb){fb.style.backgroundColor='';fb.style.backgroundColor=edgeColor(Math.min(fb.getBoundingClientRect().bottom-2,40))}}
+  if(!VIN()&&R.classList.contains('ios')&&scrollY<=2){const fb=app.querySelector(':scope>.bar');if(fb){R.style.setProperty('--fixbarh',fb.offsetHeight+'px');fb.style.backgroundColor='';fb.style.backgroundColor=edgeColor(Math.min(fb.getBoundingClientRect().bottom-2,40))}}
   if(VIN()){const t0=edgeColor(ET),b0=edgeColor(YB);R.style.backgroundColor=bg;document.body.style.backgroundColor=bg}
   // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
   const top=edgeColor(ET),bottom=edgeColor(YB),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
