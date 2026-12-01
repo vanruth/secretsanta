@@ -20,7 +20,8 @@
 <meta name="twitter:image" content="https://secretsanta-kappa-lyart.vercel.app/og.png?v=8">
 <meta name="theme-color" content="#f8f1e6">
 <script>try{history.scrollRestoration='manual'}catch(e){}</script>
-<script>try{if(localStorage.getItem('santa.style')!=='fun')document.documentElement.dataset.style='vintage'}catch(e){document.documentElement.dataset.style='vintage'}</script>
+<script>try{if(localStorage.getItem('santa.style')!=='fun')document.documentElement.dataset.style='vintage'}catch(e){document.documentElement.dataset.style='vintage'}
+try{if(document.documentElement.dataset.style==='vintage'){const d=/dark/.test(localStorage.getItem('santa.theme')||''),c=d?'#2c3758':'#4a5d8f';document.documentElement.style.backgroundColor=c;document.querySelector('meta[name=theme-color]')?.setAttribute('content',c)}}catch(e){}</script>
 <script>try{if(localStorage.getItem('santa.theme')==='"dark"'||localStorage.getItem('santa.theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#10251f'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1486,7 +1487,6 @@ const VS=(()=>{
       for(let i=0;i<5;i++)s+=`<circle cx="${f1(x-1.5+i*(ww+3)/4)}" cy="${f1(by+wh*.18)}" r="${f1(wh*.085)}" fill="none" stroke="#1a1412" stroke-width="1.1"/>`;
       if(isP){const label=lab[k],full=label.length*5.6+10,pw=Math.min(ww+gx-4,Math.max(30,full)),py=y+wh+7,fit=full>pw?` textLength="${f1(pw-8)}" lengthAdjust="spacingAndGlyphs"`:'';
         s+=`<rect x="${f1(x+ww/2-pw/2)}" y="${py}" width="${f1(pw)}" height="12" fill="${hl?'#f2c14a':'#cfa863'}"/><text x="${x+ww/2}" y="${py+9}" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-weight="600" font-size="6.8" letter-spacing="1"${fit} fill="#2a1d14">${esc(label)}</text>`;
-        if(you)s+=`<path transform="translate(${x+ww+1} ${y-5}) scale(.8)" d="M0 -6 l2 4 4.4.4-3.3 2.9 1 4.3-4.1-2.3-4.1 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#f2c14a" stroke="#2a1d14" stroke-width=".6"/>`;
         wins.push({name:nm,x:x-6,y:y-8,w:ww+12,h:wh+28})}}
     s+=glow;
     // the red-brick shopfront
@@ -1583,7 +1583,7 @@ function vUnfold(){if(!ui.unfoldPending)return;ui.unfoldPending=false;const L=ap
   fx.animate([{transform:'translateY(40px) scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'ease-out'});
   top.animate([{transform:'rotateX(-180deg)'},{transform:'rotateX(0deg)'}],{duration:520,delay:300,easing:E,fill:'forwards'});
   const last=bot.animate([{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}],{duration:520,delay:700,easing:E,fill:'forwards'});
-  setTimeout(()=>SFX.play('rustle'),300);
+  setTimeout(()=>SFX.play('unfold'),300);setTimeout(()=>SFX.play('unfold'),700);
   last.onfinish=()=>{L.style.visibility='';fx.remove();if(btns){btns.style.transition='opacity .25s';btns.style.opacity='1'}}}
 function vInvite(e){
   const n=S.people.length,ps=partStatus(),art=vArt({mode:'names',names:S.people,top:190,sign:vSign(e.name),moon:'right',moonDY:40,id:'i'}).html;
@@ -1737,6 +1737,8 @@ const SFX=(()=>{let ctx=null,on=(()=>{try{return localStorage.getItem('santa.sou
     sparkle(c,o,t){const w=warm(c,o,2400);shake(c,w,t,.014,2600,2.5,.5);sweep(c,w,t+.03,.26,260,620,.3);sparse(c,w,t+.04,.24,.01,900,.18);thump(c,w,t+.29,120,70,.07,.3);shake(c,w,t+.29,.03,900,1,.3)},
     // closing the wand: the drawer slides shut
     unsparkle(c,o,t){const w=warm(c,o,2200);sweep(c,w,t,.2,560,240,.28);sparse(c,w,t,.18,.01,900,.15);thump(c,w,t+.2,100,55,.09,.38);shake(c,w,t+.2,.03,700,1,.35)},
+    // a folded letter flap opening: a soft paper swish, a little crinkle, then the crease settling flat
+    unfold(c,o,t){const w=warm(c,o,6500);sweep(c,w,t,.26,900,3400,.2);sparse(c,w,t+.04,.22,.03,2600,.32);shake(c,w,t+.24,.03,1800,1.2,.22);thump(c,warm(c,o,900),t+.25,160,90,.05,.08)},
     // all wrapped up: a cork pops, the glass fizzes, two glasses clink
     fanfare(c,o,t){thump(c,o,t,700,180,.06,.35);shake(c,o,t,.03,2200,1,.5);sweep(c,warm(c,o,2500),t+.01,.18,1800,500,.12);
       sparse(c,o,t+.12,1.6,.006,4000,.45);bell(c,o,2637,t+1.0,.7,.06);bell(c,o,2794,t+1.03,.7,.05)}
@@ -2317,6 +2319,7 @@ let userScrolled=false;['touchmove','wheel'].forEach(e=>addEventListener(e,()=>{
 function paintChrome(){const R=document.documentElement,cs=getComputedStyle(R),bg=cs.getPropertyValue('--bg').trim(),inv=app.querySelector('.inv2');
   const pageBottom=inv?cs.getPropertyValue('--berry').trim():bg;
   R.style.backgroundColor=pageBottom;document.body.style.backgroundColor=inv?'transparent':'';app.style.backgroundColor=inv?bg:'';
+  if(VIN()){const t0=edgeColor(1);R.style.backgroundColor=t0;document.body.style.backgroundColor=bg}
   // read what is actually painted at the top and bottom edges (header, invite, open sheets and their dimmed backdrops)
   const top=edgeColor(1),bottom=edgeColor(innerHeight-2),key=top+'|'+bottom;if(key===paintChrome.last)return;const first=!paintChrome.last;paintChrome.last=key;
   // Safari keeps the old bar colour if these are only edited in place, so swap in fresh elements
