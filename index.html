@@ -1186,6 +1186,28 @@ html[data-style=vintage],html[data-style=vintage] body{overflow-anchor:none}
 .vload .vh2{margin-top:6px}
 .vload .vsub{margin:10px 0 0;font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.vlw,.vprog::after{animation:none}}
+
+/* Vintage call-to-action cards: paper, ink text, left aligned, no Fun art */
+.vbox{background:var(--card);border:1px solid var(--line);padding:20px 18px 16px}
+.vbox .status{margin:0!important}
+.vcta .status{color:var(--ink)!important;text-align:left!important;align-items:stretch!important;justify-items:stretch!important;display:block!important}
+.vcta .status .st{color:var(--ink)!important;max-width:none!important;text-align:left!important;margin:0!important}
+.vcta .status .sh{color:var(--mute)!important;max-width:none!important;text-align:left!important;margin:6px 0 0!important;font-size:15px!important;line-height:1.45}
+.vcta .status .lnk{color:var(--ink)!important}
+.vcta .ctas{display:grid!important;width:100%;margin-top:16px!important;gap:6px!important;justify-items:stretch}
+.vcta .ctas .btn{width:100%!important;max-width:none!important}
+.vcta .ctas .lnk{justify-self:center}
+
+/* the welcome-back / join card: a red card like the reveal, cream text and a cream button, the front-desk bell on its corner */
+.vbox{position:relative;background:var(--vred)!important;border:0!important;padding:22px 20px 16px!important;color:#fbf3e2}
+.vboxinv{margin-top:20px}
+.vboxpic{position:absolute;right:8px;top:-26px;line-height:0;pointer-events:none}
+.vboxpic svg{width:84px;height:60px;display:block}
+.vbox .status .st{color:#fbf3e2!important;padding-right:70px}
+.vbox .status .sh{color:rgba(251,243,226,.88)!important}
+.vbox .status .lnk{color:#fbf3e2!important}
+html[data-style=vintage] .vbox .status .btn.btn:not(.alt):not(.ghost):not(.cream):not(.green){background:#fbf3e2!important;color:var(--vredD)!important;box-shadow:0 3px 0 #d9c7a4!important}
+html[data-style=vintage] .vbox .btn.ghost{border-color:#fbf3e2!important;color:#fbf3e2!important}
 </style>
 </head>
 <body>
@@ -1586,11 +1608,11 @@ function vUnfold(){if(!ui.unfoldPending)return;ui.unfoldPending=false;const L=ap
   setTimeout(()=>SFX.play('unfold'),300);setTimeout(()=>SFX.play('unfold'),700);
   last.onfinish=()=>{L.style.visibility='';fx.remove();if(btns){btns.style.transition='opacity .25s';btns.style.opacity='1'}}}
 function vInvite(e){
-  const n=S.people.length,ps=partStatus(),art=vArt({mode:'names',names:S.people,top:190,sign:vSign(e.name),moon:'right',moonDY:40,id:'i'}).html;
+  const n=S.people.length,ps=partStatus().replace(/your stocking/g,'your window'),art=vArt({mode:'names',names:S.people,top:190,sign:vSign(e.name),moon:'right',moonDY:40,id:'i'}).html;
   return `<div class="vpage vinv"><div class="vsky">${vBar(vBack('home','Exchanges'))}
     <div class="vhead"><div class="vdate"><span>${esc(vDateLong(e.date))}</span><span>${e.budget?'Budget '+esc(e.budget):'Any budget'}</span></div><h1 class="vmast sm">Secret Santa</h1><p class="vcap vin2">${n?`${n} already inside`:'No one inside yet'}</p></div>${art}</div>
     <div class="vsheet"><div class="vin"><p class="veb">You're invited to</p><h1 class="vh1">${esc(e.name)}</h1>${e.note?`<p class="vlede">${esc(e.note)}</p>`:''}
-    <div class="vcta${ps.includes('data-s="join1"')?' vjoin':''}">${ps}</div></div></div></div>`}
+    ${ps.includes('data-s="join1"')?`<div class="vcta vjoin">${ps}</div>`:`<div class="vcta vbox vboxinv"><span class="vboxpic">${VPIC.bell}</span>${ps}</div>`}</div></div></div>`}
 function vMember(e,{ppl,opt,hint,hero,bottom,vrow,v}){
   const m=S.me,rel=isOut(e.status),done=e.status==='done',part=v==='part',reveal=part&&m&&rel&&ui.mine;
   let lit=null;if(v==='org'&&S.org&&S.org.event.status==='released'){lit=new Set(S.org.people.filter(p=>p.revealed).map(p=>p.name));hint='Lit windows have opened their match'}else if(hint)hint=hint.replace('stocking','window')
@@ -1602,6 +1624,7 @@ function vMember(e,{ppl,opt,hint,hero,bottom,vrow,v}){
     else if(rel&&m.waiting)hero=`<div class="vcard"><span class="vcpic">${VPIC.letter}</span><div><b>Your match is on its way</b><p>The referee will re-send it to your new passphrase soon</p></div></div>`;
     else if(rel)hero=`<div class="vcard col"><div class="vcrow"><span class="vcpic">${VPIC.letter}</span><div><b>${done?'Look back at your match':'Your match is ready'}</b><p>Only you can see who it is, ${esc(m.name)}</p></div></div><button class="btn" data-act="reveal">Reveal my match</button></div>`;
     else hero=`<div class="vcard"><span class="vcpic">${VPIC.key}</span><div><b>You're in, ${esc(m.name)}</b><p>When the matches are out, your person's window lights up</p></div></div>`}
+  if(part&&!m)hero=`<div class="vcta vbox"><span class="vboxpic">${VPIC.bell}</span>${hero.replace(/your stocking/g,'your window')}</div>`;
   return `<div class="vpage vmem"><div class="vsky">${vBar(vBack('home','Exchanges'))}${hint&&ppl.length?`<p class="vcap vhint">${esc(hint)}</p>`:''}${ppl.length?'':'<p class="vcap vhint">No one has moved in yet</p>'}${art}</div>
     <div class="vsheet"><div class="vin">${vrow}<p class="veb">${statusWord(e.status)}</p><h1 class="vh1 sm">${esc(e.name)}</h1>${e.note?`<p class="vlede">${esc(e.note)}</p>`:''}${facts}
     <div class="mhero vhero">${hero}</div>${bottom}</div></div></div>`}
@@ -2282,8 +2305,11 @@ app.addEventListener('click',async ev=>{
   if(ok){const after=(S.org||S.ref)?.event?.status||S.ev?.status,snd={setstyle:'chime',reveal:'jingle',open:'rustle',join:'chime',claim:'chime',refstart:'chime',orgpassuse:'chime',repassuse:'chime',create:'chime',wishsave:'chime',
     draw:'shuffle',redraw:'shuffle',copyjoin:'pop',copyinvite:'pop',copyorg:'pop',copysaved:'pop',copyreset:'pop',help:'pop',tab:'pop',signin:'chime',refsignin:'chime',orgsignin:'chime'}[act];
     if(act==='markdone'){if(after==='done'&&before!=='done')SFX.play('fanfare')}else if(act==='release'){if(isOut(after)&&!isOut(before))SFX.play('jingle')}else if(act==='lock'){SFX.play('pop')}else if(snd)SFX.play(snd)}}
-  finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render()}
+  finally{if(b.isConnected){b.disabled=false;b.innerHTML=label}render();
+    // every button that moves you somewhere starts you at the top; controls that work in place leave you where you are
+    if(!STAY.has(b.dataset.act)){const top=()=>{(document.scrollingElement||document.documentElement).scrollTop=0;window.scrollTo(0,0)};top();requestAnimationFrame(top);setTimeout(top,120)}}
 });
+const STAY=new Set(['viewmenu','sound','lights','help','helpclose','fab','stylemenu','setstyle','noop','copysaved','copyjoin','copyorg','copyinvite','copyreset','rowopen','exadd','exdel','remove','homeall','xdel','xarch','xunarch','archtoggle']);
 (()=>{let row=null,sx=0,sy=0,dx=0,base=0,drag=false,moved=false;const W=168;
   app.addEventListener('pointerdown',e=>{const r=e.target.closest('.swrow');moved=false;if(!r||e.target.closest('.swb'))return;row=r;sx=e.clientX;sy=e.clientY;dx=0;drag=false;base=r.classList.contains('open')?-W:0});
   app.addEventListener('pointermove',e=>{if(!row)return;const x=e.clientX-sx,y=e.clientY-sy;
